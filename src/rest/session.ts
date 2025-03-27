@@ -1,4 +1,3 @@
-// src/rest/session.ts
 import Router from '@koa/router';
 import * as userService from '../service/user';
 import type {
@@ -8,6 +7,7 @@ import type {
   ShopfloorAppContext,
 } from '../types/koa';
 import type { LoginResponse, LoginRequest } from '../types/user';
+import { authDelay } from '../core/auth';
 
 const login = async (ctx: KoaContext<LoginResponse, void, LoginRequest>) => {
   const { email, password } = ctx.request.body;
@@ -22,7 +22,7 @@ export default function installSessionRouter(parent: KoaRouter) {
     prefix: '/sessions',
   });
 
-  router.post('/', login);
+  router.post('/', authDelay, login);
 
   parent.use(router.routes()).use(router.allowedMethods());
 }

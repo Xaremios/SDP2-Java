@@ -11,5 +11,6 @@ export default {
       secret:
         'verysecuresecret',
     },
+    maxDelay: '5000',
   },
 };

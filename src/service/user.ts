@@ -1,8 +1,11 @@
 import type { User, UserCreateInput, PublicUser } from '../types/user';
 import { hashPassword, verifyPassword } from '../core/password';
 import { prisma } from '../data';
-import { generateJWT } from '../core/jwt';
 import ServiceError from '../core/serviceError';
+import jwt from 'jsonwebtoken';
+import { getLogger } from '../core/logging';
+import { generateJWT, verifyJWT } from '../core/jwt';
+import type { SessionInfo } from '../types/auth';
 
 const makeExposedUser = ({
   id,
@@ -103,4 +106,49 @@ export const login = async (
   }
 
   return await generateJWT(user);
+};
+
+export const checkAndParseSession = async (
+  authHeader?: string,
+): Promise<SessionInfo> => {
+  if (!authHeader) {
+    throw ServiceError.unauthorized('You need to be signed in');
+  }
+
+  if (!authHeader.startsWith('Bearer ')) {
+    throw ServiceError.unauthorized('Invalid authentication token');
+  }
+
+  const authToken = authHeader.substring(7);
+
+  try {
+    const { roles, sub } = await verifyJWT(authToken);
+
+    return {
+      userId: Number(sub),
+      roles,
+    };
+  } catch (error: any) {
+    getLogger().error(error.message, { error });
+
+    if (error instanceof jwt.TokenExpiredError) {
+      throw ServiceError.unauthorized('The token has expired');
+    } else if (error instanceof jwt.JsonWebTokenError) {
+      throw ServiceError.unauthorized(
+        `Invalid authentication token: ${error.message}`,
+      );
+    } else {
+      throw ServiceError.unauthorized(error.message);
+    }
+  }
+};
+
+export const checkRole = (role: string, roles: string[]): void => {
+  const hasPermission = roles.includes(role);
+
+  if (!hasPermission) {
+    throw ServiceError.forbidden(
+      'You are not allowed to view this part of the application',
+    );
+  }
 };
