@@ -136,3 +136,6 @@ dist
 .pnp.*
 
 build/
+
+.idea
+package-lock.json
