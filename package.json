@@ -7,9 +7,11 @@
   "private": true,
   "dependencies": {
     "@koa/router": "^13.1.0",
+    "@prisma/client": "^6.5.0",
     "config": "^3.3.12",
     "koa": "^2.16.0",
     "koa-bodyparser": "^4.4.1",
+    "prisma": "^6.5.0",
     "winston": "^3.17.0"
   },
   "scripts": {
@@ -29,5 +31,8 @@
     "tsx": "^4.19.3",
     "typescript": "^5.8.2",
     "typescript-eslint": "^8.28.0"
+  },
+  "prisma": {
+    "schema": "src/data/schema.prisma"
   }
 }

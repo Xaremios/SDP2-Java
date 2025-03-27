@@ -1,5 +1,7 @@
 import Koa from 'koa';
 import { getLogger } from './core/logging';
+import { initializeData } from './data';
+
 import Router from '@koa/router';
 import bodyParser from 'koa-bodyparser';
 
@@ -9,14 +11,20 @@ app.use(bodyParser());
 
 const router = new Router();
 
-app.use(async (ctx) => {
-  ctx.body = 'Hello World from TypeScript';
-});
+async function main(): Promise<void> {
+  app.use(async (ctx) => {
+    ctx.body = 'Hello World from TypeScript';
+  });
 
-app
-  .use(router.routes())
-  .use(router.allowedMethods());
+  app.listen(9000, () => {
+    getLogger().info('🚀 Server listening on http://127.0.0.1:9000');
+  });
 
-app.listen(9000, () => {
-  getLogger().info('🚀 Server listening on http://127.0.0.1:9000');
-});
+  await initializeData();
+
+  app
+    .use(router.routes())
+    .use(router.allowedMethods());
+}
+
+main();
