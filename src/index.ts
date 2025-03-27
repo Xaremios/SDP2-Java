@@ -1,30 +1,21 @@
-import Koa from 'koa';
-import { getLogger } from './core/logging';
-import { initializeData } from './data';
+import createServer from './createServer';
 
-import Router from '@koa/router';
-import bodyParser from 'koa-bodyparser';
+async function main() {
+  try {
+    const server = await createServer();
+    await server.start();
 
-const app = new Koa();
+    async function onClose() {
+      await server.stop();
+      process.exit(0);
+    }
 
-app.use(bodyParser());
-
-const router = new Router();
-
-async function main(): Promise<void> {
-  app.use(async (ctx) => {
-    ctx.body = 'Hello World from TypeScript';
-  });
-
-  app.listen(9000, () => {
-    getLogger().info('🚀 Server listening on http://127.0.0.1:9000');
-  });
-
-  await initializeData();
-
-  app
-    .use(router.routes())
-    .use(router.allowedMethods());
+    process.on('SIGTERM', onClose);
+    process.on('SIGQUIT', onClose);
+  } catch (error) {
+    console.log('\n', error);
+    process.exit(-1);
+  }
 }
 
 main();

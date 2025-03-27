@@ -12,7 +12,7 @@ model Log {
   ACTION    String   @db.VarChar(255)
   TIMESTAMP DateTime @db.DateTime(6)
   user_id   BigInt
-  User      User     @relation(fields: [user_id], references: [ID], onUpdate: Restrict, map: "FK_Log_user_id")
+  User      User     @relation(fields: [user_id], references: [id], onUpdate: Restrict, map: "FK_Log_user_id")
 
   @@index([user_id], map: "FK_Log_user_id")
 }
@@ -30,7 +30,7 @@ model Machine {
   STATUS           String?       @db.VarChar(255)
   site_id          BigInt?
   TECHNICIAN_ID    BigInt?
-  User             User?         @relation(fields: [TECHNICIAN_ID], references: [ID], onDelete: Restrict, onUpdate: Restrict, map: "FK_Machine_TECHNICIAN_ID")
+  User             User?         @relation(fields: [TECHNICIAN_ID], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "FK_Machine_TECHNICIAN_ID")
   Site             Site?         @relation(fields: [site_id], references: [ID], onDelete: Restrict, onUpdate: Restrict, map: "FK_Machine_site_id")
   Maintenance      Maintenance[]
 
@@ -50,7 +50,7 @@ model Maintenance {
   machine_id      BigInt?
   reporter_id     BigInt?
   Machine         Machine?  @relation(fields: [machine_id], references: [ID], onDelete: Restrict, onUpdate: Restrict, map: "FK_Maintenance_machine_id")
-  User            User?     @relation(fields: [reporter_id], references: [ID], onDelete: Restrict, onUpdate: Restrict, map: "FK_Maintenance_reporter_id")
+  User            User?     @relation(fields: [reporter_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "FK_Maintenance_reporter_id")
 
   @@index([machine_id], map: "FK_Maintenance_machine_id")
   @@index([reporter_id], map: "FK_Maintenance_reporter_id")
@@ -91,34 +91,34 @@ model Site {
   RESPONSIBLE_ID                 BigInt?
   Machine                        Machine[]
   Notification                   Notification[]
-  User_Site_RESPONSIBLE_IDToUser User?          @relation("Site_RESPONSIBLE_IDToUser", fields: [RESPONSIBLE_ID], references: [ID], onDelete: Restrict, onUpdate: Restrict, map: "FK_Site_RESPONSIBLE_ID")
+  User_Site_RESPONSIBLE_IDToUser User?          @relation("Site_RESPONSIBLE_IDToUser", fields: [RESPONSIBLE_ID], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "FK_Site_RESPONSIBLE_ID")
   User_User_SITE_IDToSite        User[]         @relation("User_SITE_IDToSite")
 
   @@index([RESPONSIBLE_ID], map: "FK_Site_RESPONSIBLE_ID")
 }
 
 model User {
-  ID                             BigInt        @id @default(autoincrement())
-  ACTIVE                         Boolean?      @default(false)
-  DOB                            DateTime?     @db.Date
-  EMAIL                          String?       @db.VarChar(255)
-  FIRSTNAME                      String?       @db.VarChar(255)
-  LASTNAME                       String?       @db.VarChar(255)
-  PASSWORD                       String?       @db.VarChar(255)
-  PHONE                          String?       @db.VarChar(255)
-  ROLE                           String?       @db.VarChar(255)
-  BOX                            String?       @db.VarChar(255)
-  CITY                           String?       @db.VarChar(255)
-  COUNTRY                        String?       @db.VarChar(255)
-  STREET                         String?       @db.VarChar(255)
-  STREETNUMBER                   Int?
-  ZIPCODE                        Int?
-  SITE_ID                        BigInt?
+  id                             BigInt        @id @default(autoincrement())
+  active                         Boolean       @default(false)
+  dob                            DateTime      @db.Date
+  email                          String        @db.VarChar(255) @Unique
+  firstname                      String        @db.VarChar(255)
+  lastname                       String        @db.VarChar(255)
+  password                       String        @db.VarChar(255)
+  phone                          String        @db.VarChar(255)
+  role                           String        @db.VarChar(255)
+  box                            String        @db.VarChar(255)
+  city                           String        @db.VarChar(255)
+  country                        String        @db.VarChar(255)
+  street                         String        @db.VarChar(255)
+  streetnumber                   Int
+  zipcode                        Int
+  site_id                        BigInt
   Log                            Log[]
   Machine                        Machine[]
   Maintenance                    Maintenance[]
   Site_Site_RESPONSIBLE_IDToUser Site[]        @relation("Site_RESPONSIBLE_IDToUser")
-  Site_User_SITE_IDToSite        Site?         @relation("User_SITE_IDToSite", fields: [SITE_ID], references: [ID], onDelete: Restrict, onUpdate: Restrict, map: "FK_User_SITE_ID")
+  Site_User_SITE_IDToSite        Site?         @relation("User_SITE_IDToSite", fields: [site_id], references: [ID], onDelete: Restrict, onUpdate: Restrict, map: "FK_User_SITE_ID")
 
-  @@index([SITE_ID], map: "FK_User_SITE_ID")
+  @@index([site_id], map: "FK_User_SITE_ID")
 }
