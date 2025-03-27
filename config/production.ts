@@ -1,4 +1,5 @@
 export default {
+  port: 9000,
   log: {
     level: 'info',
     disabled: false,
@@ -13,4 +14,9 @@ export default {
     },
     maxDelay: '5000',
   },
+  cors: {
+    origins: ['http://localhost:5173'],
+    maxAge: 3 * 60 * 60,
+  },
+
 };
