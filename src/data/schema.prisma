@@ -101,7 +101,7 @@ model User {
   id                             BigInt        @id @default(autoincrement())
   active                         Boolean       @default(false)
   dob                            DateTime      @db.Date
-  email                          String        @db.VarChar(255) @Unique
+  email                          String        @db.VarChar(255)
   firstname                      String        @db.VarChar(255)
   lastname                       String        @db.VarChar(255)
   password                       String        @db.VarChar(255)
