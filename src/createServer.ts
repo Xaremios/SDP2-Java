@@ -5,6 +5,7 @@ import { getLogger } from './core/logging';
 import { initializeData, shutdownData } from './data';
 import installMiddlewares from './core/installMiddlewares';
 import installRest from './rest';
+
 import type {
   KoaApplication,
   ShopfloorAppContext,

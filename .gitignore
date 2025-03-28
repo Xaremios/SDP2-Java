@@ -139,3 +139,5 @@ build/
 
 .idea
 package-lock.json
+
+.env.test

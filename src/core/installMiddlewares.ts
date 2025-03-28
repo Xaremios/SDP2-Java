@@ -47,6 +47,7 @@ export default function installMiddlewares(app: KoaApplication) {
   });
 
   app.use(bodyParser());
+
   app.use(koaHelmet({
     contentSecurityPolicy: !isDevelopment,
   }));
