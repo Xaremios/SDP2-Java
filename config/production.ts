@@ -3,4 +3,5 @@ export default {
     level: 'info',
     disabled: false,
   },
+  port: 9000,
 };
