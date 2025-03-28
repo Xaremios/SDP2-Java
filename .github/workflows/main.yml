@@ -21,7 +21,7 @@ jobs:
     - name: Install modules
       run: corepack enable && yarn
     - name: migrate database
-      run: yarn env-cmd -f .env.test prisma migrate reset && yarn env-cmd -f .env.test prisma migrate test --skip-seed
+      run: yarn env-cmd -f .env.test prisma migrate reset --force && yarn env-cmd -f .env.test prisma migrate test --skip-seed --force
     - name: Run ESLint
       run: yarn lint
     - name: Run Jest
