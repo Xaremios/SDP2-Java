@@ -107,7 +107,7 @@ model User {
   password                       String        @db.VarChar(255)
   phone                          String        @db.VarChar(255)
   role                           String        @db.VarChar(255)
-  box                            String        @db.VarChar(255)
+  box                            String?        @db.VarChar(255)
   city                           String        @db.VarChar(255)
   country                        String        @db.VarChar(255)
   street                         String        @db.VarChar(255)
