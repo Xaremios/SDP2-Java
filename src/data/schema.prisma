@@ -113,7 +113,7 @@ model User {
   street                         String        @db.VarChar(255)
   streetnumber                   Int
   zipcode                        Int
-  site_id                        BigInt
+  site_id                        BigInt?
   Log                            Log[]
   Machine                        Machine[]
   Maintenance                    Maintenance[]
