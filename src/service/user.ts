@@ -87,7 +87,7 @@ export const login = async (
   email: string,
   password: string,
 ): Promise<string> => {
-  const user = await prisma.user.findFirst({ where: { email } });
+  const user = await prisma.user.findUnique({ where: { email } });
 
   if (!user) {
     // DO NOT expose we don't know the user

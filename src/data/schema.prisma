@@ -120,5 +120,6 @@ model User {
   Site_Site_RESPONSIBLE_IDToUser Site[]        @relation("Site_RESPONSIBLE_IDToUser")
   Site_User_SITE_IDToSite        Site?         @relation("User_SITE_IDToSite", fields: [site_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "FK_User_SITE_ID")
 
+  @@unique(email)
   @@index([site_id], map: "FK_User_SITE_ID")
 }
