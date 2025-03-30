@@ -2,13 +2,14 @@ import supertest from 'supertest';
 import type {Server} from '../../src/createServer';
 import createServer from '../../src/createServer';
 import {prisma} from '../../src/data';
+import {hashPassword} from '../../src/core/password';
 
 export default function withServer(setter: (s: supertest.Agent) => void): void {
   let server: Server;
 
   beforeAll(async () => {
     server = await createServer();
-
+    const passwordHash = await hashPassword('kaas');
     await prisma.user.createMany({
       data: [
         {
@@ -18,7 +19,7 @@ export default function withServer(setter: (s: supertest.Agent) => void): void {
           email: 'test@test.com',
           firstname: 'Test',
           lastname: 'user',
-          password: 'kaas',
+          password: passwordHash,
           phone: '4677356732',
           role: 'ADMINISTRATOR',
           city: 'Stad',
@@ -35,7 +36,7 @@ export default function withServer(setter: (s: supertest.Agent) => void): void {
           email: 'test2@test.com',
           firstname: 'Test',
           lastname: 'user2',
-          password: 'kaas',
+          password: passwordHash,
           phone: '4677356732',
           role: 'RESPONSIBLE',
           city: 'Stad',
@@ -80,7 +81,11 @@ export default function withServer(setter: (s: supertest.Agent) => void): void {
   });
 
   afterAll(async () => {
-
+    await prisma.user.updateMany({
+      data: {
+        site_id: null,
+      },
+    });
     await prisma.site.deleteMany();
     await prisma.user.deleteMany();
     await server.stop();
