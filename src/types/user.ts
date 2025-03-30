@@ -1,4 +1,4 @@
-import type { Entity } from './common';
+import type { Entity, ListResponse } from './common';
 
 export interface User extends Entity {
   active: boolean;
@@ -8,8 +8,8 @@ export interface User extends Entity {
   lastname: string;
   password: string;
   role: string;
-  phone: string;
-  box: string;
+  phone: string | null;
+  box: string | null;
   city: string;
   country: string;
   street: string;
@@ -26,8 +26,8 @@ export interface UserCreateInput {
   lastname: string;
   password: string;
   role: string;
-  phone: string;
-  box: string;
+  phone: string | null;
+  box: string | null;
   city: string;
   country: string;
   street: string;
@@ -51,3 +51,10 @@ export interface PublicUser extends Pick<User, 'id' | 'firstname' | 'lastname' |
 export interface UserUpdateInput
   extends Pick<UserCreateInput, 'firstname' | 'lastname' | 'email' | 'dob' | 'phone' | 'active'
   | 'box' | 'city' | 'country' | 'role' | 'street'| 'streetnumber' | 'zipcode' | 'site_id'> {}
+
+export interface GetUserRequest {
+  id: number | 'me';
+}
+
+export interface GetAllUsersResponse extends ListResponse<PublicUser> {}
+export interface GetUserByIdResponse extends PublicUser {}

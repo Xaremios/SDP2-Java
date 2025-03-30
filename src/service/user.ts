@@ -108,6 +108,21 @@ export const login = async (
   return await generateJWT(user);
 };
 
+export const getAll = async (): Promise<PublicUser[]> => {
+  const users = await prisma.user.findMany();
+  return users.map(makeExposedUser);
+};
+
+export const getById = async (id: number): Promise<PublicUser> => {
+  const user = await prisma.user.findUnique({ where: { id } });
+
+  if (!user) {
+    throw ServiceError.notFound('No user with this id exists');
+  }
+
+  return makeExposedUser(user);
+};
+
 export const checkAndParseSession = async (
   authHeader?: string,
 ): Promise<SessionInfo> => {
