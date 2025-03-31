@@ -85,31 +85,34 @@ describe('Sessions', () => {
       expect(response.body.stack).toBeTruthy();
     });
 
-    it('should 401 with invalid email', async () => {
+    it('should 400 with invalid email', async () => {
       const response = await supertest.post(url)
         .send({
           email: 'invalid',
           password: 'kaas',
         });
 
-      expect(response.statusCode).toBe(401);
-      expect(response.body.code).toBe('UNAUTHORIZED');
+      expect(response.statusCode).toBe(400);
+      expect(response.body.code).toBe('VALIDATION_FAILED');
+      expect(response.body.details.body).toHaveProperty('email');
     });
 
-    it('should 401 when no password given', async () => {
+    it('should 400 when no password given', async () => {
       const response = await supertest.post(url)
         .send({ email: 'test3@test.com' });
 
-      expect(response.statusCode).toBe(401);
-      expect(response.body.code).toBe('UNAUTHORIZED');
+      expect(response.statusCode).toBe(400);
+      expect(response.body.code).toBe('VALIDATION_FAILED');
+      expect(response.body.details.body).toHaveProperty('password');
     });
 
-    it('should 401 when no email given', async () => {
+    it('should 400 when no email given', async () => {
       const response = await supertest.post(url)
         .send({ password: 'kaas' });
 
-      expect(response.statusCode).toBe(401);
-      expect(response.body.code).toBe('UNAUTHORIZED');
+      expect(response.statusCode).toBe(400);
+      expect(response.body.code).toBe('VALIDATION_FAILED');
+      expect(response.body.details.body).toHaveProperty('email');
     });
   });
 });
