@@ -24,7 +24,8 @@ describe('Users', () => {
       expect(response.statusCode).toBe(200);
       expect(response.body).toMatchObject({
         id: 1,
-        name: 'Test User',
+        firstname: 'Test',
+        lastname: 'user',
       });
     });
 
@@ -34,7 +35,8 @@ describe('Users', () => {
       expect(response.statusCode).toBe(200);
       expect(response.body).toMatchObject({
         id: 1,
-        name: 'Test User',
+        firstname: 'Test',
+        lastname: 'user',
       });
     });
 
