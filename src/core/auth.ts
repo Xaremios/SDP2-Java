@@ -22,10 +22,10 @@ export const requireAuthentication = async (ctx: KoaContext, next: Next) => {
 };
 
 export const makeRequireRole =
-  (role: string) => async (ctx: KoaContext, next: Next) => {
-    const { roles = [] } = ctx.state.session;
+  (userRole: string) => async (ctx: KoaContext, next: Next) => {
+    const { role = '' } = ctx.state.session;
 
-    userService.checkRole(role, roles);
+    userService.checkRole(userRole, role);
 
     return next();
   };
