@@ -116,6 +116,9 @@ export const getAll = async (): Promise<PublicUser[]> => {
 export const getById = async (id: number): Promise<PublicUser> => {
   const user = await prisma.user.findUnique({ where: { id } });
 
+  getLogger().warn(id);
+  getLogger().warn(user);
+  
   if (!user) {
     throw ServiceError.notFound('No user with this id exists');
   }
@@ -137,11 +140,11 @@ export const checkAndParseSession = async (
   const authToken = authHeader.substring(7);
 
   try {
-    const { roles, sub } = await verifyJWT(authToken);
+    const { role, sub } = await verifyJWT(authToken);
 
     return {
       userId: Number(sub),
-      roles,
+      role,
     };
   } catch (error: any) {
     getLogger().error(error.message, { error });
@@ -158,8 +161,8 @@ export const checkAndParseSession = async (
   }
 };
 
-export const checkRole = (role: string, roles: string[]): void => {
-  const hasPermission = roles.includes(role);
+export const checkRole = (role: string, userRole: string): void => {
+  const hasPermission = userRole == role;
 
   if (!hasPermission) {
     throw ServiceError.forbidden(
