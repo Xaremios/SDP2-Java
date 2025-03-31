@@ -15,7 +15,7 @@ export interface User extends Entity {
   street: string;
   streetnumber: number;
   zipcode: number;
-  site_id: bigint | null;
+  site_id: number | null;
 }
 
 export interface UserCreateInput {
@@ -33,7 +33,7 @@ export interface UserCreateInput {
   street: string;
   streetnumber: number;
   zipcode: number;
-  site_id: bigint | null;
+  site_id: number | null;
 }
 
 export interface LoginRequest {

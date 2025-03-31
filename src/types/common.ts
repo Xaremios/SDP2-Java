@@ -1,5 +1,5 @@
 export interface Entity {
-  id: bigint;
+  id: number;
 }
 
 export interface ListResponse<T> {
