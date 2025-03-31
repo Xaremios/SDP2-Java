@@ -8,17 +8,17 @@ datasource db {
 }
 
 model Log {
-  id        BigInt   @id @default(autoincrement())
+  id        Int   @id @default(autoincrement())
   action    String   @db.VarChar(255)
   timestamp DateTime @db.DateTime(6)
-  user_id   BigInt
+  user_id   Int
   User      User     @relation(fields: [user_id], references: [id], onUpdate: Restrict, map: "FK_Log_user_id")
 
   @@index([user_id], map: "FK_Log_user_id")
 }
 
 model Machine {
-  id               BigInt        @id @default(autoincrement())
+  id               Int        @id @default(autoincrement())
   active           Boolean?      @default(false)
   code             String?       @db.VarChar(255)
   image            Bytes?
@@ -28,8 +28,8 @@ model Machine {
   productinfo      String?       @db.VarChar(255)
   productionstatus String?       @db.VarChar(255)
   status           String?       @db.VarChar(255)
-  site_id          BigInt?
-  technician_id    BigInt?
+  site_id          Int?
+  technician_id    Int?
   User             User?         @relation(fields: [technician_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "FK_Machine_TECHNICIAN_ID")
   Site             Site?         @relation(fields: [site_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "FK_Machine_site_id")
   Maintenance      Maintenance[]
@@ -39,7 +39,7 @@ model Machine {
 }
 
 model Maintenance {
-  id              BigInt    @id @default(autoincrement())
+  id              Int    @id @default(autoincrement())
   endtime         DateTime? @db.Time(6)
   maintenancedate DateTime? @db.Date
   reason          String?   @db.VarChar(255)
@@ -47,8 +47,8 @@ model Maintenance {
   report          Bytes?
   starttime       DateTime? @db.Time(6)
   status          String?   @db.VarChar(255)
-  machine_id      BigInt?
-  reporter_id     BigInt?
+  machine_id      Int?
+  reporter_id     Int?
   Machine         Machine?  @relation(fields: [machine_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "FK_Maintenance_machine_id")
   User            User?     @relation(fields: [reporter_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "FK_Maintenance_reporter_id")
 
@@ -57,11 +57,11 @@ model Maintenance {
 }
 
 model Notification {
-  id                        BigInt                      @id @default(autoincrement())
+  id                        Int                      @id @default(autoincrement())
   description               String                      @db.VarChar(255)
   timestamp                 DateTime                    @db.DateTime(6)
   title                     String                      @db.VarChar(255)
-  site_id                   BigInt
+  site_id                   Int
   Site                      Site                        @relation(fields: [site_id], references: [id], onUpdate: Restrict, map: "FK_Notification_site_id")
   NotificationEntity_LABELS NotificationEntity_LABELS[] @ignore
 
@@ -70,7 +70,7 @@ model Notification {
 
 /// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
 model NotificationEntity_LABELS {
-  NotificationEntity_id BigInt?
+  NotificationEntity_id Int?
   labels                String?       @db.VarChar(255)
   Notification          Notification? @relation(fields: [NotificationEntity_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "FK_NotificationEntity_LABELS_NotificationEntity_id")
 
@@ -79,7 +79,7 @@ model NotificationEntity_LABELS {
 }
 
 model Site {
-  id                             BigInt         @id @default(autoincrement())
+  id                             Int         @id @default(autoincrement())
   active                         Boolean?       @default(false)
   name                           String?        @db.VarChar(255)
   box                            String?        @db.VarChar(255)
@@ -88,7 +88,7 @@ model Site {
   street                         String?        @db.VarChar(255)
   streetnumber                   Int?
   zipcode                        Int?
-  responsible_id                 BigInt?
+  responsible_id                 Int?
   Machine                        Machine[]
   Notification                   Notification[]
   User_Site_RESPONSIBLE_IDToUser User?          @relation("Site_RESPONSIBLE_IDToUser", fields: [responsible_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "FK_Site_RESPONSIBLE_ID")
@@ -98,7 +98,7 @@ model Site {
 }
 
 model User {
-  id                             BigInt        @id @default(autoincrement())
+  id                             Int        @id @default(autoincrement())
   active                         Boolean       @default(false)
   dob                            DateTime      @db.Date
   email                          String        @db.VarChar(255)
@@ -113,7 +113,7 @@ model User {
   street                         String        @db.VarChar(255)
   streetnumber                   Int
   zipcode                        Int
-  site_id                        BigInt?
+  site_id                        Int?
   Log                            Log[]
   Machine                        Machine[]
   Maintenance                    Maintenance[]
