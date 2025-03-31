@@ -1,8 +1,11 @@
 import type { ParameterizedContext } from 'koa';
 import type Application from 'koa';
 import type Router from '@koa/router';
+import type { SessionInfo } from './auth';
 
-export interface ShopfloorAppState {}
+export interface ShopfloorAppState {
+  session: SessionInfo;
+}
 
 export interface ShopfloorAppContext<
   Params = unknown,

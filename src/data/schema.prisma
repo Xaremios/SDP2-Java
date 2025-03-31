@@ -8,61 +8,61 @@ datasource db {
 }
 
 model Log {
-  ID        BigInt   @id @default(autoincrement())
-  ACTION    String   @db.VarChar(255)
-  TIMESTAMP DateTime @db.DateTime(6)
-  user_id   BigInt
-  User      User     @relation(fields: [user_id], references: [ID], onUpdate: Restrict, map: "FK_Log_user_id")
+  id        Int   @id @default(autoincrement())
+  action    String   @db.VarChar(255)
+  timestamp DateTime @db.DateTime(6)
+  user_id   Int
+  User      User     @relation(fields: [user_id], references: [id], onUpdate: Restrict, map: "FK_Log_user_id")
 
   @@index([user_id], map: "FK_Log_user_id")
 }
 
 model Machine {
-  ID               BigInt        @id @default(autoincrement())
-  ACTIVE           Boolean?      @default(false)
-  CODE             String?       @db.VarChar(255)
+  id               Int        @id @default(autoincrement())
+  active           Boolean?      @default(false)
+  code             String?       @db.VarChar(255)
   image            Bytes?
   image_name       String?       @db.VarChar(255)
-  LAST_DOWNTIME    DateTime?     @db.DateTime(6)
-  NAME             String?       @db.VarChar(255)
-  PRODUCTINFO      String?       @db.VarChar(255)
-  PRODUCTIONSTATUS String?       @db.VarChar(255)
-  STATUS           String?       @db.VarChar(255)
-  site_id          BigInt?
-  TECHNICIAN_ID    BigInt?
-  User             User?         @relation(fields: [TECHNICIAN_ID], references: [ID], onDelete: Restrict, onUpdate: Restrict, map: "FK_Machine_TECHNICIAN_ID")
-  Site             Site?         @relation(fields: [site_id], references: [ID], onDelete: Restrict, onUpdate: Restrict, map: "FK_Machine_site_id")
+  last_downtime    DateTime?     @db.DateTime(6)
+  name             String?       @db.VarChar(255)
+  productinfo      String?       @db.VarChar(255)
+  productionstatus String?       @db.VarChar(255)
+  status           String?       @db.VarChar(255)
+  site_id          Int?
+  technician_id    Int?
+  User             User?         @relation(fields: [technician_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "FK_Machine_TECHNICIAN_ID")
+  Site             Site?         @relation(fields: [site_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "FK_Machine_site_id")
   Maintenance      Maintenance[]
 
-  @@index([TECHNICIAN_ID], map: "FK_Machine_TECHNICIAN_ID")
+  @@index([technician_id], map: "FK_Machine_TECHNICIAN_ID")
   @@index([site_id], map: "FK_Machine_site_id")
 }
 
 model Maintenance {
-  ID              BigInt    @id @default(autoincrement())
-  ENDTIME         DateTime? @db.Time(6)
-  MAINTENANCEDATE DateTime? @db.Date
-  REASON          String?   @db.VarChar(255)
-  REMARKS         String?   @db.VarChar(255)
+  id              Int    @id @default(autoincrement())
+  endtime         DateTime? @db.Time(6)
+  maintenancedate DateTime? @db.Date
+  reason          String?   @db.VarChar(255)
+  remarks         String?   @db.VarChar(255)
   report          Bytes?
-  STARTTIME       DateTime? @db.Time(6)
-  STATUS          String?   @db.VarChar(255)
-  machine_id      BigInt?
-  reporter_id     BigInt?
-  Machine         Machine?  @relation(fields: [machine_id], references: [ID], onDelete: Restrict, onUpdate: Restrict, map: "FK_Maintenance_machine_id")
-  User            User?     @relation(fields: [reporter_id], references: [ID], onDelete: Restrict, onUpdate: Restrict, map: "FK_Maintenance_reporter_id")
+  starttime       DateTime? @db.Time(6)
+  status          String?   @db.VarChar(255)
+  machine_id      Int?
+  reporter_id     Int?
+  Machine         Machine?  @relation(fields: [machine_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "FK_Maintenance_machine_id")
+  User            User?     @relation(fields: [reporter_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "FK_Maintenance_reporter_id")
 
   @@index([machine_id], map: "FK_Maintenance_machine_id")
   @@index([reporter_id], map: "FK_Maintenance_reporter_id")
 }
 
 model Notification {
-  ID                        BigInt                      @id @default(autoincrement())
-  DESCRIPTION               String                      @db.VarChar(255)
-  TIMESTAMP                 DateTime                    @db.DateTime(6)
-  TITLE                     String                      @db.VarChar(255)
-  site_id                   BigInt
-  Site                      Site                        @relation(fields: [site_id], references: [ID], onUpdate: Restrict, map: "FK_Notification_site_id")
+  id                        Int                      @id @default(autoincrement())
+  description               String                      @db.VarChar(255)
+  timestamp                 DateTime                    @db.DateTime(6)
+  title                     String                      @db.VarChar(255)
+  site_id                   Int
+  Site                      Site                        @relation(fields: [site_id], references: [id], onUpdate: Restrict, map: "FK_Notification_site_id")
   NotificationEntity_LABELS NotificationEntity_LABELS[] @ignore
 
   @@index([site_id], map: "FK_Notification_site_id")
@@ -70,55 +70,56 @@ model Notification {
 
 /// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
 model NotificationEntity_LABELS {
-  NotificationEntity_ID BigInt?
-  LABELS                String?       @db.VarChar(255)
-  Notification          Notification? @relation(fields: [NotificationEntity_ID], references: [ID], onDelete: Restrict, onUpdate: Restrict, map: "FK_NotificationEntity_LABELS_NotificationEntity_ID")
+  NotificationEntity_id Int?
+  labels                String?       @db.VarChar(255)
+  Notification          Notification? @relation(fields: [NotificationEntity_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "FK_NotificationEntity_LABELS_NotificationEntity_id")
 
-  @@index([NotificationEntity_ID], map: "FK_NotificationEntity_LABELS_NotificationEntity_ID")
+  @@index([NotificationEntity_id], map: "FK_NotificationEntity_LABELS_NotificationEntity_id")
   @@ignore
 }
 
 model Site {
-  ID                             BigInt         @id @default(autoincrement())
-  ACTIVE                         Boolean?       @default(false)
-  NAME                           String?        @db.VarChar(255)
-  BOX                            String?        @db.VarChar(255)
-  CITY                           String?        @db.VarChar(255)
-  COUNTRY                        String?        @db.VarChar(255)
-  STREET                         String?        @db.VarChar(255)
-  STREETNUMBER                   Int?
-  ZIPCODE                        Int?
-  RESPONSIBLE_ID                 BigInt?
+  id                             Int         @id @default(autoincrement())
+  active                         Boolean?       @default(false)
+  name                           String?        @db.VarChar(255)
+  box                            String?        @db.VarChar(255)
+  city                           String?        @db.VarChar(255)
+  country                        String?        @db.VarChar(255)
+  street                         String?        @db.VarChar(255)
+  streetnumber                   Int?
+  zipcode                        Int?
+  responsible_id                 Int?
   Machine                        Machine[]
   Notification                   Notification[]
-  User_Site_RESPONSIBLE_IDToUser User?          @relation("Site_RESPONSIBLE_IDToUser", fields: [RESPONSIBLE_ID], references: [ID], onDelete: Restrict, onUpdate: Restrict, map: "FK_Site_RESPONSIBLE_ID")
+  User_Site_RESPONSIBLE_IDToUser User?          @relation("Site_RESPONSIBLE_IDToUser", fields: [responsible_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "FK_Site_RESPONSIBLE_ID")
   User_User_SITE_IDToSite        User[]         @relation("User_SITE_IDToSite")
 
-  @@index([RESPONSIBLE_ID], map: "FK_Site_RESPONSIBLE_ID")
+  @@index([responsible_id], map: "FK_Site_RESPONSIBLE_ID")
 }
 
 model User {
-  ID                             BigInt        @id @default(autoincrement())
-  ACTIVE                         Boolean?      @default(false)
-  DOB                            DateTime?     @db.Date
-  EMAIL                          String?       @db.VarChar(255)
-  FIRSTNAME                      String?       @db.VarChar(255)
-  LASTNAME                       String?       @db.VarChar(255)
-  PASSWORD                       String?       @db.VarChar(255)
-  PHONE                          String?       @db.VarChar(255)
-  ROLE                           String?       @db.VarChar(255)
-  BOX                            String?       @db.VarChar(255)
-  CITY                           String?       @db.VarChar(255)
-  COUNTRY                        String?       @db.VarChar(255)
-  STREET                         String?       @db.VarChar(255)
-  STREETNUMBER                   Int?
-  ZIPCODE                        Int?
-  SITE_ID                        BigInt?
+  id                             Int        @id @default(autoincrement())
+  active                         Boolean       @default(false)
+  dob                            DateTime      @db.Date
+  email                          String        @db.VarChar(255)
+  firstname                      String        @db.VarChar(255)
+  lastname                       String        @db.VarChar(255)
+  password                       String        @db.VarChar(255)
+  phone                          String?        @db.VarChar(255)
+  role                           String        @db.VarChar(255)
+  box                            String?        @db.VarChar(255)
+  city                           String        @db.VarChar(255)
+  country                        String        @db.VarChar(255)
+  street                         String        @db.VarChar(255)
+  streetnumber                   Int
+  zipcode                        Int
+  site_id                        Int?
   Log                            Log[]
   Machine                        Machine[]
   Maintenance                    Maintenance[]
   Site_Site_RESPONSIBLE_IDToUser Site[]        @relation("Site_RESPONSIBLE_IDToUser")
-  Site_User_SITE_IDToSite        Site?         @relation("User_SITE_IDToSite", fields: [SITE_ID], references: [ID], onDelete: Restrict, onUpdate: Restrict, map: "FK_User_SITE_ID")
+  Site_User_SITE_IDToSite        Site?         @relation("User_SITE_IDToSite", fields: [site_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "FK_User_SITE_ID")
 
-  @@index([SITE_ID], map: "FK_User_SITE_ID")
+  @@unique(email)
+  @@index([site_id], map: "FK_User_SITE_ID")
 }
