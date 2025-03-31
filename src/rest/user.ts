@@ -10,6 +10,8 @@ import type {
 } from '../types/user';
 import { requireAuthentication, makeRequireRole } from '../core/auth';
 import Role from '../core/roles';
+import Joi from 'joi';
+import validate from '../core/validation';
 
 const checkUserId = (ctx: KoaContext<unknown, GetUserRequest>, next: Next) => {
   const { userId, roles } = ctx.state.session;
@@ -30,6 +32,7 @@ const getAllUsers = async (ctx: KoaContext<GetAllUsersResponse>) => {
   const users = await userService.getAll();
   ctx.body = { items: users };
 };
+getAllUsers.validationScheme = null;
 
 const getUserById = async (ctx: KoaContext<GetUserByIdResponse, GetUserRequest>) => {
   const user = await userService.getById(
@@ -37,6 +40,14 @@ const getUserById = async (ctx: KoaContext<GetUserByIdResponse, GetUserRequest>)
   );
   ctx.status = 200;
   ctx.body = user;
+};
+getUserById.validationScheme = {
+  params: {
+    id: Joi.alternatives().try(
+      Joi.number().integer().positive(),
+      Joi.string().valid('me'),
+    ),
+  },
 };
 
 export default (parent: KoaRouter) => {
@@ -48,12 +59,14 @@ export default (parent: KoaRouter) => {
     '/',
     requireAuthentication,
     requireAdmin,
+    validate(getAllUsers.validationScheme),
     getAllUsers,
   );
   router.get(
     '/:id',
     requireAuthentication,
     checkUserId,
+    validate(getUserById.validationScheme),
     getUserById,
   );
 
