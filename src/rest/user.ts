@@ -14,6 +14,8 @@ import Joi from 'joi';
 import validate from '../core/validation';
 import { getLogger } from '../core/logging';
 
+const VALID_ROLES = ['ADMINISTRATOR', 'MANAGER', 'RESPONSIBLE', 'TECHNICIAN'];
+
 const checkUserId = (ctx: KoaContext<unknown, GetUserRequest>, next: Next) => {
   const { userId, role } = ctx.state.session;
   const { id } = ctx.params;
@@ -30,10 +32,15 @@ const checkUserId = (ctx: KoaContext<unknown, GetUserRequest>, next: Next) => {
 };
 
 const getAllUsers = async (ctx: KoaContext<GetAllUsersResponse>) => {
-  const users = await userService.getAll();
+  const { role } = ctx.query;
+  const users = await userService.getAll(role as string);
   ctx.body = { items: users };
 };
-getAllUsers.validationScheme = null;
+getAllUsers.validationScheme = {
+  query: {
+    role: Joi.string().valid(...VALID_ROLES.map((r) => r.toLowerCase())).optional(),
+  },
+};
 
 const getUserById = async (ctx: KoaContext<GetUserByIdResponse, GetUserRequest>) => {
   getLogger().warn(ctx.params.id);
