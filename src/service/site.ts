@@ -1,0 +1,129 @@
+import { prisma } from '../data';
+import type { Site, SiteCreateInput, SiteUpdateInput } from '../types/site';
+import ServiceError from '../core/serviceError';
+import Role from '../core/roles';
+import * as userService from './user';
+import handleDBError from './_handleDBError';
+
+const SITE_SELECT = {
+  id: true,
+  active: true,
+  name: true,
+  box: true,
+  city: true,
+  country: true,
+  street: true,
+  streetnumber: true,
+  zipcode: true,
+  responsible: {
+    select: {
+      id: true,
+      firstname: true,
+      lastname: true,
+      role: true,
+    },
+  },
+};
+
+export const getAll = async (userId: number, role: string): Promise<Site[]> => {
+  return prisma.site.findMany({
+    // responsible can only see own sites, else see all sites
+    where: role.includes(Role.RESPONSIBLE) ? {responsible_id: userId} : {},
+    select: SITE_SELECT,
+  });
+};
+
+export const getById = async (id: number, userId: number, role: string): Promise<Site> => {
+  const extraFilter = role.includes(Role.RESPONSIBLE) ? { responsible_id: userId } : {};
+
+  const site = await prisma.site.findUnique({
+    where: {
+      id,
+      ...extraFilter,
+    },
+    select: SITE_SELECT,
+  });
+
+  if (!site) {
+    throw ServiceError.notFound('No site with this id exists');
+  }
+
+  return site;
+};
+
+export const create = async ({
+  name,
+  box,
+  city,
+  country,
+  street,
+  streetnumber,
+  zipcode,
+  responsible_id,
+}: SiteCreateInput): Promise<Site> => {
+  try {
+    await checkSiteNameExists(name);
+    await userService.checkUserExists(responsible_id);
+
+    return await prisma.site.create({
+      data: {
+        name,
+        box,
+        city,
+        country,
+        street,
+        streetnumber,
+        zipcode,
+        responsible_id,
+      },
+      select: SITE_SELECT,
+    });
+  } catch (error) {
+    throw handleDBError(error);
+  }
+};
+
+export const updateById = async (id: number, {
+  name,
+  box,
+  city,
+  country,
+  street,
+  streetnumber,
+  zipcode,
+  responsible_id,
+}: SiteUpdateInput): Promise<Site> => {
+  try {
+    await checkSiteNameExists(name);
+    await userService.checkUserExists(responsible_id);
+
+    return await prisma.site.update({
+      where: { id },
+      data: {
+        name,
+        box,
+        city,
+        country,
+        street,
+        streetnumber,
+        zipcode,
+        responsible_id,
+      },
+      select: SITE_SELECT,
+    });
+  } catch (error) {
+    throw handleDBError(error);
+  }
+};
+
+const checkSiteNameExists = async (name: string) => {
+  const count = await prisma.site.count({
+    where: {
+      name,
+    },
+  });
+
+  if (count !== 0) {
+    throw ServiceError.notFound('Site with this name already exists');
+  }
+};
