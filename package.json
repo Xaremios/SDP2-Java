@@ -5,6 +5,13 @@
   "main": "index.ts",
   "license": "MIT",
   "private": true,
+  "scripts": {
+    "start:dev": "tsx watch --env-file .env --inspect=0.0.0.0:9001 src/index.ts",
+    "build": "tsc",
+    "lint": "eslint .",
+    "test": "env-cmd -f .env.test jest --runInBand",
+    "test:coverage": "env-cmd -f .env.test jest --runInBand --coverage"
+  },
   "dependencies": {
     "@koa/cors": "^5.0.0",
     "@koa/router": "^13.1.0",
@@ -19,13 +26,6 @@
     "koa-helmet": "^8.0.1",
     "prisma": "^6.5.0",
     "winston": "^3.17.0"
-  },
-  "scripts": {
-    "start:dev": "tsx watch --env-file .env --inspect=0.0.0.0:9001 src/index.ts",
-    "build": "tsc",
-    "lint": "eslint .",
-    "test": "env-cmd -f .env.test jest --runInBand",
-    "test:coverage": "env-cmd -f .env.test jest --runInBand --coverage"
   },
   "devDependencies": {
     "@eslint/js": "^9.23.0",
