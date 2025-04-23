@@ -94,7 +94,7 @@ export const updateById = async (id: number, {
   responsible_id,
 }: SiteUpdateInput): Promise<Site> => {
   try {
-    await checkSiteNameExists(name);
+    await checkSiteNameExists(name, id);
     await userService.checkUserExists(responsible_id);
 
     return await prisma.site.update({
@@ -116,12 +116,14 @@ export const updateById = async (id: number, {
   }
 };
 
-const checkSiteNameExists = async (name: string) => {
-  const count = await prisma.site.count({
-    where: {
-      name,
-    },
-  });
+const checkSiteNameExists = async (name: string, currentSiteId?: number) => {
+  const where: any = { name };
+
+  if (currentSiteId !== undefined) {
+    where.NOT = { id: currentSiteId };
+  }
+
+  const count = await prisma.site.count({ where });
 
   if (count !== 0) {
     throw ServiceError.notFound('Site with this name already exists');
