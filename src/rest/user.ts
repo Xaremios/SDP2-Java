@@ -64,12 +64,12 @@ getUserById.validationScheme = {
 export default (parent: KoaRouter) => {
   const router = new Router<ShopfloorAppState, ShopfloorAppContext>({ prefix: '/users' });
 
-  const requireAdmin = makeRequireRole(Role.ADMINISTRATOR);
+  const requireManagerOrAdmin = makeRequireRole(Role.MANAGER, Role.ADMINISTRATOR);
 
   router.get(
     '/',
     requireAuthentication,
-    requireAdmin,
+    requireManagerOrAdmin,
     validate(getAllUsers.validationScheme),
     getAllUsers,
   );
