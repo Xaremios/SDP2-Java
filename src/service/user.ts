@@ -163,16 +163,6 @@ export const checkAndParseSession = async (
   }
 };
 
-// export const checkRole = (role: string, userRole: string): void => {
-//   const hasPermission = userRole == role;
-
-//   if (!hasPermission) {
-//     throw ServiceError.forbidden(
-//       'You are not allowed to view this part of the application',
-//     );
-//   }
-// };
-
 export const checkRole = (roles: string[], userRole: string): void => {
   const hasPermission = roles.includes(userRole);
 

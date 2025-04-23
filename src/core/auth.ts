@@ -27,16 +27,3 @@ export const makeRequireRole =
     userService.checkRole(userRoles, role);
     return next();
   };
-
-// export const makeRequireRole =
-//   (...allowedRoles: string[]) => async (ctx: KoaContext, next: Next) => {
-//     const { role = '' } = ctx.state.session;
-//     for (const allowedRole of allowedRoles) {
-//       try {
-//         userService.checkRole(allowedRole, role);
-//         return next();
-//       } catch {
-//         continue;
-//       }
-//     }
-//   };
