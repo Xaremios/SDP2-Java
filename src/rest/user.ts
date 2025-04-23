@@ -1,18 +1,13 @@
-import type { Next } from 'koa';
+import type {Next} from 'koa';
 import Router from '@koa/router';
 import * as userService from '../service/user';
-import type { ShopfloorAppContext, ShopfloorAppState} from '../types/koa';
-import type { KoaContext, KoaRouter } from '../types/koa';
-import type {
-  GetAllUsersResponse,
-  GetUserByIdResponse,
-  GetUserRequest,
-} from '../types/user';
-import { requireAuthentication, makeRequireRole } from '../core/auth';
+import type {KoaContext, KoaRouter, ShopfloorAppContext, ShopfloorAppState} from '../types/koa';
+import type {GetAllUsersResponse, GetUserByIdResponse, GetUserRequest} from '../types/user';
+import {makeRequireRole, requireAuthentication} from '../core/auth';
 import Role from '../core/roles';
 import Joi from 'joi';
 import validate from '../core/validation';
-import { getLogger } from '../core/logging';
+import {getLogger} from '../core/logging';
 
 const VALID_ROLES = ['ADMINISTRATOR', 'MANAGER', 'RESPONSIBLE', 'TECHNICIAN'];
 

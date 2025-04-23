@@ -1,0 +1,90 @@
+import type {KoaContext, KoaRouter, ShopfloorAppContext, ShopfloorAppState} from '../types/koa';
+import type {
+  GetAllMachinesBySiteResponse,
+  GetMachineByIdResponse,
+  UpdateMachineRequest,
+  UpdateMachineResponse,
+} from '../types/machine';
+import * as machineService from '../service/machine';
+import Joi from 'joi';
+import type {IdParams} from '../types/common';
+import Router from '@koa/router';
+import {makeRequireRole, requireAuthentication} from '../core/auth';
+import Role from '../core/roles';
+import validate from '../core/validation';
+
+// GET /machines/site/:site_id
+const getAllBySiteId = async (ctx: KoaContext<GetAllMachinesBySiteResponse, { site_id: number }>) => {
+  const { site_id } = ctx.params;
+  ctx.body = {
+    items: await machineService.getAllBySiteId(site_id),
+  };
+};
+getAllBySiteId.validationScheme = {
+  params: {
+    site_id: Joi.number().positive().required(),
+  },
+};
+
+// GET /machines/:id
+const getMachineById = async (ctx: KoaContext<GetMachineByIdResponse, IdParams>) => {
+  ctx.body = await machineService.getById(
+    ctx.params.id,
+    ctx.state.session.userId,
+    ctx.state.session.role);
+};
+getMachineById.validationScheme = {
+  params: {
+    id: Joi.number().positive().required(),
+  },
+};
+
+// PUT /machines/:id
+const updateMachine = async (ctx: KoaContext<UpdateMachineResponse, IdParams, UpdateMachineRequest>) => {
+  ctx.body = await machineService.updateById(ctx.params.id, {
+    ...ctx.request.body,
+  });
+};
+updateMachine.validationScheme = {
+  params: { id: Joi.number().integer().positive() },
+  body: {
+    name: Joi.string().min(1).max(255),
+    code: Joi.string().max(255),
+    image: Joi.any().allow(null),
+    image_name: Joi.string().max(255).allow(null),
+    last_downtime: Joi.date().allow(null),
+    productinfo: Joi.string().max(255),
+    productionstatus: Joi.string().max(255),
+    status: Joi.string().max(255),
+    active: Joi.boolean(),
+    technician_id: Joi.number().integer().positive(),
+    site_id: Joi.number().integer().positive(),
+  },
+};
+
+export default (parent: KoaRouter) => {
+  const router = new Router<ShopfloorAppState, ShopfloorAppContext>({ prefix: '/machines' });
+  const requireManagerOrAdmin = makeRequireRole(Role.MANAGER, Role.ADMINISTRATOR);
+
+  router.use(requireAuthentication);
+
+  router.get(
+    '/:id',
+    validate(getMachineById.validationScheme),
+    getMachineById,
+  );
+
+  router.get(
+    '/sites/:site_id',
+    validate(getAllBySiteId.validationScheme),
+    getAllBySiteId,
+  );
+
+  router.put(
+    '/:id',
+    requireManagerOrAdmin,
+    validate(updateMachine.validationScheme),
+    updateMachine,
+  );
+  parent.use(router.routes()).use(router.allowedMethods());
+};

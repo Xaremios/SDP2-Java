@@ -1,18 +1,17 @@
 import Router from '@koa/router';
 import * as siteService from '../service/site';
-import type { ShopfloorAppContext, ShopfloorAppState} from '../types/koa';
-import type { KoaContext, KoaRouter } from '../types/koa';
-import { requireAuthentication, makeRequireRole } from '../core/auth';
+import type {KoaContext, KoaRouter, ShopfloorAppContext, ShopfloorAppState} from '../types/koa';
+import {makeRequireRole, requireAuthentication} from '../core/auth';
 import Joi from 'joi';
 import validate from '../core/validation';
-import type { IdParams } from '../types/common';
-import type { 
-  GetAllSitesResponse,
-  GetSiteByIdResponse,
+import type {IdParams} from '../types/common';
+import type {
   CreateSiteRequest,
   CreateSiteResponse,
-  UpdateSiteResponse,
+  GetAllSitesResponse,
+  GetSiteByIdResponse,
   UpdateSiteRequest,
+  UpdateSiteResponse,
 } from '../types/site';
 import Role from '../core/roles';
 
