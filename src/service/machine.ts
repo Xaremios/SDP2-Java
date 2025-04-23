@@ -1,0 +1,110 @@
+import {prisma} from '../data';
+import type {Machine, MachineUpdateInput} from '../types/machine';
+import ServiceError from '../core/serviceError';
+import handleDBError from './_handleDBError';
+import * as userService from './user';
+import Role from '../core/roles';
+
+const MACHINE_SELECT = {
+  id: true,
+  active: true,
+  code: true,
+  image: true,
+  image_name: true,
+  last_downtime: true,
+  name: true,
+  productinfo: true,
+  productionstatus: true,
+  status: true,
+  site_id: true,
+  technician_id: true,
+  User: {
+    select: {
+      id: true,
+      firstname: true,
+      lastname: true,
+      role: true,
+    },
+  },
+  Site: {
+    select: {
+      name: true,
+      city: true,
+      country: true,
+      street: true,
+      streetnumber: true,
+      zipcode: true,
+      responsible: true,
+    },
+  },
+};
+
+export const getAllBySiteId = async (siteId: number): Promise<Machine[]> => {
+  return prisma.machine.findMany({
+    where: {
+      site_id: siteId,
+    },
+    select: MACHINE_SELECT,
+  });
+};
+
+export const getById = async (id: number, userId: number, role: string): Promise<Machine> => {
+  const extraFilter = role.includes(Role.RESPONSIBLE) ? { responsible_id: userId } : {};
+
+  const machine = await prisma.machine.findUnique({
+    where: {
+      id,
+      ...extraFilter,
+    },
+    select: MACHINE_SELECT,
+  });
+
+  if (!machine) {
+    throw ServiceError.notFound('No site with this id exists');
+  }
+
+  return machine;
+};
+
+export const updateById = async (
+  id: number,
+  {
+    name,
+    code,
+    image,
+    image_name,
+    last_downtime,
+    productinfo,
+    productionstatus,
+    status,
+    active,
+    site_id,
+    technician_id,
+  }: MachineUpdateInput,
+): Promise<Machine> => {
+  try {
+    if (technician_id) {
+      await userService.checkUserExists(technician_id);
+    }
+
+    return await prisma.machine.update({
+      where: { id },
+      data: {
+        name,
+        code,
+        image,
+        image_name,
+        last_downtime,
+        productinfo,
+        productionstatus,
+        status,
+        active,
+        site_id,
+        technician_id,
+      },
+      select: MACHINE_SELECT,
+    });
+  } catch (error) {
+    throw handleDBError(error);
+  }
+};

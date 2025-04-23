@@ -1,13 +1,8 @@
 import Router from '@koa/router';
 import * as userService from '../service/user';
-import type {
-  KoaContext,
-  KoaRouter,
-  ShopfloorAppState,
-  ShopfloorAppContext,
-} from '../types/koa';
-import type { LoginResponse, LoginRequest } from '../types/user';
-import { authDelay } from '../core/auth';
+import type {KoaContext, KoaRouter, ShopfloorAppContext, ShopfloorAppState} from '../types/koa';
+import type {LoginRequest, LoginResponse} from '../types/user';
+import {authDelay} from '../core/auth';
 import Joi from 'joi';
 import validate from '../core/validation';
 

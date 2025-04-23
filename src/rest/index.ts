@@ -2,7 +2,8 @@ import Router from '@koa/router';
 import installSessionRouter from './session';
 import installUserRouter from './user';
 import installSiteRouter from './site';
-import type { ShopfloorAppContext, ShopfloorAppState, KoaApplication } from '../types/koa';
+import installMachineRouter from './machine';
+import type {KoaApplication, ShopfloorAppContext, ShopfloorAppState} from '../types/koa';
 
 export default (app: KoaApplication) => {
   const router = new Router<ShopfloorAppState, ShopfloorAppContext>({
@@ -12,6 +13,7 @@ export default (app: KoaApplication) => {
   installSessionRouter(router);
   installUserRouter(router);
   installSiteRouter(router);
+  installMachineRouter(router);
   
   app.use(router.routes())
     .use(router.allowedMethods());
