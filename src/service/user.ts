@@ -1,11 +1,11 @@
-import type { User, UserCreateInput, PublicUser } from '../types/user';
-import { hashPassword, verifyPassword } from '../core/password';
-import { prisma } from '../data';
+import type {PublicUser, User, UserCreateInput} from '../types/user';
+import {hashPassword, verifyPassword} from '../core/password';
+import {prisma} from '../data';
 import ServiceError from '../core/serviceError';
 import jwt from 'jsonwebtoken';
-import { getLogger } from '../core/logging';
-import { generateJWT, verifyJWT } from '../core/jwt';
-import type { SessionInfo } from '../types/auth';
+import {getLogger} from '../core/logging';
+import {generateJWT, verifyJWT} from '../core/jwt';
+import type {SessionInfo} from '../types/auth';
 
 const makeExposedUser = ({
   id,
@@ -70,7 +70,7 @@ export const register = async ({
       country,
       dob,
       email,
-      phone,
+      phone: phone ?? '',
       role,
       street,
       streetnumber,
