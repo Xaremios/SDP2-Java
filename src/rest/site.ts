@@ -1,0 +1,115 @@
+import Router from '@koa/router';
+import * as siteService from '../service/site';
+import type { ShopfloorAppContext, ShopfloorAppState} from '../types/koa';
+import type { KoaContext, KoaRouter } from '../types/koa';
+import { requireAuthentication, makeRequireRole } from '../core/auth';
+import Joi from 'joi';
+import validate from '../core/validation';
+import type { IdParams } from '../types/common';
+import type { 
+  GetAllSitesResponse,
+  GetSiteByIdResponse,
+  CreateSiteRequest,
+  CreateSiteResponse,
+  UpdateSiteResponse,
+  UpdateSiteRequest,
+} from '../types/site';
+import Role from '../core/roles';
+
+const getAllSites = async (ctx: KoaContext<GetAllSitesResponse>) => {
+  ctx.body = {
+    items: await siteService.getAll(
+      ctx.state.session.userId,
+      ctx.state.session.role,
+    ),
+  };
+};
+getAllSites.validationScheme = null;
+
+const getSiteById = async (ctx: KoaContext<GetSiteByIdResponse, IdParams>) => {
+  ctx.body = await siteService.getById(
+    ctx.params.id, 
+    ctx.state.session.userId,
+    ctx.state.session.role,
+  );
+};
+getSiteById.validationScheme = {
+  params: {
+    id: Joi.number().integer().positive(),
+  },
+};
+
+const createSite = async (ctx: KoaContext<CreateSiteResponse, void, CreateSiteRequest>) => {
+  const newSite = await siteService.create({
+    ...ctx.request.body,
+  });
+
+  ctx.status = 201;
+  ctx.body = newSite;
+};
+createSite.validationScheme = {
+  body: {
+    name: Joi.string().min(1).max(255),
+    box: Joi.string().max(255).allow(null).optional(),
+    city: Joi.string().min(1).max(255),
+    country: Joi.string().min(1).max(255),
+    street: Joi.string().min(1).max(255),
+    streetnumber: Joi.number().integer().positive(),
+    zipcode: Joi.number().integer().positive(),
+    responsible_id: Joi.number().integer().positive(),
+  },
+};
+
+const updateSite = async (ctx: KoaContext<UpdateSiteResponse, IdParams, UpdateSiteRequest>) => {
+  ctx.body = await siteService.updateById(ctx.params.id, {
+    ...ctx.request.body,
+  });
+};
+updateSite.validationScheme = {
+  params: { id: Joi.number().integer().positive() },
+  body: {
+    name: Joi.string().min(1).max(255),
+    box: Joi.string().max(255).allow(null).optional(),
+    city: Joi.string().min(1).max(255),
+    country: Joi.string().min(1).max(255),
+    street: Joi.string().min(1).max(255),
+    streetnumber: Joi.number().integer().positive(),
+    zipcode: Joi.number().integer().positive(),
+    responsible_id: Joi.number().integer().positive(),
+  },
+};
+
+export default (parent: KoaRouter) => {
+  const router = new Router<ShopfloorAppState, ShopfloorAppContext>({ prefix: '/sites' });
+
+  const requireManagerOrAdmin = makeRequireRole(Role.MANAGER, Role.ADMINISTRATOR) ;
+
+  router.use(requireAuthentication);
+
+  router.get(
+    '/',
+    validate(getAllSites.validationScheme),
+    getAllSites,
+  );
+  router.post(
+    '/', 
+    requireManagerOrAdmin,
+    validate(createSite.validationScheme), 
+    createSite,
+  );
+  router.get(
+    '/:id',
+    validate(getSiteById.validationScheme),
+    getSiteById,
+  );
+  router.put(
+    '/:id', 
+    requireManagerOrAdmin,
+    validate(updateSite.validationScheme), 
+    updateSite,
+  );
+
+  parent
+    .use(router.routes())
+    .use(router.allowedMethods());
+};

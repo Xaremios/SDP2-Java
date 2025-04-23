@@ -108,8 +108,10 @@ export const login = async (
   return await generateJWT(user);
 };
 
-export const getAll = async (): Promise<PublicUser[]> => {
-  const users = await prisma.user.findMany();
+export const getAll = async (role?: string): Promise<PublicUser[]> => {
+  const whereClause = role ? { role } : {};
+  const users = await prisma.user.findMany({ where: whereClause });
+
   return users.map(makeExposedUser);
 };
 
@@ -161,12 +163,24 @@ export const checkAndParseSession = async (
   }
 };
 
-export const checkRole = (role: string, userRole: string): void => {
-  const hasPermission = userRole == role;
+export const checkRole = (roles: string[], userRole: string): void => {
+  const hasPermission = roles.includes(userRole);
 
   if (!hasPermission) {
     throw ServiceError.forbidden(
       'You are not allowed to view this part of the application',
     );
+  }
+};
+
+export const checkUserExists = async (id: number) => {
+  const count = await prisma.user.count({
+    where: {
+      id,
+    },
+  });
+
+  if (count === 0) {
+    throw ServiceError.notFound('No user with this id exists');
   }
 };

@@ -14,6 +14,8 @@ import Joi from 'joi';
 import validate from '../core/validation';
 import { getLogger } from '../core/logging';
 
+const VALID_ROLES = Object.values(Role);
+
 const checkUserId = (ctx: KoaContext<unknown, GetUserRequest>, next: Next) => {
   const { userId, role } = ctx.state.session;
   const { id } = ctx.params;
@@ -30,10 +32,17 @@ const checkUserId = (ctx: KoaContext<unknown, GetUserRequest>, next: Next) => {
 };
 
 const getAllUsers = async (ctx: KoaContext<GetAllUsersResponse>) => {
-  const users = await userService.getAll();
+  // getAllUsers can be called with param role=RESPONSIBLE or role=responsible
+  // to get alle users with that role
+  const { role } = ctx.query;
+  const users = await userService.getAll(role as string);
   ctx.body = { items: users };
 };
-getAllUsers.validationScheme = null;
+getAllUsers.validationScheme = {
+  query: {
+    role: Joi.string().uppercase().valid(...VALID_ROLES).optional(),
+  },
+};
 
 const getUserById = async (ctx: KoaContext<GetUserByIdResponse, GetUserRequest>) => {
   getLogger().warn(ctx.params.id);
@@ -55,12 +64,12 @@ getUserById.validationScheme = {
 export default (parent: KoaRouter) => {
   const router = new Router<ShopfloorAppState, ShopfloorAppContext>({ prefix: '/users' });
 
-  const requireAdmin = makeRequireRole(Role.ADMINISTRATOR);
+  const requireManagerOrAdmin = makeRequireRole(Role.MANAGER, Role.ADMINISTRATOR);
 
   router.get(
     '/',
     requireAuthentication,
-    requireAdmin,
+    requireManagerOrAdmin,
     validate(getAllUsers.validationScheme),
     getAllUsers,
   );
