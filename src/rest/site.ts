@@ -16,14 +16,22 @@ import type {
 import Role from '../core/roles';
 
 const getAllSites = async (ctx: KoaContext<GetAllSitesResponse>) => {
+  const { filterActive, filterString } = ctx.query;
   ctx.body = {
     items: await siteService.getAll(
       ctx.state.session.userId,
       ctx.state.session.role,
+      filterActive === 'true' ? true : false,
+      filterString as string,
     ),
   };
 };
-getAllSites.validationScheme = null;
+getAllSites.validationScheme = {
+  query: {
+    filterActive: Joi.bool(),
+    filterString: Joi.string().min(0).max(255),
+  },
+};
 
 const getSiteById = async (ctx: KoaContext<GetSiteByIdResponse, IdParams>) => {
   ctx.body = await siteService.getById(

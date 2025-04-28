@@ -39,10 +39,27 @@ const MACHINE_SELECT = {
   },
 };
 
-export const getAllBySiteId = async (siteId: number): Promise<Machine[]> => {
+export const getAllBySiteId = async (
+  siteId: number,
+  filterActive: boolean,
+  filterString: string,
+): Promise<Machine[]> => {
   return prisma.machine.findMany({
     where: {
       site_id: siteId,
+      active: filterActive,
+      OR: [
+        {
+          code: {
+            contains: filterString,
+          },
+        },
+        {
+          name: {
+            contains: filterString,
+          },
+        },
+      ],
     },
     select: MACHINE_SELECT,
   });

@@ -15,14 +15,23 @@ import validate from '../core/validation';
 
 // GET /machines/site/:site_id
 const getAllBySiteId = async (ctx: KoaContext<GetAllMachinesBySiteResponse, { site_id: number }>) => {
+  const { filterActive, filterString } = ctx.query;
   const { site_id } = ctx.params;
   ctx.body = {
-    items: await machineService.getAllBySiteId(site_id),
+    items: await machineService.getAllBySiteId(
+      site_id,
+      filterActive === 'true' ? true : false,
+      filterString as string,
+    ),
   };
 };
 getAllBySiteId.validationScheme = {
   params: {
     site_id: Joi.number().positive().required(),
+  },
+  query: {
+    filterActive: Joi.boolean(),
+    filterString: Joi.string().min(1).max(255),
   },
 };
 
