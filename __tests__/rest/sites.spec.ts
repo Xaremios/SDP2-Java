@@ -29,7 +29,7 @@ describe('Sites (/api/sites)', () => {
   });
 
   describe('GET /api/sites', () => {
-    const url = '/api/sites';
+    const url = '/api/sites?page=1&amount=999';
 
     it('should return 401 Unauthorized when no token is provided', async () => {
       const response = await request.get(url);

@@ -15,14 +15,27 @@ import validate from '../core/validation';
 
 // GET /machines/site/:site_id
 const getAllBySiteId = async (ctx: KoaContext<GetAllMachinesBySiteResponse, { site_id: number }>) => {
+  const { page, amount } = ctx.query;
   const { site_id } = ctx.params;
   ctx.body = {
-    items: await machineService.getAllBySiteId(site_id),
+    items: await machineService.getAllBySiteId(
+      site_id,
+      parseInt(page as string),
+      parseInt(amount as string),
+    ),
+    totalCount: await machineService.getCount(
+      site_id,
+    ),
+
   };
 };
 getAllBySiteId.validationScheme = {
   params: {
     site_id: Joi.number().positive().required(),
+  },
+  query: {
+    page: Joi.number().integer().positive(),
+    amount: Joi.number().integer().positive(),
   },
 };
 

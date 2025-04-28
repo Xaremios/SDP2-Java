@@ -1,4 +1,4 @@
-import type {Entity, ListResponse} from './common';
+import type {Entity, ListWithCountResponse} from './common';
 import type {User} from './user';
 import type {Site} from './site';
 
@@ -37,8 +37,8 @@ export interface MachineUpdateInput extends MachineCreateInput {}
 export interface CreateMachineRequest extends MachineCreateInput {}
 export interface UpdateMachineRequest extends MachineUpdateInput {}
 
-export interface GetAllMachinesResponse extends ListResponse<Machine> {}
+export interface GetAllMachinesResponse extends ListWithCountResponse<Machine> {}
 export interface GetMachineByIdResponse extends Machine {}
-export interface GetAllMachinesBySiteResponse extends ListResponse<Machine> {}
+export interface GetAllMachinesBySiteResponse extends ListWithCountResponse<Machine> {}
 export interface CreateMachineResponse extends GetMachineByIdResponse {}
 export interface UpdateMachineResponse extends GetMachineByIdResponse {}
