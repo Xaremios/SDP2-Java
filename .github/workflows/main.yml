@@ -15,7 +15,7 @@ jobs:
     - name: pull docker db
       run: docker pull mariadb:11.7.2
     - name: start docker db
-      run: docker run --name mariadbtest -e MYSQL_ROOT_PASSWORD=securerootpassword -p 3306:3306 -d docker.io/library/mariadb:10.4
+      run: docker run --name mariadbtest -e MYSQL_ROOT_PASSWORD=securerootpassword -p 3306:3306 -d docker.io/library/mariadb:11.7.2
     - name: Install modules
       run: corepack enable && yarn
     - name: migrate database
