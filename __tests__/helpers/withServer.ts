@@ -106,7 +106,7 @@ export default function withServer(setter: (s: supertest.Agent) => void): void {
   });
 
   afterAll(async () => {
-    await prisma.raw('DROP schema schooldb CASCADE');
+    await prisma.$executeRawUnsafe('CALL sys.ps_truncate_all_tables(false)');
     await server.stop();
   });
 }
