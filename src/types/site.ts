@@ -1,4 +1,4 @@
-import type { Entity, ListResponse } from './common';
+import type { Entity, ListWithCountResponse } from './common';
 import type { User } from './user';
 
 export interface Site extends Entity {
@@ -29,7 +29,7 @@ export interface SiteUpdateInput extends SiteCreateInput {}
 export interface CreateSiteRequest extends SiteCreateInput {}
 export interface UpdateSiteRequest extends SiteUpdateInput {}
 
-export interface GetAllSitesResponse extends ListResponse<Site> {}
+export interface GetAllSitesResponse extends ListWithCountResponse<Site> {}
 export interface GetSiteByIdResponse extends Site {}
 export interface CreateSiteResponse extends GetSiteByIdResponse {}
 export interface UpdateSiteResponse extends GetSiteByIdResponse {}

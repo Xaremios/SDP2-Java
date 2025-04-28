@@ -24,6 +24,10 @@ const getAllSites = async (ctx: KoaContext<GetAllSitesResponse>) => {
       parseInt(page as string),
       parseInt (amount as string),
     ),
+    totalCount: await siteService.getCount(
+      ctx.state.session.userId,
+      ctx.state.session.role,
+    ),
   };
 };
 getAllSites.validationScheme = {

@@ -35,6 +35,12 @@ export const getAll = async (userId: number, role: string, page: number, amount:
   });
 };
 
+export const getCount = async (userId: number, role: string): Promise<number> => {
+  return prisma.site.count({
+    where: role.includes(Role.RESPONSIBLE) ? {responsible_id: userId} : {},
+  });
+};
+
 export const getById = async (id: number, userId: number, role: string): Promise<Site> => {
   const extraFilter = role.includes(Role.RESPONSIBLE) ? { responsible_id: userId } : {};
 

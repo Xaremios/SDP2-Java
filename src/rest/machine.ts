@@ -23,6 +23,10 @@ const getAllBySiteId = async (ctx: KoaContext<GetAllMachinesBySiteResponse, { si
       parseInt(page as string),
       parseInt(amount as string),
     ),
+    totalCount: await machineService.getCount(
+      site_id,
+    ),
+
   };
 };
 getAllBySiteId.validationScheme = {
