@@ -131,3 +131,20 @@ export const getById = async (id: number): Promise<Maintenance> => {
 
   return maintenance;
 };
+
+export const getLastMaintenanceByMachineId = async (id: number): Promise<Maintenance> => {
+  const maintenance = await prisma.maintenance.findFirst({
+    where: {
+      machine_id: id,
+    },
+    select: MAINTENANCE_SELECT_DETAIL,
+    orderBy: {
+      maintenancedate: 'desc',
+    },
+  });
+
+  if (!maintenance)
+    throw ServiceError.notFound('No maintenance found for this machine');
+
+  return maintenance;
+};
