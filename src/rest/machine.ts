@@ -12,16 +12,20 @@ import Router from '@koa/router';
 import {makeRequireRole, requireAuthentication} from '../core/auth';
 import Role from '../core/roles';
 import validate from '../core/validation';
+import machineStatus from '../core/machineStatus';
+import productionStatus from '../core/productionStatus';
 
 // GET /machines/site/:site_id
 const getAllBySiteId = async (ctx: KoaContext<GetAllMachinesBySiteResponse, { site_id: number }>) => {
-  const { filterActive, filterString, page, amount } = ctx.query;
+  const { filterActive, filterString, filterStatus, filterProductionStatus, page, amount } = ctx.query;
   const { site_id } = ctx.params;
   ctx.body = {
     items: await machineService.getAllBySiteId(
       site_id,
       filterActive === 'true' ? true : false,
       filterString as string,
+      filterStatus as string,
+      filterProductionStatus as string,
       parseInt(page as string),
       parseInt(amount as string),
     ),
@@ -37,6 +41,8 @@ getAllBySiteId.validationScheme = {
   query: {
     filterActive: Joi.boolean(),
     filterString: Joi.string().min(1).max(255),
+    filterStatus: Joi.string().uppercase().valid(...Object.values(machineStatus)),
+    filterProductionStatus: Joi.string().uppercase().valid(...Object.values(productionStatus)),
     page: Joi.number().integer().positive(),
     amount: Joi.number().integer().positive(),
   },

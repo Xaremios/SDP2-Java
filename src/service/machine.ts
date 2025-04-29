@@ -43,6 +43,8 @@ export const getAllBySiteId = async (
   siteId: number,
   filterActive: boolean,
   filterString: string,
+  filterStatus: string,
+  filterProductionStatus: string,
   page: number,
   amount: number,
 ): Promise<Machine[]> => {
@@ -50,6 +52,8 @@ export const getAllBySiteId = async (
     where: {
       site_id: siteId,
       active: filterActive,
+      status: filterStatus,
+      productionstatus: filterProductionStatus,
       OR: [
         {
           code: {
