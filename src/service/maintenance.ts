@@ -17,6 +17,7 @@ const MAINTENANCE_SELECT = {
     select: {
       code: true,
       name: true,
+      //site_id: true,
     },
   },
   User: {
@@ -29,21 +30,29 @@ const MAINTENANCE_SELECT = {
 
 export const getAllBySiteId = async (
   siteId: number, 
-  page: number, 
-  amount: number,
+  filterString: string,
 ): Promise<Maintenance[]> => {
+  
+  const idFilter = parseInt(filterString, 10);
+  const isIdValid = !isNaN(idFilter);
+
   return prisma.maintenance.findMany({
     where: {
       Machine: {
         site_id: siteId,
       },
+      OR: [
+        ...(isIdValid ? [{ id: idFilter }] : []),
+        {
+          Machine: {
+            name: {
+              contains: filterString,
+            },
+          },
+        },
+      ],
     },
     select: MAINTENANCE_SELECT,
-    skip: (page - 1) * amount,
-    take: amount,
-    orderBy: {
-      maintenancedate: 'desc',
-    },
   });
 };
 
@@ -59,14 +68,4 @@ export const getById = async (id: number): Promise<Maintenance> => {
     throw ServiceError.notFound('No maintenance with this id exists');
 
   return maintenance;
-};
-
-export const getCount = async (siteId: number): Promise<number> => {
-  return prisma.maintenance.count({
-    where: {
-      Machine: {
-        site_id: siteId,
-      },
-    },
-  });
 };
