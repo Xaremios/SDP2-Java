@@ -12,7 +12,7 @@ import validate from '../core/validation';
 
 // GET /maintenances/sites/:site_id
 const getAllBySiteId = async (ctx: KoaContext<GetAllMaintenancesBySiteResponse, { site_id: number }>) => {
-  const { page, amount, filterString, status } = ctx.query;
+  const { page, amount, filterString, status, filterLatest } = ctx.query;
   const { site_id } = ctx.params;
 
   ctx.body = {
@@ -20,8 +20,9 @@ const getAllBySiteId = async (ctx: KoaContext<GetAllMaintenancesBySiteResponse, 
       site_id,
       parseInt(page as string),
       parseInt(amount as string),
-      filterString as string,
       status as string,
+      filterLatest === 'true' ? true : false,
+      filterString as string,
     ),
     totalCount: await maintenanceService.getCount(
       site_id,
@@ -37,6 +38,7 @@ getAllBySiteId.validationScheme = {
     page: Joi.number().integer().positive(),
     amount: Joi.number().integer().positive(),
     status: Joi.string().max(255).optional(),
+    filterLatest: Joi.boolean(),
   },
 };
 

@@ -57,14 +57,15 @@ export const getAllBySiteId = async (
   siteId: number, 
   page: number, 
   amount: number,
-  filterString: string,
   status: string,
+  filterLatest: boolean,
+  filterString: string,
 ): Promise<Maintenance[]> => {
   
   const idFilter = parseInt(filterString, 10);
   const isIdValid = !isNaN(idFilter);
 
-  return prisma.maintenance.findMany({
+  const maintenances = await prisma.maintenance.findMany({
     where: {
       Machine: {
         site_id: siteId,
@@ -82,9 +83,25 @@ export const getAllBySiteId = async (
       ],
     },
     select: MAINTENANCE_SELECT,
+    orderBy: { maintenancedate: 'desc' },
     skip: (page - 1) * amount,
     take: amount,
   });
+
+  if (filterLatest) {
+    const uniqueMachines = new Set();
+    const latestMaintenances = maintenances.filter((maintenance) => {
+      if (!uniqueMachines.has(maintenance.machine_id)) {
+        uniqueMachines.add(maintenance.machine_id);
+        return true;
+      }
+      return false;
+    });
+
+    return latestMaintenances;
+  }
+
+  return maintenances;
 };
 
 export const getCount = async (siteId: number): Promise<number> => {
