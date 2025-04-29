@@ -8,7 +8,7 @@ const MAINTENANCE_SELECT = {
   maintenancedate: true,
   reason: true,
   remarks: true,
-  report: true,
+  report: false,
   starttime: true,
   status: true,
   machine_id: true,
@@ -33,6 +33,7 @@ export const getAllBySiteId = async (
   page: number, 
   amount: number,
   filterString: string,
+  status: string,
 ): Promise<Maintenance[]> => {
   
   const idFilter = parseInt(filterString, 10);
@@ -43,6 +44,7 @@ export const getAllBySiteId = async (
       Machine: {
         site_id: siteId,
       },
+      ...(status ? { status: status } : {}),
       OR: [
         ...(isIdValid ? [{ id: idFilter }] : []),
         {
