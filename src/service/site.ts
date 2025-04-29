@@ -30,6 +30,8 @@ export const getAll = async (
   role: string,
   filterActive: boolean,
   filterString: string,
+  page: number,
+  amount: number,
 ): Promise<Site[]> => {
   return prisma.site.findMany({
     // responsible can only see own sites, else see all sites
@@ -79,6 +81,14 @@ export const getAll = async (
       ],
     },
     select: SITE_SELECT,
+    skip: (page - 1) * amount,
+    take: amount,
+  });
+};
+
+export const getCount = async (userId: number, role: string): Promise<number> => {
+  return prisma.site.count({
+    where: role.includes(Role.RESPONSIBLE) ? {responsible_id: userId} : {},
   });
 };
 

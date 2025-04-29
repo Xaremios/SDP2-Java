@@ -15,13 +15,18 @@ import validate from '../core/validation';
 
 // GET /machines/site/:site_id
 const getAllBySiteId = async (ctx: KoaContext<GetAllMachinesBySiteResponse, { site_id: number }>) => {
-  const { filterActive, filterString } = ctx.query;
+  const { filterActive, filterString, page, amount } = ctx.query;
   const { site_id } = ctx.params;
   ctx.body = {
     items: await machineService.getAllBySiteId(
       site_id,
       filterActive === 'true' ? true : false,
       filterString as string,
+      parseInt(page as string),
+      parseInt(amount as string),
+    ),
+    totalCount: await machineService.getCount(
+      site_id,
     ),
   };
 };
@@ -32,6 +37,8 @@ getAllBySiteId.validationScheme = {
   query: {
     filterActive: Joi.boolean(),
     filterString: Joi.string().min(1).max(255),
+    page: Joi.number().integer().positive(),
+    amount: Joi.number().integer().positive(),
   },
 };
 
@@ -59,7 +66,7 @@ updateMachine.validationScheme = {
   body: {
     name: Joi.string().min(1).max(255),
     code: Joi.string().max(255),
-    image: Joi.any().allow(null),
+    image: Joi.any().allow(null).optional(),
     image_name: Joi.string().max(255).allow(null),
     last_downtime: Joi.date().allow(null),
     productinfo: Joi.string().max(255),

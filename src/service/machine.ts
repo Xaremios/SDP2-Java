@@ -43,6 +43,8 @@ export const getAllBySiteId = async (
   siteId: number,
   filterActive: boolean,
   filterString: string,
+  page: number,
+  amount: number,
 ): Promise<Machine[]> => {
   return prisma.machine.findMany({
     where: {
@@ -62,6 +64,16 @@ export const getAllBySiteId = async (
       ],
     },
     select: MACHINE_SELECT,
+    skip: (page - 1) * amount,
+    take: amount,
+  });
+};
+
+export const getCount = async (siteId: number): Promise<number> => {
+  return prisma.machine.count({
+    where: {
+      site_id: siteId,
+    },
   });
 };
 
