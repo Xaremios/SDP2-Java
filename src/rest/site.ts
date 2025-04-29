@@ -118,10 +118,10 @@ getMaintenancesBySiteId.validationScheme = {
     id: Joi.number().positive().required(),
   },
   query: {
-    filterString: Joi.string().min(1).max(255).optional(),
+    filterString: Joi.string().allow('').max(255).optional(),
     page: Joi.number().integer().positive(),
     amount: Joi.number().integer().positive(),
-    status: Joi.string().max(255).optional(),
+    status: Joi.string().allow('').max(255).optional(),
     filterLatest: Joi.boolean(),
   },
 };
