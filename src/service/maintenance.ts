@@ -4,11 +4,37 @@ import ServiceError from '../core/serviceError';
 
 const MAINTENANCE_SELECT = {
   id: true,
+  endtime: false,
+  maintenancedate: true,
+  reason: false,
+  remarks: false,
+  report: false,
+  starttime: false,
+  status: true,
+  machine_id: true,
+  reporter_id: true,
+  Machine: {
+    select: {
+      code: true,
+      name: true,
+      site_id: true,
+    },
+  },
+  User: {
+    select: {
+      firstname: true,
+      lastname: true,
+    },
+  },
+};
+
+const MAINTENANCE_SELECT_DETAIL = {
+  id: true,
   endtime: true,
   maintenancedate: true,
   reason: true,
   remarks: true,
-  report: false,
+  report: true,
   starttime: true,
   status: true,
   machine_id: true,
@@ -17,7 +43,6 @@ const MAINTENANCE_SELECT = {
     select: {
       code: true,
       name: true,
-      site_id: false,
     },
   },
   User: {
@@ -77,7 +102,7 @@ export const getById = async (id: number): Promise<Maintenance> => {
     where: {
       id,
     },
-    select: MAINTENANCE_SELECT,
+    select: MAINTENANCE_SELECT_DETAIL,
   });
 
   if (!maintenance)
