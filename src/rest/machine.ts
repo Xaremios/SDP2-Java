@@ -63,7 +63,7 @@ updateMachine.validationScheme = {
   body: {
     name: Joi.string().min(1).max(255),
     code: Joi.string().max(255),
-    image: Joi.any().allow(null),
+    image: Joi.any().allow(null).optional(),
     image_name: Joi.string().max(255).allow(null),
     last_downtime: Joi.date().allow(null),
     productinfo: Joi.string().max(255),
