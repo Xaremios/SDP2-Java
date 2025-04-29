@@ -1,4 +1,4 @@
-import type {Entity, ListResponse} from './common';
+import type {Entity, ListWithCountResponse} from './common';
 import type {User} from './user';
 import type {Machine} from './machine';
 
@@ -17,4 +17,4 @@ export interface Maintenance extends Entity {
 }
 
 export interface GetMaintenanceByIdResponse extends Maintenance {}
-export interface GetAllMaintenancesBySiteResponse extends ListResponse<Maintenance> {}
+export interface GetAllMaintenancesBySiteResponse extends ListWithCountResponse<Maintenance> {}

@@ -12,13 +12,19 @@ import validate from '../core/validation';
 
 // GET /maintenances/sites/:site_id
 const getAllBySiteId = async (ctx: KoaContext<GetAllMaintenancesBySiteResponse, { site_id: number }>) => {
+  const { page, amount } = ctx.query;
   const { filterString } = ctx.query;
   const { site_id } = ctx.params;
 
   ctx.body = {
     items: await maintenanceService.getAllBySiteId(
       site_id,
+      parseInt(page as string),
+      parseInt(amount as string),
       filterString as string,
+    ),
+    totalCount: await maintenanceService.getCount(
+      site_id,
     ),
   };
 };
@@ -28,6 +34,8 @@ getAllBySiteId.validationScheme = {
   },
   query: {
     filterString: Joi.string().min(1).max(255).optional(),
+    page: Joi.number().integer().positive(),
+    amount: Joi.number().integer().positive(),
   },
 };
 

@@ -17,7 +17,7 @@ const MAINTENANCE_SELECT = {
     select: {
       code: true,
       name: true,
-      //site_id: true,
+      site_id: false,
     },
   },
   User: {
@@ -30,6 +30,8 @@ const MAINTENANCE_SELECT = {
 
 export const getAllBySiteId = async (
   siteId: number, 
+  page: number, 
+  amount: number,
   filterString: string,
 ): Promise<Maintenance[]> => {
   
@@ -53,6 +55,18 @@ export const getAllBySiteId = async (
       ],
     },
     select: MAINTENANCE_SELECT,
+    skip: (page - 1) * amount,
+    take: amount,
+  });
+};
+
+export const getCount = async (siteId: number): Promise<number> => {
+  return prisma.maintenance.count({
+    where: {
+      Machine: {
+        site_id: siteId,
+      },
+    },
   });
 };
 
