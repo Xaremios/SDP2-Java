@@ -64,13 +64,17 @@ export const getAllBySiteId = async (
   
   const idFilter = parseInt(filterString, 10);
   const isIdValid = !isNaN(idFilter);
+  const threeMonthsAgo = new Date(new Date().setMonth(new Date().getMonth() - 3));
 
   const maintenances = await prisma.maintenance.findMany({
     where: {
       Machine: {
         site_id: siteId,
       },
-      ...(status ? { status: status } : {}),
+      ...(filterLatest ? {} : {
+        ...(status ? { status: status } : { status: 'COMPLETED' }),
+        maintenancedate: { gte: threeMonthsAgo },
+      }),
       OR: [
         ...(isIdValid ? [{ id: idFilter }] : []),
         {
