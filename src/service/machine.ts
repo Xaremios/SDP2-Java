@@ -52,8 +52,8 @@ export const getAllBySiteId = async (
     where: {
       site_id: siteId,
       active: filterActive,
-      status: filterStatus,
-      productionstatus: filterProductionStatus,
+      ...(filterStatus != '' ? {status: filterStatus} : {}),
+      ...(filterProductionStatus != '' ? {productionstatus: filterProductionStatus} : {}),
       OR: [
         {
           code: {

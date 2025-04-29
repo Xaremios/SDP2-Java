@@ -40,9 +40,9 @@ getAllBySiteId.validationScheme = {
   },
   query: {
     filterActive: Joi.boolean(),
-    filterString: Joi.string().min(1).max(255),
-    filterStatus: Joi.string().uppercase().valid(...Object.values(machineStatus)),
-    filterProductionStatus: Joi.string().uppercase().valid(...Object.values(productionStatus)),
+    filterString: Joi.string().min(0).max(255),
+    filterStatus: Joi.string().uppercase().valid(...Object.values(machineStatus), ''),
+    filterProductionStatus: Joi.string().uppercase().valid(...Object.values(productionStatus), ''),
     page: Joi.number().integer().positive(),
     amount: Joi.number().integer().positive(),
   },
