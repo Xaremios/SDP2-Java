@@ -9,3 +9,4 @@ export interface ListResponse<T> {
 export interface IdParams {
   id: number;
 }
+

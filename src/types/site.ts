@@ -24,6 +24,28 @@ export interface SiteCreateInput {
   responsible_id: number;
 }
 
+export interface SiteMetricData {
+    sites: SiteWithMetric[];
+}
+
+export interface SiteWithMetric {
+    id: number;
+    name: string;
+    metrics: SiteMetric[];
+}
+
+export interface SiteMetric {
+    date: number; // Unix timestamp in milliseconds
+    scrap: number;
+    machines: MachineMetric[];
+}
+
+export interface MachineMetric {
+    id: number;
+    unitsProduced: number;
+    downtimeHours: number;
+}
+
 export interface SiteUpdateInput extends SiteCreateInput {}
 
 export interface CreateSiteRequest extends SiteCreateInput {}
@@ -31,5 +53,6 @@ export interface UpdateSiteRequest extends SiteUpdateInput {}
 
 export interface GetAllSitesResponse extends ListResponse<Site> {}
 export interface GetSiteByIdResponse extends Site {}
+export interface GetSiteMetricResponse extends SiteWithMetric {}
 export interface CreateSiteResponse extends GetSiteByIdResponse {}
 export interface UpdateSiteResponse extends GetSiteByIdResponse {}

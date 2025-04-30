@@ -6,12 +6,13 @@ import Joi from 'joi';
 import validate from '../core/validation';
 import type {IdParams} from '../types/common';
 import type {
-  CreateSiteRequest,
-  CreateSiteResponse,
-  GetAllSitesResponse,
-  GetSiteByIdResponse,
-  UpdateSiteRequest,
-  UpdateSiteResponse,
+    CreateSiteRequest,
+    CreateSiteResponse,
+    GetAllSitesResponse,
+    GetSiteByIdResponse,
+    GetSiteMetricResponse,
+    UpdateSiteRequest,
+    UpdateSiteResponse,
 } from '../types/site';
 import Role from '../core/roles';
 
@@ -78,6 +79,33 @@ updateSite.validationScheme = {
   },
 };
 
+const getSiteMetricDates = (ctx: KoaContext<number[], IdParams>) => {
+    ctx.body = siteService.getSiteMetricDates(ctx.params.id);
+};
+getSiteMetricDates.validationScheme = {
+    params: {
+        id: Joi.number().integer().positive().required(),
+    },
+};
+
+const getSiteMetric = (ctx: KoaContext<GetSiteMetricResponse, IdParams>) => {
+    const metric = siteService.getSiteMetric(ctx.params.id, ctx.query.date as string);
+
+    if (metric === undefined) {
+        ctx.throw(404, `%%Site metric not found for site ID ${ctx.params.id} on the specified date.`);
+    }
+
+    ctx.body = metric;
+};
+getSiteMetric.validationScheme = {
+    params: {
+        id: Joi.number().integer().positive().required(),
+    },
+    query: {
+        date: Joi.number().integer().positive().required(),
+    }
+};
+
 export default (parent: KoaRouter) => {
   const router = new Router<ShopfloorAppState, ShopfloorAppContext>({ prefix: '/sites' });
 
@@ -106,6 +134,16 @@ export default (parent: KoaRouter) => {
     requireManagerOrAdmin,
     validate(updateSite.validationScheme), 
     updateSite,
+  );
+  router.get(
+      "/:id/metric/dates",
+      validate(getSiteMetricDates.validationScheme),
+      getSiteMetricDates
+  )
+  router.get(
+      "/:id/metric",
+      validate(getSiteMetric.validationScheme),
+      getSiteMetric
   );
 
   parent

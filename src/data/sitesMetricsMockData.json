@@ -1,0 +1,187 @@
+{
+  "sites": [
+    {
+      "id": 1,
+      "name": "Ghent site",
+      "metrics": [
+        {
+          "date": 1745991017000,
+          "scrap": 31,
+          "machines": [
+            { "id": 1, "unitsProduced": 28, "downtimeHours": 4.48 },
+            { "id": 2, "unitsProduced": 45, "downtimeHours": 2.10 }
+          ]
+        },
+        {
+          "date": 1746087417000,
+          "scrap": 22,
+          "machines": [
+            { "id": 1, "unitsProduced": 35, "downtimeHours": 1.90 },
+            { "id": 2, "unitsProduced": 50, "downtimeHours": 0.85 }
+          ]
+        },
+        {
+          "date": 1746183817000,
+          "scrap": 19,
+          "machines": [
+            { "id": 1, "unitsProduced": 42, "downtimeHours": 1.60 },
+            { "id": 2, "unitsProduced": 48, "downtimeHours": 2.45 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Bruges site",
+      "metrics": [
+        {
+          "date": 1745991017000,
+          "scrap": 18,
+          "machines": [
+            { "id": 1, "unitsProduced": 42, "downtimeHours": 2.30 },
+            { "id": 2, "unitsProduced": 37, "downtimeHours": 1.80 },
+            { "id": 3, "unitsProduced": 41, "downtimeHours": 2.10 }
+          ]
+        },
+        {
+          "date": 1746087417000,
+          "scrap": 27,
+          "machines": [
+            { "id": 1, "unitsProduced": 46, "downtimeHours": 2.60 },
+            { "id": 3, "unitsProduced": 43, "downtimeHours": 3.05 }
+          ]
+        },
+        {
+          "date": 1746183817000,
+          "scrap": 30,
+          "machines": [
+            { "id": 1, "unitsProduced": 39, "downtimeHours": 1.95 },
+            { "id": 2, "unitsProduced": 44, "downtimeHours": 2.25 },
+            { "id": 3, "unitsProduced": 47, "downtimeHours": 3.30 }
+          ]
+        },
+        {
+          "date": 1746280217000,
+          "scrap": 26,
+          "machines": [
+            { "id": 1, "unitsProduced": 38, "downtimeHours": 2.10 },
+            { "id": 2, "unitsProduced": 42, "downtimeHours": 1.75 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Antwerp site",
+      "metrics": [
+        {
+          "date": 1745991017000,
+          "scrap": 35,
+          "machines": [
+            { "id": 1, "unitsProduced": 33, "downtimeHours": 2.95 },
+            { "id": 2, "unitsProduced": 38, "downtimeHours": 2.10 },
+            { "id": 3, "unitsProduced": 40, "downtimeHours": 3.75 },
+            { "id": 4, "unitsProduced": 29, "downtimeHours": 2.00 }
+          ]
+        },
+        {
+          "date": 1746087417000,
+          "scrap": 30,
+          "machines": [
+            { "id": 1, "unitsProduced": 36, "downtimeHours": 1.20 },
+            { "id": 2, "unitsProduced": 41, "downtimeHours": 2.60 },
+            { "id": 3, "unitsProduced": 35, "downtimeHours": 2.15 }
+          ]
+        },
+        {
+          "date": 1746183817000,
+          "scrap": 40,
+          "machines": [
+            { "id": 1, "unitsProduced": 34, "downtimeHours": 2.75 },
+            { "id": 4, "unitsProduced": 28, "downtimeHours": 3.85 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Leuven site",
+      "metrics": [
+        {
+          "date": 1745991017000,
+          "scrap": 25,
+          "machines": [
+            { "id": 1, "unitsProduced": 30, "downtimeHours": 3.40 },
+            { "id": 2, "unitsProduced": 32, "downtimeHours": 1.70 }
+          ]
+        },
+        {
+          "date": 1746087417000,
+          "scrap": 20,
+          "machines": [
+            { "id": 2, "unitsProduced": 36, "downtimeHours": 3.10 },
+            { "id": 3, "unitsProduced": 33, "downtimeHours": 1.95 }
+          ]
+        },
+        {
+          "date": 1746183817000,
+          "scrap": 18,
+          "machines": [
+            { "id": 1, "unitsProduced": 31, "downtimeHours": 2.90 },
+            { "id": 3, "unitsProduced": 30, "downtimeHours": 3.25 },
+            { "id": 4, "unitsProduced": 29, "downtimeHours": 2.80 }
+          ]
+        },
+        {
+          "date": 1746280217000,
+          "scrap": 21,
+          "machines": [
+            { "id": 2, "unitsProduced": 35, "downtimeHours": 2.10 }
+          ]
+        },
+        {
+          "date": 1746376617000,
+          "scrap": 23,
+          "machines": [
+            { "id": 3, "unitsProduced": 28, "downtimeHours": 1.90 },
+            { "id": 4, "unitsProduced": 30, "downtimeHours": 2.40 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Namur site",
+      "metrics": [
+        {
+          "date": 1745991017000,
+          "scrap": 28,
+          "machines": [
+            { "id": 1, "unitsProduced": 39, "downtimeHours": 2.50 },
+            { "id": 2, "unitsProduced": 44, "downtimeHours": 3.40 },
+            { "id": 3, "unitsProduced": 38, "downtimeHours": 2.00 },
+            { "id": 4, "unitsProduced": 31, "downtimeHours": 1.85 },
+            { "id": 5, "unitsProduced": 35, "downtimeHours": 3.60 }
+          ]
+        },
+        {
+          "date": 1746087417000,
+          "scrap": 19,
+          "machines": [
+            { "id": 1, "unitsProduced": 42, "downtimeHours": 1.85 },
+            { "id": 2, "unitsProduced": 48, "downtimeHours": 2.55 },
+            { "id": 3, "unitsProduced": 40, "downtimeHours": 3.25 }
+          ]
+        },
+        {
+          "date": 1746183817000,
+          "scrap": 33,
+          "machines": [
+            { "id": 4, "unitsProduced": 37, "downtimeHours": 2.90 },
+            { "id": 5, "unitsProduced": 32, "downtimeHours": 1.95 }
+          ]
+        }
+      ]
+    }
+  ]
+}
