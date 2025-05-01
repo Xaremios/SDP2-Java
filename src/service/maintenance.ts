@@ -103,9 +103,6 @@ export const getAllBySiteId = async (
     take: amount,
   });
 
-  if (maintenances.length === 0)
-    throw ServiceError.notFound('No maintenance records found for this site');
-
   if (filterLatest) {
     const uniqueMachines = new Set();
     const latestMaintenances = maintenances.filter((maintenance) => {
@@ -209,9 +206,6 @@ export const getAllByResponsibleId = async (
     skip: (page - 1) * amount,
     take: amount,
   });
-
-  if (maintenances.length === 0)
-    throw ServiceError.notFound('No maintenance records found for this site');
 
   if (filterLatest) {
     const uniqueMachines = new Set();
