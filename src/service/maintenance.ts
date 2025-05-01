@@ -43,6 +43,12 @@ const MAINTENANCE_SELECT_DETAIL = {
     select: {
       code: true,
       name: true,
+      site_id: true,
+      Site: {
+        select: {
+          name: true,
+        },
+      },
     },
   },
   User: {
@@ -61,6 +67,11 @@ export const getAllBySiteId = async (
   filterLatest: boolean,
   filterString: string,
 ): Promise<Maintenance[]> => {
+
+  const site = await prisma.site.findUnique({
+    where: { id: siteId },
+  });
+  if (!site) throw ServiceError.notFound('No site found with this ID');
   
   const idFilter = parseInt(filterString, 10);
   const isIdValid = !isNaN(idFilter);
@@ -92,6 +103,9 @@ export const getAllBySiteId = async (
     take: amount,
   });
 
+  if (maintenances.length === 0)
+    throw ServiceError.notFound('No maintenance records found for this site');
+
   if (filterLatest) {
     const uniqueMachines = new Set();
     const latestMaintenances = maintenances.filter((maintenance) => {
@@ -109,6 +123,11 @@ export const getAllBySiteId = async (
 };
 
 export const getCount = async (siteId: number): Promise<number> => {
+  const site = await prisma.site.findUnique({
+    where: { id: siteId },
+  });
+  if (!site) throw ServiceError.notFound('No site found with this ID');
+  
   return prisma.maintenance.count({
     where: {
       Machine: {
