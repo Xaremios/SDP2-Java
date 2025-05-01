@@ -1,5 +1,7 @@
 import type {Agent} from 'supertest';
-import withServer, {maintenance1Id, maintenance2Id, technicianUserId, machine1Id, site1Id} from '../helpers/withServer';
+import withServer, {
+  maintenance1Id, maintenance2Id, maintenance3Id, technicianUserId, machine1Id, machine2Id, site1Id, site2Id} 
+  from '../helpers/withServer';
 import {loginAdmin, loginManager, loginResponsible} from '../helpers/login';
 
 describe('Maintenances', () => {
@@ -163,7 +165,7 @@ describe('Maintenances', () => {
 
   // GET /sites/:id/maintenances
   describe('GET /api/sites/:id/maintenances', () => {
-    // const url = `/api/sites/${site1Id}/maintenances?page=1&amount=10&filterLatest=false`;
+    //const url = `/api/sites/${site1Id}/maintenances?page=1&amount=10&filterLatest=true`;
 
     it('should return 401 Unauthorized when no token is provided', async () => {
       const response = await request.get(`/api/sites/${site1Id}/maintenances`);
@@ -180,38 +182,90 @@ describe('Maintenances', () => {
 
     it('should return 404 Not Found for a non-existent site ID', async () => {
       const nonExistentSiteId = 999999;
-      const response = await request.get(`/api/sites/${nonExistentSiteId}/maintenances`)
+      const response = await request.get(
+        `/api/sites/${nonExistentSiteId}/maintenances?page=1&amount=10&filterLatest=false`)
         .set('Authorization', adminToken);
       expect(response.statusCode).toBe(404);
       expect(response.body.code).toBe('NOT_FOUND');
-      expect(response.body.message).toContain('No site with this id exists');
+      expect(response.body.message).toContain('No site found with this ID');
     });
 
-    // it('should return 200 OK and all maintenances of a site for an ADMIN user', async () => {
-    //   const response = await request.get(url).set('Authorization', adminToken);
-    //   expect(response.statusCode).toBe(200);
-    //   expect(response.body.items).toBeInstanceOf(Array);
-    //   expect(response.body.items.length).toBeGreaterThanOrEqual(2);
-    //   expect(response.body.items.some((site: any) => site.id === site1Id)).toBe(true);
-    //   expect(response.body.items.some((site: any) => site.id === site2Id)).toBe(true);
-    //   const siteAlpha = response.body.items.find((site: any) => site.id === site1Id);
-    //   expect(siteAlpha).toMatchObject({
-    //     id: site1Id,
-    //     name: 'SiteNameA',
-    //     city: 'SiteCityA',
-    //     country: 'SiteCountryA',
-    //     street: 'SiteStreetA',
-    //     streetnumber: 100,
-    //     zipcode: 9000,
-    //     active: true,
-    //     box: null,
-    //     responsible: {
-    //       id: responsibleUserId,
-    //       firstname: 'Responsible',
-    //       lastname: 'LastName',
-    //       role: 'RESPONSIBLE',
-    //     },
-    //   });
-    // });
+    it('should return 200 OK and last maintenance per machine of a site for an ADMIN user', async () => {
+      const response = await request.get(
+        `/api/sites/${site1Id}/maintenances?page=1&amount=10&filterLatest=true`)
+        .set('Authorization', adminToken);
+      expect(response.statusCode).toBe(200);
+      expect(response.body.items).toBeInstanceOf(Array);
+      expect(response.body.items.length).toBe(2);
+      expect(response.body.items.some((maintenance: any) => maintenance.id === maintenance2Id)).toBe(true);
+      expect(response.body.items.some((maintenance: any) => maintenance.id === maintenance3Id)).toBe(true);
+      const maintenanceAlpha = response.body.items.find((maintenance: any) => maintenance.id === maintenance2Id);
+      expect(maintenanceAlpha).toMatchObject({
+        id: maintenance2Id,
+        maintenancedate: '2024-04-30T00:00:00.000Z',
+        status: 'COMPLETED',
+        machine_id: machine1Id,
+        reporter_id: technicianUserId,
+        Machine: {
+          code: 'MachineCodeA',
+          name: 'MachineNameA',
+          site_id: site1Id,
+        },
+        User: {
+          firstname: 'Technician',
+          lastname: 'LastName',
+        },
+      });
+    });
+
+    it('should return 200 OK and recent maintenances of a site for an ADMIN user', async () => {
+      const response = await request.get(
+        `/api/sites/${site1Id}/maintenances?page=1&amount=10&filterLatest=false`)
+        .set('Authorization', adminToken);
+      expect(response.statusCode).toBe(200);
+      expect(response.body.items).toBeInstanceOf(Array);
+      expect(response.body.items.length).toBe(1);
+      expect(response.body.items.some((maintenance: any) => maintenance.id === maintenance3Id)).toBe(true);
+      const maintenanceAlpha = response.body.items.find((maintenance: any) => maintenance.id === maintenance3Id);
+      expect(maintenanceAlpha).toMatchObject({
+        id: maintenance3Id,
+        status: 'COMPLETED',
+        machine_id: machine2Id,
+        reporter_id: technicianUserId,
+        Machine: {
+          code: 'MachineCodeB',
+          name: 'MachineNameB',
+          site_id: site1Id,
+        },
+        User: {
+          firstname: 'Technician',
+          lastname: 'LastName',
+        },
+      });
+    });
+
+    it('should return maintenances filtered by status if status is explicitly provided', async () => {
+      const response = await request.get(
+        `/api/sites/${site1Id}/maintenances?page=1&amount=10&status=COMPLETED&filterLatest=false`,
+      ).set('Authorization', adminToken);
+    
+      expect(response.statusCode).toBe(200);
+      expect(response.body.items).toBeInstanceOf(Array);
+      expect(response.body.items.length).toBe(1);
+      for (const item of response.body.items) {
+        expect(item.status).toBe('COMPLETED');
+      }
+    });
+
+    it('should return 404 Not Found when no maintenance records exist for the site', async () => {
+      const response = await request.get(
+        `/api/sites/${site2Id}/maintenances?page=1&amount=10&filterLatest=false`,
+      ).set('Authorization', adminToken);
+    
+      expect(response.statusCode).toBe(404);
+      expect(response.body.code).toBe('NOT_FOUND');
+      expect(response.body.message).toContain('No maintenance records found for this site');
+    });
+    
   });
 });

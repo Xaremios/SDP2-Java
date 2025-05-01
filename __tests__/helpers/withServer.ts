@@ -12,8 +12,15 @@ export let technicianUserId: number;
 export let site1Id: number;
 export let site2Id: number;
 export let machine1Id: number;
+export let machine2Id: number;
 export let maintenance1Id: number;
 export let maintenance2Id: number;
+export let maintenance3Id: number;
+
+const today = new Date();
+const year = today.getFullYear();
+const month = today.getMonth(); // Let op: 0-based!
+const day = today.getDate();
 
 /**
  * Sets up a test server and data before tests run.
@@ -138,6 +145,20 @@ export default function withServer(setter: (s: supertest.Agent) => void): void {
       },
     })).id;
 
+    machine2Id = (await prisma.machine.create({
+      data: {
+        active: true,
+        code: 'MachineCodeB',
+        last_downtime: new Date(2023, 4, 1).toISOString(),
+        name: 'MachineNameB',
+        productinfo: 'MachineProductInfoB',
+        status: 'RUNNING',
+        productionstatus: 'HEALTHY',
+        site_id: site1Id,
+        technician_id: technicianUserId,
+      },
+    })).id;
+
     maintenance1Id = (await prisma.maintenance.create({
       data: {
         starttime: new Date(2023, 4, 1, 9, 0, 0).toISOString(),
@@ -160,6 +181,19 @@ export default function withServer(setter: (s: supertest.Agent) => void): void {
         remarks: 'MaintenanceRemarksB',
         status: 'COMPLETED',
         machine_id: machine1Id,
+        reporter_id: technicianUserId,
+      },
+    })).id;
+
+    maintenance3Id = (await prisma.maintenance.create({
+      data: {
+        starttime: new Date(year, month, day, 9, 0, 0).toISOString(),
+        endtime: new Date(year, month, day, 17, 0, 0).toISOString(),
+        maintenancedate: new Date(year, month, day).toISOString(),
+        reason: 'MaintenanceReasonC',
+        remarks: 'MaintenanceRemarksC',
+        status: 'COMPLETED',
+        machine_id: machine2Id,
         reporter_id: technicianUserId,
       },
     })).id;
