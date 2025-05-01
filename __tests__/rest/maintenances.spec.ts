@@ -165,8 +165,6 @@ describe('Maintenances', () => {
 
   // GET /sites/:id/maintenances
   describe('GET /api/sites/:id/maintenances', () => {
-    //const url = `/api/sites/${site1Id}/maintenances?page=1&amount=10&filterLatest=true`;
-
     it('should return 401 Unauthorized when no token is provided', async () => {
       const response = await request.get(`/api/sites/${site1Id}/maintenances`);
       expect(response.statusCode).toBe(401);
