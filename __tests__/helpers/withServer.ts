@@ -128,7 +128,7 @@ export default function withServer(setter: (s: supertest.Agent) => void): void {
       data: {
         active: true,
         code: 'MachineCodeA',
-        last_downtime: new Date(2023, 4, 1),
+        last_downtime: new Date(2023, 4, 1).toISOString(),
         name: 'MachineNameA',
         productinfo: 'MachineProductInfoA',
         status: 'RUNNING',
@@ -140,9 +140,9 @@ export default function withServer(setter: (s: supertest.Agent) => void): void {
 
     maintenance1Id = (await prisma.maintenance.create({
       data: {
-        starttime: new Date(2023, 4, 1, 9, 0, 0),
-        endtime: new Date(2023, 4, 1, 17, 0, 0),
-        maintenancedate: new Date(2023, 4, 1),
+        starttime: new Date(2023, 4, 1, 9, 0, 0).toISOString(),
+        endtime: new Date(2023, 4, 1, 17, 0, 0).toISOString(),
+        maintenancedate: new Date(2023, 4, 1).toISOString(),
         reason: 'MaintenanceReasonA',
         remarks: 'MaintenanceRemarksA',
         status: 'COMPLETED',
@@ -153,9 +153,9 @@ export default function withServer(setter: (s: supertest.Agent) => void): void {
 
     maintenance2Id = (await prisma.maintenance.create({
       data: {
-        starttime: new Date(2024, 4, 1, 9, 0, 0),
-        endtime: new Date(2024, 4, 1, 17, 0, 0),
-        maintenancedate: new Date(2024, 4, 1),
+        starttime: new Date(2024, 4, 1, 9, 0, 0).toISOString(),
+        endtime: new Date(2024, 4, 1, 17, 0, 0).toISOString(),
+        maintenancedate: new Date(2024, 4, 1).toISOString(),
         reason: 'MaintenanceReasonB',
         remarks: 'MaintenanceRemarksB',
         status: 'COMPLETED',
