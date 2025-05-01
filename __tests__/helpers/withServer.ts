@@ -8,8 +8,12 @@ import Role from '../../src/core/roles';
 export let adminUserId: number;
 export let managerUserId: number;
 export let responsibleUserId: number;
+export let technicianUserId: number;
 export let site1Id: number;
 export let site2Id: number;
+export let machine1Id: number;
+export let maintenance1Id: number;
+export let maintenance2Id: number;
 
 /**
  * Sets up a test server and data before tests run.
@@ -76,6 +80,24 @@ export default function withServer(setter: (s: supertest.Agent) => void): void {
       },
     })).id;
 
+    technicianUserId = (await prisma.user.create({
+      data: {
+        active: true,
+        dob: new Date(2000, 1, 1).toISOString(),
+        email: 'technician@example.com',
+        firstname: 'Technician',
+        lastname: 'LastName',
+        password: passwordHash,
+        phone: '4444444444',
+        role: Role.TECHNICIAN,
+        city: 'TechnicianCity',
+        country: 'TechnicianCountry',
+        street: 'TechnicianStreet',
+        streetnumber: 4,
+        zipcode: 4000,
+      },
+    })).id;
+
     site1Id = (await prisma.site.create({
       data: {
         active: true,
@@ -102,10 +124,56 @@ export default function withServer(setter: (s: supertest.Agent) => void): void {
       },
     })).id;
 
+    machine1Id = (await prisma.machine.create({
+      data: {
+        active: true,
+        code: 'MachineCodeA',
+        last_downtime: new Date(2023, 4, 1),
+        name: 'MachineNameA',
+        productinfo: 'MachineProductInfoA',
+        status: 'RUNNING',
+        productionstatus: 'HEALTHY',
+        site_id: site1Id,
+        technician_id: technicianUserId,
+      },
+    })).id;
+
+    maintenance1Id = (await prisma.maintenance.create({
+      data: {
+        starttime: new Date(2023, 4, 1, 9, 0, 0),
+        endtime: new Date(2023, 4, 1, 17, 0, 0),
+        maintenancedate: new Date(2023, 4, 1),
+        reason: 'MaintenanceReasonA',
+        remarks: 'MaintenanceRemarksA',
+        status: 'COMPLETED',
+        machine_id: machine1Id,
+        reporter_id: technicianUserId,
+      },
+    })).id;
+
+    maintenance2Id = (await prisma.maintenance.create({
+      data: {
+        starttime: new Date(2024, 4, 1, 9, 0, 0),
+        endtime: new Date(2024, 4, 1, 17, 0, 0),
+        maintenancedate: new Date(2024, 4, 1),
+        reason: 'MaintenanceReasonB',
+        remarks: 'MaintenanceRemarksB',
+        status: 'COMPLETED',
+        machine_id: machine1Id,
+        reporter_id: adminUserId,
+      },
+    })).id;
+
     setter(supertest(server.getApp().callback()));
   });
 
   afterAll(async () => {
+    if (process.env.NODE_ENV === 'testing') {
+      await prisma.maintenance.deleteMany();
+      await prisma.machine.deleteMany();
+      await prisma.site.deleteMany();
+      await prisma.user.deleteMany();
+    }
     await prisma.$executeRawUnsafe('CALL sys.ps_truncate_all_tables(false)');
     await server.stop();
   });
