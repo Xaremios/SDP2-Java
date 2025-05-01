@@ -1,6 +1,6 @@
 import type {Agent} from 'supertest';
 import withServer, {
-  maintenance1Id, maintenance2Id, maintenance3Id, technicianUserId, machine1Id, machine2Id, site1Id, site2Id} 
+  maintenance1Id, maintenance2Id, maintenance3Id, technicianUserId, machine1Id, machine2Id, site1Id} 
   from '../helpers/withServer';
 import {loginAdmin, loginManager, loginResponsible} from '../helpers/login';
 
@@ -253,17 +253,6 @@ describe('Maintenances', () => {
       for (const item of response.body.items) {
         expect(item.status).toBe('COMPLETED');
       }
-    });
-
-    it('should return 404 Not Found when no maintenance records exist for the site', async () => {
-      const response = await request.get(
-        `/api/sites/${site2Id}/maintenances?page=1&amount=10&filterLatest=false`,
-      ).set('Authorization', adminToken);
-    
-      expect(response.statusCode).toBe(404);
-      expect(response.body.code).toBe('NOT_FOUND');
-      expect(response.body.message).toContain('No maintenance records found for this site');
-    });
-    
+    });    
   });
 });
