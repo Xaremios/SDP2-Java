@@ -1,5 +1,5 @@
 import type {Agent} from 'supertest';
-import withServer, {maintenance1Id, technicianUserId, machine1Id} from '../helpers/withServer';
+import withServer, {maintenance1Id, maintenance2Id, technicianUserId, machine1Id} from '../helpers/withServer';
 import {loginAdmin, loginManager, loginResponsible} from '../helpers/login';
 
 describe('Maintenances', () => {
@@ -89,6 +89,76 @@ describe('Maintenances', () => {
 
   // GET /machines/:id/maintenances/lastMaintenance
   describe('GET /api/machines/:id/maintenances/lastMaintenance', () => {
+    it('should return 401 Unauthorized when no token is provided', async () => {
+      const response = await request.get(`/api/machines/${machine1Id}/maintenances/lastMaintenance`);
+      expect(response.statusCode).toBe(401);
+    });
+
+    it('should return 400 Bad Request for an invalid ID format (non-numeric)', async () => {
+      const response = await request.get('/api/machines/invalid-id/maintenances/lastMaintenance')
+        .set('Authorization', adminToken);
+      expect(response.statusCode).toBe(400);
+      expect(response.body.code).toBe('VALIDATION_FAILED');
+      expect(response.body.details.params).toHaveProperty('id');
+    });
+
+    it('should return 404 Not Found for a non-existent maintenance ID', async () => {
+      const nonExistentSiteId = 999999;
+      const response = await request.get(`/api/machines/${nonExistentSiteId}/maintenances/lastMaintenance`)
+        .set('Authorization', adminToken);
+      expect(response.statusCode).toBe(404);
+      expect(response.body.code).toBe('NOT_FOUND');
+      expect(response.body.message).toContain('No maintenance found for this machine');
+    });
+
+    it('should return 200 OK and maintenance details for an ADMIN user', async () => {
+      const response = await request.get(`/api/machines/${machine1Id}/maintenances/lastMaintenance`)
+        .set('Authorization', adminToken);
+      expect(response.statusCode).toBe(200);
+      expect(response.body).toMatchObject({
+        id: maintenance2Id,
+        reason: 'MaintenanceReasonB',
+        reporter_id: technicianUserId,
+      });
+    });
+
+    it('should return 200 OK and maintenance details for a MANAGER user', async () => {
+      const response = await request.get(`/api/machines/${machine1Id}/maintenances/lastMaintenance`)
+        .set('Authorization', managerToken);
+      expect(response.statusCode).toBe(200);
+      expect(response.body).toMatchObject({
+        id: maintenance2Id,
+        reason: 'MaintenanceReasonB',
+        reporter_id: technicianUserId,
+      });
+    });
+
+    it('should return 200 OK and maintenance details for a RESPONSIBLE user', async () => {
+      const response = await request.get(`/api/machines/${machine1Id}/maintenances/lastMaintenance`)
+        .set('Authorization', responsibleToken);
+      expect(response.statusCode).toBe(200);
+      expect(response.body).toMatchObject({
+        id: maintenance2Id,
+        reason: 'MaintenanceReasonB',
+        reporter_id: technicianUserId,
+      });
+    });
+
+    it('should return the correct maintenance details in the response body', async () => {
+      const response = await request.get(`/api/machines/${machine1Id}/maintenances/lastMaintenance`)
+        .set('Authorization', adminToken);
+      expect(response.statusCode).toBe(200);
+      expect(response.body).toMatchObject({
+        starttime: '1970-01-01T07:00:00.000Z',
+        endtime: '1970-01-01T15:00:00.000Z',
+        maintenancedate: '2024-04-30T00:00:00.000Z',
+        reason: 'MaintenanceReasonB',
+        remarks: 'MaintenanceRemarksB',
+        status: 'COMPLETED',
+        machine_id: machine1Id,
+        reporter_id: technicianUserId,
+      });
+    });
   });
 
   // GET /sites/:id/maintenances

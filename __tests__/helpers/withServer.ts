@@ -160,7 +160,7 @@ export default function withServer(setter: (s: supertest.Agent) => void): void {
         remarks: 'MaintenanceRemarksB',
         status: 'COMPLETED',
         machine_id: machine1Id,
-        reporter_id: adminUserId,
+        reporter_id: technicianUserId,
       },
     })).id;
 
