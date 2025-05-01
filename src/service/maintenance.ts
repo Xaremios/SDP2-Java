@@ -43,6 +43,7 @@ const MAINTENANCE_SELECT_DETAIL = {
     select: {
       code: true,
       name: true,
+      site_id: true,
     },
   },
   User: {
