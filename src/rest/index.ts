@@ -3,6 +3,7 @@ import installSessionRouter from './session';
 import installUserRouter from './user';
 import installSiteRouter from './site';
 import installMachineRouter from './machine';
+import installMaintenanceRouter from './maintenance';
 import type {KoaApplication, ShopfloorAppContext, ShopfloorAppState} from '../types/koa';
 
 export default (app: KoaApplication) => {
@@ -14,6 +15,7 @@ export default (app: KoaApplication) => {
   installUserRouter(router);
   installSiteRouter(router);
   installMachineRouter(router);
+  installMaintenanceRouter(router);
   
   app.use(router.routes())
     .use(router.allowedMethods());

@@ -5,7 +5,11 @@ import type {
   UpdateMachineRequest,
   UpdateMachineResponse,
 } from '../types/machine';
+import type {
+  GetMaintenanceByIdResponse,
+} from '../types/maintenance';
 import * as machineService from '../service/machine';
+import * as maintenanceService from '../service/maintenance';
 import Joi from 'joi';
 import type {IdParams} from '../types/common';
 import Router from '@koa/router';
@@ -75,6 +79,18 @@ updateMachine.validationScheme = {
   },
 };
 
+// GET /machines/:id/maintenances/lastMaintenance
+const getLastMaintenanceByMachineId = async (ctx: KoaContext<GetMaintenanceByIdResponse, IdParams>) => {
+  ctx.body = await maintenanceService.getLastMaintenanceByMachineId(
+    ctx.params.id,
+  );
+};
+getLastMaintenanceByMachineId.validationScheme = {
+  params: {
+    id: Joi.number().positive().required(),
+  },
+};
+
 export default (parent: KoaRouter) => {
   const router = new Router<ShopfloorAppState, ShopfloorAppContext>({ prefix: '/machines' });
   const requireManagerOrAdmin = makeRequireRole(Role.MANAGER, Role.ADMINISTRATOR);
@@ -99,5 +115,12 @@ export default (parent: KoaRouter) => {
     validate(updateMachine.validationScheme),
     updateMachine,
   );
+
+  router.get(
+    '/:id/maintenances/lastMaintenance',
+    validate(getLastMaintenanceByMachineId.validationScheme),
+    getLastMaintenanceByMachineId,
+  );
+
   parent.use(router.routes()).use(router.allowedMethods());
 };
