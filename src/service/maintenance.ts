@@ -167,3 +167,64 @@ export const getLastMaintenanceByMachineId = async (id: number): Promise<Mainten
 
   return maintenance;
 };
+
+export const getAllByResponsibleId = async (
+  userId: number,
+  page: number, 
+  amount: number,
+  status: string,
+  filterLatest: boolean,
+  filterString: string,
+): Promise<Maintenance[]> => {
+
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+  });
+  if (!user) throw ServiceError.notFound('No user found with this ID');
+  
+  const idFilter = parseInt(filterString, 10);
+  const isIdValid = !isNaN(idFilter);
+  const threeMonthsAgo = new Date(new Date().setMonth(new Date().getMonth() - 3));
+
+  const maintenances = await prisma.maintenance.findMany({
+    where: {
+      reporter_id: userId,
+      ...(filterLatest ? {} : {
+        ...(status ? { status: status } : { status: 'COMPLETED' }),
+        maintenancedate: { gte: threeMonthsAgo },
+      }),
+      OR: [
+        ...(isIdValid ? [{ id: idFilter }] : []),
+        {
+          Machine: {
+            name: {
+              contains: filterString,
+            },
+          },
+        },
+      ],
+    },
+    select: MAINTENANCE_SELECT,
+    orderBy: { maintenancedate: 'desc' },
+    skip: (page - 1) * amount,
+    take: amount,
+  });
+
+  if (maintenances.length === 0)
+    throw ServiceError.notFound('No maintenance records found for this site');
+
+  if (filterLatest) {
+    const uniqueMachines = new Set();
+    const latestMaintenances = maintenances.filter((maintenance) => {
+      if (!uniqueMachines.has(maintenance.machine_id)) {
+        uniqueMachines.add(maintenance.machine_id);
+        return true;
+      }
+      return false;
+    });
+
+    return latestMaintenances;
+  }
+
+  return maintenances;
+};

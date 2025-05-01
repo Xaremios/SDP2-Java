@@ -18,3 +18,4 @@ export interface Maintenance extends Entity {
 
 export interface GetMaintenanceByIdResponse extends Maintenance {}
 export interface GetAllMaintenancesBySiteResponse extends ListWithCountResponse<Maintenance> {}
+export interface GetAllMaintenancesByResponsibleResponse extends ListWithCountResponse<Maintenance> {}
