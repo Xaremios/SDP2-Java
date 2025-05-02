@@ -17,14 +17,26 @@ import type {
 import Role from '../core/roles';
 
 const getAllSites = async (ctx: KoaContext<GetAllSitesResponse>) => {
+  const { page, amount } = ctx.request.query;
   ctx.body = {
     items: await siteService.getAll(
+      ctx.state.session.userId,
+      ctx.state.session.role,
+      parseInt(page as string),
+      parseInt (amount as string),
+    ),
+    totalCount: await siteService.getCount(
       ctx.state.session.userId,
       ctx.state.session.role,
     ),
   };
 };
-getAllSites.validationScheme = null;
+getAllSites.validationScheme = {
+  query: {
+    page: Joi.number().integer().positive(),
+    amount: Joi.number().integer().positive(),
+  },
+};
 
 const getSiteById = async (ctx: KoaContext<GetSiteByIdResponse, IdParams>) => {
   ctx.body = await siteService.getById(
