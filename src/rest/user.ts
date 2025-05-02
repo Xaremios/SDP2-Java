@@ -3,11 +3,15 @@ import Router from '@koa/router';
 import * as userService from '../service/user';
 import type {KoaContext, KoaRouter, ShopfloorAppContext, ShopfloorAppState} from '../types/koa';
 import type {GetAllUsersResponse, GetUserByIdResponse, GetUserRequest} from '../types/user';
-import {requireAuthentication} from '../core/auth';
+import {makeRequireRole, requireAuthentication} from '../core/auth';
 import Role from '../core/roles';
 import Joi from 'joi';
 import validate from '../core/validation';
 import {getLogger} from '../core/logging';
+import type {
+  GetAllMaintenancesByResponsibleResponse,
+} from '../types/maintenance';
+import * as maintenanceService from '../service/maintenance';
 
 const VALID_ROLES = Object.values(Role);
 
@@ -56,10 +60,53 @@ getUserById.validationScheme = {
   },
 };
 
+// GET /user/:user_id/maintenances
+const getMaintenancesByResponsibleId = async (
+  ctx: KoaContext<GetAllMaintenancesByResponsibleResponse, 
+    { id: number | 'me' }>) => {
+
+  const { page, amount, filterString, status, filterLatest } = ctx.query;
+  let userId: number;
+  if (ctx.params.id === 'me') {
+    userId = ctx.state.session.userId;
+  } else {
+    userId = parseInt(ctx.params.id.toString(), 10);
+  }
+
+  ctx.body = {
+    items: await maintenanceService.getAllByResponsibleId(
+      userId,
+      parseInt(page as string),
+      parseInt(amount as string),
+      status as string,
+      filterLatest === 'true' ? true : false,
+      filterString as string,
+    ),
+    totalCount: await maintenanceService.getCount(
+      userId,
+    ),
+  };
+};
+getMaintenancesByResponsibleId.validationScheme = {
+  params: {
+    id: Joi.alternatives().try(
+      Joi.number().integer().positive(),
+      Joi.string().valid('me'),
+    ),
+  },
+  query: {
+    filterString: Joi.string().allow('').max(255).optional(),
+    page: Joi.number().integer().positive(),
+    amount: Joi.number().integer().positive(),
+    status: Joi.string().allow('').max(255).optional(),
+    filterLatest: Joi.boolean(),
+  },
+};
+
 export default (parent: KoaRouter) => {
   const router = new Router<ShopfloorAppState, ShopfloorAppContext>({ prefix: '/users' });
 
-  //const requireManagerOrAdmin = makeRequireRole(Role.MANAGER, Role.ADMINISTRATOR);
+  const requireTechnician = makeRequireRole(Role.TECHNICIAN);
 
   router.get(
     '/',
@@ -74,6 +121,14 @@ export default (parent: KoaRouter) => {
     checkUserId,
     validate(getUserById.validationScheme),
     getUserById,
+  );
+  router.get(
+    '/:id/maintenances',
+    requireAuthentication,
+    requireTechnician,
+    checkUserId,
+    validate(getMaintenancesByResponsibleId.validationScheme),
+    getMaintenancesByResponsibleId,
   );
 
   parent
