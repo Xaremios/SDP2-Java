@@ -59,7 +59,9 @@ export const getCount = async (siteId: number): Promise<number> => {
 };
 
 export const getById = async (id: number, userId: number, role: string): Promise<Machine> => {
-  const extraFilter = role.includes(Role.RESPONSIBLE) ? { responsible_id: userId } : {};
+  const extraFilter = role.includes(Role.RESPONSIBLE)
+    ? { Site: { responsible_id: userId } }
+    : {};
 
   const machine = await prisma.machine.findUnique({
     where: {
