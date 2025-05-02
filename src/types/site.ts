@@ -25,26 +25,26 @@ export interface SiteCreateInput {
 }
 
 export interface SiteMetricData {
-    sites: SiteWithMetric[];
+  sites: SiteWithMetric[];
 }
 
 export interface SiteWithMetric {
-    id: number;
-    name: string;
-    metrics: SiteMetric[];
+  id: number;
+  name: string;
+  metrics: SiteMetric[];
 }
 
 export interface SiteMetric {
-    date: number; // Unix timestamp in milliseconds
-    scrap: number;
-    scrapPercentageChange: number;
-    machines: MachineMetric[];
+  date: number; // Unix timestamp in milliseconds
+  scrap: number;
+  scrapPercentageChange: number;
+  machines: MachineMetric[];
 }
 
 export interface MachineMetric {
-    id: number;
-    unitsProduced: number;
-    downtimeHours: number;
+  id: number;
+  unitsProduced: number;
+  downtimeHours: number;
 }
 
 export interface SiteUpdateInput extends SiteCreateInput {}

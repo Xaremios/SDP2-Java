@@ -6,13 +6,13 @@ import Joi from 'joi';
 import validate from '../core/validation';
 import type {IdParams} from '../types/common';
 import type {
-    CreateSiteRequest,
-    CreateSiteResponse,
-    GetAllSitesResponse,
-    GetSiteByIdResponse,
-    GetSiteMetricResponse,
-    UpdateSiteRequest,
-    UpdateSiteResponse,
+  CreateSiteRequest,
+  CreateSiteResponse,
+  GetAllSitesResponse,
+  GetSiteByIdResponse,
+  GetSiteMetricResponse,
+  UpdateSiteRequest,
+  UpdateSiteResponse,
 } from '../types/site';
 import Role from '../core/roles';
 
@@ -92,45 +92,45 @@ updateSite.validationScheme = {
 };
 
 const getSiteMetricDates = (ctx: KoaContext<number[], IdParams>) => {
-    ctx.body = siteService.getSiteMetricDates(ctx.params.id);
+  ctx.body = siteService.getSiteMetricDates(ctx.params.id);
 };
 getSiteMetricDates.validationScheme = {
-    params: {
-        id: Joi.number().integer().positive().required(),
-    },
+  params: {
+    id: Joi.number().integer().positive().required(),
+  },
 };
 
 const getSiteMetrics = (ctx: KoaContext<GetSiteMetricResponse[], IdParams>) => {
-    let metric = siteService.getSiteMetrics(ctx.params.id);
+  const metric = siteService.getSiteMetrics(ctx.params.id);
 
-    if (metric === undefined) {
-        ctx.throw(404, `%%Site metrics not found for site ID ${ctx.params.id}.`);
-    }
+  if (metric === undefined) {
+    ctx.throw(404, `%%Site metrics not found for site ID ${ctx.params.id}.`);
+  }
 
-    ctx.body = metric;
+  ctx.body = metric;
 };
 getSiteMetrics.validationScheme = {
-    params: {
-        id: Joi.number().integer().positive().required(),
-    },
+  params: {
+    id: Joi.number().integer().positive().required(),
+  },
 };
 
 const getSiteMetric = (ctx: KoaContext<GetSiteMetricResponse, IdParams>) => {
-    const metric = siteService.getSiteMetric(ctx.params.id, ctx.query.date as string);
+  const metric = siteService.getSiteMetric(ctx.params.id, ctx.query.date as string);
 
-    if (metric === undefined) {
-        ctx.throw(404, `%%Site metric not found for site ID ${ctx.params.id} on the specified date.`);
-    }
+  if (metric === undefined) {
+    ctx.throw(404, `%%Site metric not found for site ID ${ctx.params.id} on the specified date.`);
+  }
 
-    ctx.body = metric;
+  ctx.body = metric;
 };
 getSiteMetric.validationScheme = {
-    params: {
-        id: Joi.number().integer().positive().required(),
-    },
-    query: {
-        date: Joi.number().integer().positive().required(),
-    }
+  params: {
+    id: Joi.number().integer().positive().required(),
+  },
+  query: {
+    date: Joi.number().integer().positive().required(),
+  },
 };
 
 export default (parent: KoaRouter) => {
@@ -163,19 +163,19 @@ export default (parent: KoaRouter) => {
     updateSite,
   );
   router.get(
-      "/:id/metric/dates",
-      validate(getSiteMetricDates.validationScheme),
-      getSiteMetricDates
-  )
-  router.get(
-      "/:id/metric",
-      validate(getSiteMetric.validationScheme),
-      getSiteMetric
+    '/:id/metric/dates',
+    validate(getSiteMetricDates.validationScheme),
+    getSiteMetricDates,
   );
   router.get(
-      "/:id/metrics",
-      validate(getSiteMetrics.validationScheme),
-      getSiteMetrics
+    '/:id/metric',
+    validate(getSiteMetric.validationScheme),
+    getSiteMetric,
+  );
+  router.get(
+    '/:id/metrics',
+    validate(getSiteMetrics.validationScheme),
+    getSiteMetrics,
   );
 
   parent
