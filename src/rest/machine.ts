@@ -13,8 +13,7 @@ import * as maintenanceService from '../service/maintenance';
 import Joi from 'joi';
 import type {IdParams} from '../types/common';
 import Router from '@koa/router';
-import {makeRequireRole, requireAuthentication} from '../core/auth';
-import Role from '../core/roles';
+import {requireAuthentication} from '../core/auth';
 import validate from '../core/validation';
 
 // GET /machines/site/:site_id
@@ -67,8 +66,8 @@ updateMachine.validationScheme = {
   body: {
     name: Joi.string().min(1).max(255),
     code: Joi.string().max(255),
-    image: Joi.any().allow(null),
-    image_name: Joi.string().max(255).allow(null),
+    image: Joi.any().allow(null).optional(),
+    image_name: Joi.string().max(255).allow(null).optional(),
     last_downtime: Joi.date().allow(null),
     productinfo: Joi.string().max(255),
     productionstatus: Joi.string().max(255),
@@ -93,7 +92,6 @@ getLastMaintenanceByMachineId.validationScheme = {
 
 export default (parent: KoaRouter) => {
   const router = new Router<ShopfloorAppState, ShopfloorAppContext>({ prefix: '/machines' });
-  const requireManagerOrAdmin = makeRequireRole(Role.MANAGER, Role.ADMINISTRATOR);
 
   router.use(requireAuthentication);
 
@@ -111,7 +109,6 @@ export default (parent: KoaRouter) => {
 
   router.put(
     '/:id',
-    requireManagerOrAdmin,
     validate(updateMachine.validationScheme),
     updateMachine,
   );
