@@ -139,15 +139,18 @@ export function getSiteMetricDates(id: number): number[] {
     return site ? site.metrics.map(metric => metric.date) : [];
 }
 
-export function getSiteMetric(id: number, dateString: string): SiteMetric|undefined {
+export function getSiteMetrics(id: number): SiteMetric[]|undefined {
     const siteMetricData: SiteMetricData = siteMetricsDatajson;
-    const queryDate = new Date(Number.parseInt(dateString));
-
 
     const site = siteMetricData.sites.find(site => site.id === id);
-    const metric = site?.metrics.find(metric => isSameDay(metric.date, queryDate));
+    return site?.metrics;
+}
 
-    return metric;
+export function getSiteMetric(id: number, dateString: string): SiteMetric|undefined {
+    const metrics = getSiteMetrics(id);
+    const queryDate = new Date(Number.parseInt(dateString));
+
+    return metrics?.find(metric => isSameDay(metric.date, queryDate));
 }
 
 function isSameDay(unixTimestamp: number, date: Date): boolean {

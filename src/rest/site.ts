@@ -88,6 +88,21 @@ getSiteMetricDates.validationScheme = {
     },
 };
 
+const getSiteMetrics = (ctx: KoaContext<GetSiteMetricResponse[], IdParams>) => {
+    let metric = siteService.getSiteMetrics(ctx.params.id);
+
+    if (metric === undefined) {
+        ctx.throw(404, `%%Site metrics not found for site ID ${ctx.params.id}.`);
+    }
+
+    ctx.body = metric;
+};
+getSiteMetrics.validationScheme = {
+    params: {
+        id: Joi.number().integer().positive().required(),
+    },
+};
+
 const getSiteMetric = (ctx: KoaContext<GetSiteMetricResponse, IdParams>) => {
     const metric = siteService.getSiteMetric(ctx.params.id, ctx.query.date as string);
 
@@ -144,6 +159,11 @@ export default (parent: KoaRouter) => {
       "/:id/metric",
       validate(getSiteMetric.validationScheme),
       getSiteMetric
+  );
+  router.get(
+      "/:id/metrics",
+      validate(getSiteMetrics.validationScheme),
+      getSiteMetrics
   );
 
   parent
