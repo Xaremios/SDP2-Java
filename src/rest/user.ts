@@ -60,7 +60,7 @@ getUserById.validationScheme = {
   },
 };
 
-// GET /user/:user_id/maintenances
+// GET /users/:user_id/maintenances
 const getMaintenancesByResponsibleId = async (
   ctx: KoaContext<GetAllMaintenancesByResponsibleResponse, 
     { id: number | 'me' }>) => {

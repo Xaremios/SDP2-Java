@@ -2,7 +2,7 @@ import type {Agent} from 'supertest';
 import withServer, {
   maintenance1Id, maintenance2Id, maintenance3Id, technicianUserId, machine1Id, machine2Id, site1Id} 
   from '../helpers/withServer';
-import {loginAdmin, loginManager, loginResponsible} from '../helpers/login';
+import {loginAdmin, loginManager, loginResponsible, loginTechnician} from '../helpers/login';
 
 describe('Maintenances', () => {
   // Tests fail if we don't set this timeout as it might take too long to finish authenticating
@@ -12,6 +12,7 @@ describe('Maintenances', () => {
   let adminToken: string;
   let managerToken: string;
   let responsibleToken: string;
+  let technicianToken: string;
 
   withServer((agent) => request = agent);
 
@@ -19,6 +20,7 @@ describe('Maintenances', () => {
     adminToken = await loginAdmin(request);
     managerToken = await loginManager(request);
     responsibleToken = await loginResponsible(request);
+    technicianToken = await loginTechnician(request);
   });
   
   // GET /maintenances/:id
@@ -246,6 +248,95 @@ describe('Maintenances', () => {
       const response = await request.get(
         `/api/sites/${site1Id}/maintenances?page=1&amount=10&status=COMPLETED&filterLatest=false`,
       ).set('Authorization', adminToken);
+    
+      expect(response.statusCode).toBe(200);
+      expect(response.body.items).toBeInstanceOf(Array);
+      expect(response.body.items.length).toBe(1);
+      for (const item of response.body.items) {
+        expect(item.status).toBe('COMPLETED');
+      }
+    });    
+  });
+
+  // GET /users/:id/maintenances
+  describe('GET /api/users/:id/maintenances', () => {
+    it('should return 401 Unauthorized when no token is provided', async () => {
+      const response = await request.get('/api/users/me/maintenances');
+      expect(response.statusCode).toBe(401);
+    });
+
+    it('should return 403 Forbidden for an invalid ID format (non-numeric)', async () => {
+      const response = await request.get('/api/users/invalid-id/maintenances')
+        .set('Authorization', technicianToken);
+      expect(response.statusCode).toBe(403);
+      expect(response.body.code).toBe('FORBIDDEN');
+    });
+
+    it('should return 403 Forbidden for an invalid ID format (other users id)', async () => {
+      const response = await request.get('/api/users/1/maintenances')
+        .set('Authorization', technicianToken);
+      expect(response.statusCode).toBe(403);
+      expect(response.body.code).toBe('FORBIDDEN');
+    });
+
+    it('should return 200 OK and last maintenance per machine for a TECHNICIAN user', async () => {
+      const response = await request.get(
+        '/api/users/me/maintenances?page=1&amount=10&filterLatest=true')
+        .set('Authorization', technicianToken);
+      expect(response.statusCode).toBe(200);
+      expect(response.body.items).toBeInstanceOf(Array);
+      expect(response.body.items.length).toBe(2);
+      expect(response.body.items.some((maintenance: any) => maintenance.id === maintenance2Id)).toBe(true);
+      expect(response.body.items.some((maintenance: any) => maintenance.id === maintenance3Id)).toBe(true);
+      const maintenanceAlpha = response.body.items.find((maintenance: any) => maintenance.id === maintenance2Id);
+      expect(maintenanceAlpha).toMatchObject({
+        id: maintenance2Id,
+        maintenancedate: '2024-04-30T00:00:00.000Z',
+        status: 'COMPLETED',
+        machine_id: machine1Id,
+        reporter_id: technicianUserId,
+        Machine: {
+          code: 'MachineCodeA',
+          name: 'MachineNameA',
+          site_id: site1Id,
+        },
+        User: {
+          firstname: 'Technician',
+          lastname: 'LastName',
+        },
+      });
+    });
+
+    it('should return 200 OK and recent maintenances for a TECHNICIAN user', async () => {
+      const response = await request.get(
+        '/api/users/me/maintenances?page=1&amount=10&filterLatest=false')
+        .set('Authorization', technicianToken);
+      expect(response.statusCode).toBe(200);
+      expect(response.body.items).toBeInstanceOf(Array);
+      expect(response.body.items.length).toBe(1);
+      expect(response.body.items.some((maintenance: any) => maintenance.id === maintenance3Id)).toBe(true);
+      const maintenanceAlpha = response.body.items.find((maintenance: any) => maintenance.id === maintenance3Id);
+      expect(maintenanceAlpha).toMatchObject({
+        id: maintenance3Id,
+        status: 'COMPLETED',
+        machine_id: machine2Id,
+        reporter_id: technicianUserId,
+        Machine: {
+          code: 'MachineCodeB',
+          name: 'MachineNameB',
+          site_id: site1Id,
+        },
+        User: {
+          firstname: 'Technician',
+          lastname: 'LastName',
+        },
+      });
+    });
+
+    it('should return maintenances filtered by status if status is explicitly provided', async () => {
+      const response = await request.get(
+        '/api/users/me/maintenances?page=1&amount=10&status=COMPLETED&filterLatest=false')
+        .set('Authorization', technicianToken);
     
       expect(response.statusCode).toBe(200);
       expect(response.body.items).toBeInstanceOf(Array);
