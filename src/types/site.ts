@@ -37,6 +37,7 @@ export interface SiteWithMetric {
 export interface SiteMetric {
     date: number; // Unix timestamp in milliseconds
     scrap: number;
+    scrapPercentageChange: number;
     machines: MachineMetric[];
 }
 
@@ -53,6 +54,6 @@ export interface UpdateSiteRequest extends SiteUpdateInput {}
 
 export interface GetAllSitesResponse extends ListResponse<Site> {}
 export interface GetSiteByIdResponse extends Site {}
-export interface GetSiteMetricResponse extends SiteWithMetric {}
+export interface GetSiteMetricResponse extends SiteMetric {}
 export interface CreateSiteResponse extends GetSiteByIdResponse {}
 export interface UpdateSiteResponse extends GetSiteByIdResponse {}

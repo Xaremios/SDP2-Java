@@ -1,5 +1,5 @@
 import {prisma} from '../data';
-import type {Site, SiteCreateInput, SiteMetricData, SiteUpdateInput, SiteWithMetric} from '../types/site';
+import type {Site, SiteCreateInput, SiteMetric, SiteMetricData, SiteUpdateInput} from '../types/site';
 import ServiceError from '../core/serviceError';
 import Role from '../core/roles';
 import * as userService from './user';
@@ -139,7 +139,7 @@ export function getSiteMetricDates(id: number): number[] {
     return site ? site.metrics.map(metric => metric.date) : [];
 }
 
-export function getSiteMetric(id: number, dateString: string): SiteWithMetric|undefined {
+export function getSiteMetric(id: number, dateString: string): SiteMetric|undefined {
     const siteMetricData: SiteMetricData = siteMetricsDatajson;
     const queryDate = new Date(Number.parseInt(dateString));
 
@@ -147,7 +147,7 @@ export function getSiteMetric(id: number, dateString: string): SiteWithMetric|un
     const site = siteMetricData.sites.find(site => site.id === id);
     const metric = site?.metrics.find(metric => isSameDay(metric.date, queryDate));
 
-    return site && metric ? {...site, metrics: [metric]} : undefined;
+    return metric;
 }
 
 function isSameDay(unixTimestamp: number, date: Date): boolean {
