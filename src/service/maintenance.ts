@@ -83,7 +83,7 @@ export const getAllBySiteId = async (
         site_id: siteId,
       },
       ...(filterLatest ? {} : {
-        ...(status ? { status: status } : { status: 'COMPLETED' }),
+        ...(status ? { status: status } : { }),
         maintenancedate: { gte: threeMonthsAgo },
       }),
       OR: [

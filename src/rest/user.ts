@@ -3,7 +3,7 @@ import Router from '@koa/router';
 import * as userService from '../service/user';
 import type {KoaContext, KoaRouter, ShopfloorAppContext, ShopfloorAppState} from '../types/koa';
 import type {GetAllUsersResponse, GetUserByIdResponse, GetUserRequest} from '../types/user';
-import {makeRequireRole, requireAuthentication} from '../core/auth';
+import {requireAuthentication} from '../core/auth';
 import Role from '../core/roles';
 import Joi from 'joi';
 import validate from '../core/validation';
