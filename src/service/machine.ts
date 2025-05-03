@@ -4,6 +4,7 @@ import ServiceError from '../core/serviceError';
 import handleDBError from './_handleDBError';
 import * as userService from './user';
 import Role from '../core/roles';
+import MachineStatus from '../core/machineStatus';
 
 const MACHINE_SELECT = {
   id: true,
@@ -142,4 +143,18 @@ export const updateById = async (
   } catch (error) {
     throw handleDBError(error);
   }
+};
+
+export const getMachinesAllRunning = async (siteId: number): Promise<boolean> => {
+  const machines = await prisma.machine.findMany({
+    where: {
+      site_id: siteId,
+      active: true,
+    },
+    select: {
+      status: true,
+    },
+  });
+
+  return machines.every((machine) => machine.status === MachineStatus.RUNNING);
 };
