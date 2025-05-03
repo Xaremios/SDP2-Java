@@ -8,8 +8,11 @@ import Role from '../../src/core/roles';
 export let adminUserId: number;
 export let managerUserId: number;
 export let responsibleUserId: number;
+export let technicianUserId: number;
 export let site1Id: number;
 export let site2Id: number;
+export let machine1Id: number;
+export let machine2Id: number;
 
 /**
  * Sets up a test server and data before tests run.
@@ -76,6 +79,24 @@ export default function withServer(setter: (s: supertest.Agent) => void): void {
       },
     })).id;
 
+    technicianUserId = (await prisma.user.create({
+      data: {
+        active: true,
+        dob: new Date(2000, 1, 1).toISOString(),
+        email: 'technician@example.com',
+        firstname: 'Technician',
+        lastname: 'LastName',
+        password: passwordHash,
+        phone: '3333333333',
+        role: Role.TECHNICIAN,
+        city: 'TechnicianCity',
+        country: 'TechnicianCountry',
+        street: 'TechnicianStreet',
+        streetnumber: 4,
+        zipcode: 4000,
+      },
+    })).id;
+
     site1Id = (await prisma.site.create({
       data: {
         active: true,
@@ -102,10 +123,42 @@ export default function withServer(setter: (s: supertest.Agent) => void): void {
       },
     })).id;
 
+    machine1Id = (await prisma.machine.create({
+      data: {
+        active: true,
+        name: 'MachineNameA',
+        code: 'MCH-000000',
+        site_id: site1Id,
+        technician_id: technicianUserId,
+        productinfo: 'info',
+        productionstatus: 'RUNNING',
+        status: 'HEALTHY',
+      },
+    })).id;
+
+    machine2Id = (await prisma.machine.create({
+      data: {
+        active: true,
+        name: 'MachineNameB',
+        code: 'MCH-000001',
+        site_id: site2Id,
+        technician_id: technicianUserId,
+        productinfo: 'info',
+        productionstatus: 'RUNNING',
+        status: 'HEALTHY',
+      },
+    })).id;
+
     setter(supertest(server.getApp().callback()));
   });
 
   afterAll(async () => {
+    if (process.env.NODE_ENV === 'testing') {
+      await prisma.maintenance.deleteMany();
+      await prisma.machine.deleteMany();
+      await prisma.site.deleteMany();
+      await prisma.user.deleteMany();
+    }
     await prisma.$executeRawUnsafe('CALL sys.ps_truncate_all_tables(false)');
     await server.stop();
   });
