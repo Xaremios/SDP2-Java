@@ -14,3 +14,4 @@ export interface ListWithCountResponse<T> {
 export interface IdParams {
   id: number;
 }
+
