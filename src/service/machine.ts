@@ -39,10 +39,33 @@ const MACHINE_SELECT = {
   },
 };
 
-export const getAllBySiteId = async (siteId: number, page: number, amount: number): Promise<Machine[]> => {
+export const getAllBySiteId = async (
+  siteId: number,
+  filterActive: boolean,
+  filterString: string,
+  filterStatus: string,
+  filterProductionStatus: string,
+  page: number,
+  amount: number,
+): Promise<Machine[]> => {
   return prisma.machine.findMany({
     where: {
       site_id: siteId,
+      active: filterActive,
+      ...(filterStatus != '' ? {status: filterStatus} : {}),
+      ...(filterProductionStatus != '' ? {productionstatus: filterProductionStatus} : {}),
+      OR: [
+        {
+          code: {
+            contains: filterString,
+          },
+        },
+        {
+          name: {
+            contains: filterString,
+          },
+        },
+      ],
     },
     select: MACHINE_SELECT,
     skip: (page - 1) * amount,
