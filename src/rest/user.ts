@@ -114,13 +114,11 @@ getMaintenancesByResponsibleId.validationScheme = {
 
 export default (parent: KoaRouter) => {
   const router = new Router<ShopfloorAppState, ShopfloorAppContext>({ prefix: '/users' });
-
   const requireTechnician = makeRequireRole(Role.TECHNICIAN);
 
   router.get(
     '/',
     requireAuthentication,
-    //requireManagerOrAdmin,
     validate(getAllUsers.validationScheme),
     getAllUsers,
   );

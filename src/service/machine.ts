@@ -39,10 +39,33 @@ const MACHINE_SELECT = {
   },
 };
 
-export const getAllBySiteId = async (siteId: number, page: number, amount: number): Promise<Machine[]> => {
+export const getAllBySiteId = async (
+  siteId: number,
+  filterActive: boolean,
+  filterString: string,
+  filterStatus: string,
+  filterProductionStatus: string,
+  page: number,
+  amount: number,
+): Promise<Machine[]> => {
   return prisma.machine.findMany({
     where: {
       site_id: siteId,
+      active: filterActive,
+      ...(filterStatus != '' ? {status: filterStatus} : {}),
+      ...(filterProductionStatus != '' ? {productionstatus: filterProductionStatus} : {}),
+      OR: [
+        {
+          code: {
+            contains: filterString,
+          },
+        },
+        {
+          name: {
+            contains: filterString,
+          },
+        },
+      ],
     },
     select: MACHINE_SELECT,
     skip: (page - 1) * amount,
@@ -59,7 +82,9 @@ export const getCount = async (siteId: number): Promise<number> => {
 };
 
 export const getById = async (id: number, userId: number, role: string): Promise<Machine> => {
-  const extraFilter = role.includes(Role.RESPONSIBLE) ? { responsible_id: userId } : {};
+  const extraFilter = role.includes(Role.RESPONSIBLE)
+    ? { Site: { responsible_id: userId } }
+    : {};
 
   const machine = await prisma.machine.findUnique({
     where: {

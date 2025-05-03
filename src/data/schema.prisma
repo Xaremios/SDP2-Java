@@ -19,19 +19,19 @@ model Log {
 
 model Machine {
   id               Int        @id @default(autoincrement())
-  active           Boolean?      @default(false)
-  code             String?       @db.VarChar(255)
+  active           Boolean      @default(false)
+  code             String       @db.VarChar(255)
   image            Bytes?
   image_name       String?       @db.VarChar(255)
   last_downtime    DateTime?     @db.DateTime(6)
-  name             String?       @db.VarChar(255)
-  productinfo      String?       @db.VarChar(255)
-  productionstatus String?       @db.VarChar(255)
-  status           String?       @db.VarChar(255)
-  site_id          Int?
-  technician_id    Int?
-  User             User?         @relation(fields: [technician_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "FK_Machine_TECHNICIAN_ID")
-  Site             Site?         @relation(fields: [site_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "FK_Machine_site_id")
+  name             String       @db.VarChar(255)
+  productinfo      String       @db.VarChar(255)
+  productionstatus String       @db.VarChar(255)
+  status           String       @db.VarChar(255)
+  site_id          Int
+  technician_id    Int
+  User             User         @relation(fields: [technician_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "FK_Machine_TECHNICIAN_ID")
+  Site             Site         @relation(fields: [site_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "FK_Machine_site_id")
   Maintenance      Maintenance[]
 
   @@index([technician_id], map: "FK_Machine_TECHNICIAN_ID")
@@ -41,16 +41,16 @@ model Machine {
 model Maintenance {
   id              Int    @id @default(autoincrement())
   endtime         DateTime? @db.Time(6)
-  maintenancedate DateTime? @db.Date
-  reason          String?   @db.VarChar(255)
+  maintenancedate DateTime  @db.Date
+  reason          String    @db.VarChar(255)
   remarks         String?   @db.VarChar(255)
   report          Bytes?
-  starttime       DateTime? @db.Time(6)
-  status          String?   @db.VarChar(255)
-  machine_id      Int?
-  reporter_id     Int?
-  Machine         Machine?  @relation(fields: [machine_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "FK_Maintenance_machine_id")
-  User            User?     @relation(fields: [reporter_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "FK_Maintenance_reporter_id")
+  starttime       DateTime  @db.Time(6)
+  status          String    @db.VarChar(255)
+  machine_id      Int
+  reporter_id     Int
+  Machine         Machine   @relation(fields: [machine_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "FK_Maintenance_machine_id")
+  User            User      @relation(fields: [reporter_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "FK_Maintenance_reporter_id")
 
   @@index([machine_id], map: "FK_Maintenance_machine_id")
   @@index([reporter_id], map: "FK_Maintenance_reporter_id")

@@ -26,10 +26,61 @@ const SITE_SELECT = {
   },
 };
 
-export const getAll = async (userId: number, role: string, page: number, amount: number): Promise<Site[]> => {
+export const getAll = async (
+  userId: number,
+  role: string,
+  filterActive: boolean,
+  filterString: string,
+  page: number,
+  amount: number,
+): Promise<Site[]> => {
   return prisma.site.findMany({
     // responsible can only see own sites, else see all sites
-    where: role.includes(Role.RESPONSIBLE) ? {responsible_id: userId} : {},
+    where: {
+      ...(role.includes(Role.RESPONSIBLE) ? {responsible_id: userId} : {}),
+      active: filterActive,
+      OR: [
+        {
+          box: {
+            contains: filterString,
+          },
+        },
+        {
+          city: {
+            contains: filterString,
+          },
+        },
+        {
+          country: {
+            contains: filterString,
+          },
+        },
+        {
+          name: {
+            contains: filterString,
+          },
+        },
+        {
+          street: {
+            contains: filterString,
+          },
+        },
+        {
+          responsible: {
+            firstname: {
+              contains: filterString,
+            },
+          },
+        },
+        {
+          responsible: {
+            lastname: {
+              contains: filterString,
+            },
+          },
+        },
+      ],
+    },
     select: SITE_SELECT,
     skip: (page - 1) * amount,
     take: amount,

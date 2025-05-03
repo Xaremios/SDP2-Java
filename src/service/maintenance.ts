@@ -113,7 +113,15 @@ export const getAllBySiteId = async (
       return false;
     });
 
-    return latestMaintenances;
+    const filtered = latestMaintenances.filter((m) => {
+      const matchStatus = !status || m.status === status;
+      const matchSearch = isIdValid
+        ? m.id === idFilter
+        : m.Machine?.name?.includes(filterString);
+      return matchStatus && matchSearch;
+    });
+
+    return filtered;
   }
 
   return maintenances;

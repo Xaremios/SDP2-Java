@@ -3,19 +3,19 @@ import type {User} from './user';
 import type {Site} from './site';
 
 export interface Machine extends Entity {
-  active: boolean | null;
-  code: string | null;
+  active: boolean;
+  code: string;
   image: Uint8Array<ArrayBufferLike> | null;
   image_name: string | null;
   last_downtime: Date | null;
-  name: string | null;
-  productinfo: string | null;
-  productionstatus: string | null;
-  status: string | null;
-  site_id: number | null;
-  technician_id: number | null;
-  User?: Pick<User, 'id' | 'firstname' | 'lastname' | 'role'> | null;
-  Site?: Pick<Site, 'name' | 'city' | 'country' | 'street' | 'streetnumber' | 'zipcode' | 'responsible'> | null;
+  name: string;
+  productinfo: string;
+  productionstatus: string;
+  status: string;
+  site_id: number;
+  technician_id: number;
+  User?: Pick<User, 'id' | 'firstname' | 'lastname' | 'role'>;
+  Site?: Pick<Site, 'name' | 'city' | 'country' | 'street' | 'streetnumber' | 'zipcode' | 'responsible'>;
 }
 
 export interface MachineCreateInput {

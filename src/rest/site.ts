@@ -21,11 +21,13 @@ import type {
 import Role from '../core/roles';
 
 const getAllSites = async (ctx: KoaContext<GetAllSitesResponse>) => {
-  const { page, amount } = ctx.request.query;
+  const { filterActive, filterString, page, amount } = ctx.query;
   ctx.body = {
     items: await siteService.getAll(
       ctx.state.session.userId,
       ctx.state.session.role,
+      filterActive === 'true' ? true : false,
+      filterString as string,
       parseInt(page as string),
       parseInt (amount as string),
     ),
@@ -37,6 +39,8 @@ const getAllSites = async (ctx: KoaContext<GetAllSitesResponse>) => {
 };
 getAllSites.validationScheme = {
   query: {
+    filterActive: Joi.bool(),
+    filterString: Joi.string().min(0).max(255),
     page: Joi.number().integer().positive(),
     amount: Joi.number().integer().positive(),
   },
