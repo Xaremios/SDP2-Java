@@ -130,6 +130,9 @@ export default function withServer(setter: (s: supertest.Agent) => void): void {
         code: 'MCH-000000',
         site_id: site1Id,
         technician_id: technicianUserId,
+        productinfo: 'info',
+        productionstatus: 'RUNNING',
+        status: 'HEALTHY',
       },
     })).id;
 
@@ -139,6 +142,10 @@ export default function withServer(setter: (s: supertest.Agent) => void): void {
         name: 'MachineNameB',
         code: 'MCH-000001',
         site_id: site2Id,
+        technician_id: technicianUserId,
+        productinfo: 'info',
+        productionstatus: 'RUNNING',
+        status: 'HEALTHY',
       },
     })).id;
 
