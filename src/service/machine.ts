@@ -4,7 +4,7 @@ import ServiceError from '../core/serviceError';
 import handleDBError from './_handleDBError';
 import * as userService from './user';
 import Role from '../core/roles';
-import ProductionStatus from '../core/productionStatus';
+import MachineStatus from '../core/machineStatus';
 
 const MACHINE_SELECT = {
   id: true,
@@ -152,9 +152,9 @@ export const getMachinesAllRunning = async (siteId: number): Promise<boolean> =>
       active: true,
     },
     select: {
-      productionstatus: true,
+      status: true,
     },
   });
 
-  return machines.every((machine) => machine.productionstatus === ProductionStatus.HEALTHY);
+  return machines.every((machine) => machine.status === MachineStatus.RUNNING);
 };
