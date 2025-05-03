@@ -1,5 +1,6 @@
 import Router from '@koa/router';
 import * as siteService from '../service/site';
+import * as machineService from '../service/machine';
 import * as maintenanceService from '../service/maintenance';
 import type {KoaContext, KoaRouter, ShopfloorAppContext, ShopfloorAppState} from '../types/koa';
 import {makeRequireRole, requireAuthentication} from '../core/auth';
@@ -173,6 +174,16 @@ getSiteMetric.validationScheme = {
   },
 };
 
+const getMachinesAllRunning = async (ctx: KoaContext<{ allRunning: boolean }, IdParams>) => {
+  const allRunning = await machineService.getMachinesAllRunning(ctx.params.id);
+  ctx.body = { allRunning };
+};
+getMachinesAllRunning.validationScheme = { 
+  params: {
+    id: Joi.number().integer().positive().required(),
+  },
+};
+
 export default (parent: KoaRouter) => {
   const router = new Router<ShopfloorAppState, ShopfloorAppContext>({ prefix: '/sites' });
 
@@ -222,6 +233,12 @@ export default (parent: KoaRouter) => {
     '/:id/maintenances',
     validate(getMaintenancesBySiteId.validationScheme),
     getMaintenancesBySiteId,
+  );
+
+  router.get(
+    '/:id/machine/allRunning',
+    validate(getMachinesAllRunning.validationScheme),
+    getMachinesAllRunning,
   );
 
   parent
