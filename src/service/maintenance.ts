@@ -115,9 +115,12 @@ export const getAllBySiteId = async (
 
     const filtered = latestMaintenances.filter((m) => {
       const matchStatus = !status || m.status === status;
-      const matchSearch = isIdValid
-        ? m.id === idFilter
-        : m.Machine?.name?.includes(filterString);
+      const machineName = m.Machine?.name;
+      const matchSearch = !filterString || (
+        isIdValid
+          ? m.id === idFilter
+          : machineName && machineName.toLowerCase().includes(filterString.toLowerCase())
+      );
       return matchStatus && matchSearch;
     });
 

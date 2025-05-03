@@ -47,6 +47,15 @@ export async function loginResponsible(supertest: supertest.Agent): Promise<stri
 }
 
 /**
+ * Logs in as a Technician.
+ * @param supertest - The supertest agent.
+ * @returns A Promise resolving to the Bearer token.
+ */
+export async function loginTechnician(supertest: supertest.Agent): Promise<string> {
+  return loginUser(supertest, 'technician@example.com');
+}
+
+/**
  * Generic login function.
  * Currently defaults to logging in as Admin.
  * @param supertest - The supertest agent.

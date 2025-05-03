@@ -60,7 +60,7 @@ getUserById.validationScheme = {
   },
 };
 
-// GET /user/:user_id/maintenances
+// GET /users/:user_id/maintenances
 const getMaintenancesByResponsibleId = async (
   ctx: KoaContext<GetAllMaintenancesByResponsibleResponse, 
     { id: number | 'me' }>) => {
@@ -73,18 +73,27 @@ const getMaintenancesByResponsibleId = async (
     userId = parseInt(ctx.params.id.toString(), 10);
   }
 
+  const maintenances = await maintenanceService.getAllByResponsibleId(
+    userId,
+    parseInt(page as string),
+    parseInt(amount as string),
+    status as string,
+    filterLatest === 'true' ? true : false,
+    filterString as string,
+  );
+
+  // Verkrijg de site_id van de machines in de maintenances
+  const siteIds = new Set(maintenances.map((maintenance: any) => maintenance.Machine.site_id));
+
+  // Als er een site is, haal dan de maintenance count op per site.
+  let totalCount = 0;
+  for (const siteId of siteIds) {
+    totalCount += await maintenanceService.getCount(siteId);
+  }
+
   ctx.body = {
-    items: await maintenanceService.getAllByResponsibleId(
-      userId,
-      parseInt(page as string),
-      parseInt(amount as string),
-      status as string,
-      filterLatest === 'true' ? true : false,
-      filterString as string,
-    ),
-    totalCount: await maintenanceService.getCount(
-      userId,
-    ),
+    items: maintenances,
+    totalCount,
   };
 };
 getMaintenancesByResponsibleId.validationScheme = {

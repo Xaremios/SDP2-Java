@@ -128,7 +128,6 @@ getMaintenancesBySiteId.validationScheme = {
     amount: Joi.number().integer().positive(),
     status: Joi.string().allow('').max(255).optional(),
     filterLatest: Joi.boolean(),
-
   },
 };
 

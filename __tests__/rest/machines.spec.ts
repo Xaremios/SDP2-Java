@@ -46,7 +46,7 @@ describe('Machines (/api/machines)', () => {
         .set('Authorization', responsibleToken);
       expect(response.statusCode).toBe(200);
       expect(response.body.items).toBeInstanceOf(Array);
-      expect(response.body.items.length).toBe(1);
+      expect(response.body.items.length).toBe(2);
     });
   });
 

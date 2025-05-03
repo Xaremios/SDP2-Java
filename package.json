@@ -10,7 +10,9 @@
     "build": "tsc",
     "lint": "eslint .",
     "test": "env-cmd -f .env.test jest --runInBand",
-    "test:coverage": "env-cmd -f .env.test jest --runInBand --coverage"
+    "test:coverage": "env-cmd -f .env.test jest --runInBand --coverage",
+    "migrate:dev": "prisma migrate dev",
+    "migrate:test": "env-cmd -f .env.test prisma migrate dev --skip-seed"
   },
   "dependencies": {
     "@koa/cors": "^5.0.0",

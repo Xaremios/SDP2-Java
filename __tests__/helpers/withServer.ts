@@ -13,6 +13,14 @@ export let site1Id: number;
 export let site2Id: number;
 export let machine1Id: number;
 export let machine2Id: number;
+export let maintenance1Id: number;
+export let maintenance2Id: number;
+export let maintenance3Id: number;
+
+const today = new Date();
+const year = today.getFullYear();
+const month = today.getMonth(); // Let op: 0-based!
+const day = today.getDate();
 
 /**
  * Sets up a test server and data before tests run.
@@ -87,7 +95,7 @@ export default function withServer(setter: (s: supertest.Agent) => void): void {
         firstname: 'Technician',
         lastname: 'LastName',
         password: passwordHash,
-        phone: '3333333333',
+        phone: '4444444444',
         role: Role.TECHNICIAN,
         city: 'TechnicianCity',
         country: 'TechnicianCountry',
@@ -126,26 +134,67 @@ export default function withServer(setter: (s: supertest.Agent) => void): void {
     machine1Id = (await prisma.machine.create({
       data: {
         active: true,
+        code: 'MachineCodeA',
+        last_downtime: new Date(2023, 4, 1).toISOString(),
         name: 'MachineNameA',
-        code: 'MCH-000000',
+        productinfo: 'MachineProductInfoA',
+        status: 'RUNNING',
+        productionstatus: 'HEALTHY',
         site_id: site1Id,
         technician_id: technicianUserId,
-        productinfo: 'info',
-        productionstatus: 'RUNNING',
-        status: 'HEALTHY',
       },
     })).id;
 
     machine2Id = (await prisma.machine.create({
       data: {
         active: true,
+        code: 'MachineCodeB',
+        last_downtime: new Date(2023, 4, 1).toISOString(),
         name: 'MachineNameB',
-        code: 'MCH-000001',
-        site_id: site2Id,
+        productinfo: 'MachineProductInfoB',
+        status: 'RUNNING',
+        productionstatus: 'HEALTHY',
+        site_id: site1Id,
         technician_id: technicianUserId,
-        productinfo: 'info',
-        productionstatus: 'RUNNING',
-        status: 'HEALTHY',
+      },
+    })).id;
+
+    maintenance1Id = (await prisma.maintenance.create({
+      data: {
+        starttime: new Date(2023, 4, 1, 9, 0, 0).toISOString(),
+        endtime: new Date(2023, 4, 1, 17, 0, 0).toISOString(),
+        maintenancedate: new Date(2023, 4, 1).toISOString(),
+        reason: 'MaintenanceReasonA',
+        remarks: 'MaintenanceRemarksA',
+        status: 'COMPLETED',
+        machine_id: machine1Id,
+        reporter_id: technicianUserId,
+      },
+    })).id;
+
+    maintenance2Id = (await prisma.maintenance.create({
+      data: {
+        starttime: new Date(2024, 4, 1, 9, 0, 0).toISOString(),
+        endtime: new Date(2024, 4, 1, 17, 0, 0).toISOString(),
+        maintenancedate: new Date(2024, 4, 1).toISOString(),
+        reason: 'MaintenanceReasonB',
+        remarks: 'MaintenanceRemarksB',
+        status: 'COMPLETED',
+        machine_id: machine1Id,
+        reporter_id: technicianUserId,
+      },
+    })).id;
+
+    maintenance3Id = (await prisma.maintenance.create({
+      data: {
+        starttime: new Date(year, month, day, 9, 0, 0).toISOString(),
+        endtime: new Date(year, month, day, 17, 0, 0).toISOString(),
+        maintenancedate: new Date(year, month, day).toISOString(),
+        reason: 'MaintenanceReasonC',
+        remarks: 'MaintenanceRemarksC',
+        status: 'COMPLETED',
+        machine_id: machine2Id,
+        reporter_id: technicianUserId,
       },
     })).id;
 
