@@ -5,28 +5,36 @@ import type {
   UpdateMachineRequest,
   UpdateMachineResponse,
 } from '../types/machine';
+import type {
+  GetMaintenanceByIdResponse,
+} from '../types/maintenance';
 import * as machineService from '../service/machine';
+import * as maintenanceService from '../service/maintenance';
 import Joi from 'joi';
 import type {IdParams} from '../types/common';
 import Router from '@koa/router';
-import {makeRequireRole, requireAuthentication} from '../core/auth';
-import Role from '../core/roles';
+import {requireAuthentication} from '../core/auth';
 import validate from '../core/validation';
+import machineStatus from '../core/machineStatus';
+import productionStatus from '../core/productionStatus';
 
 // GET /machines/site/:site_id
 const getAllBySiteId = async (ctx: KoaContext<GetAllMachinesBySiteResponse, { site_id: number }>) => {
-  const { page, amount } = ctx.query;
+  const { filterActive, filterString, filterStatus, filterProductionStatus, page, amount } = ctx.query;
   const { site_id } = ctx.params;
   ctx.body = {
     items: await machineService.getAllBySiteId(
       site_id,
+      filterActive === 'true' ? true : false,
+      filterString as string,
+      filterStatus as string,
+      filterProductionStatus as string,
       parseInt(page as string),
       parseInt(amount as string),
     ),
     totalCount: await machineService.getCount(
       site_id,
     ),
-
   };
 };
 getAllBySiteId.validationScheme = {
@@ -34,6 +42,10 @@ getAllBySiteId.validationScheme = {
     site_id: Joi.number().positive().required(),
   },
   query: {
+    filterActive: Joi.boolean(),
+    filterString: Joi.string().min(0).max(255),
+    filterStatus: Joi.string().uppercase().valid(...Object.values(machineStatus), ''),
+    filterProductionStatus: Joi.string().uppercase().valid(...Object.values(productionStatus), ''),
     page: Joi.number().integer().positive(),
     amount: Joi.number().integer().positive(),
   },
@@ -64,7 +76,7 @@ updateMachine.validationScheme = {
     name: Joi.string().min(1).max(255),
     code: Joi.string().max(255),
     image: Joi.any().allow(null).optional(),
-    image_name: Joi.string().max(255).allow(null),
+    image_name: Joi.string().max(255).allow(null).optional(),
     last_downtime: Joi.date().allow(null),
     productinfo: Joi.string().max(255),
     productionstatus: Joi.string().max(255),
@@ -75,9 +87,20 @@ updateMachine.validationScheme = {
   },
 };
 
+// GET /machines/:id/maintenances/lastMaintenance
+const getLastMaintenanceByMachineId = async (ctx: KoaContext<GetMaintenanceByIdResponse, IdParams>) => {
+  ctx.body = await maintenanceService.getLastMaintenanceByMachineId(
+    ctx.params.id,
+  );
+};
+getLastMaintenanceByMachineId.validationScheme = {
+  params: {
+    id: Joi.number().positive().required(),
+  },
+};
+
 export default (parent: KoaRouter) => {
   const router = new Router<ShopfloorAppState, ShopfloorAppContext>({ prefix: '/machines' });
-  const requireManagerOrAdmin = makeRequireRole(Role.MANAGER, Role.ADMINISTRATOR);
 
   router.use(requireAuthentication);
 
@@ -95,9 +118,15 @@ export default (parent: KoaRouter) => {
 
   router.put(
     '/:id',
-    requireManagerOrAdmin,
     validate(updateMachine.validationScheme),
     updateMachine,
   );
+
+  router.get(
+    '/:id/maintenances/lastMaintenance',
+    validate(getLastMaintenanceByMachineId.validationScheme),
+    getLastMaintenanceByMachineId,
+  );
+
   parent.use(router.routes()).use(router.allowedMethods());
 };
