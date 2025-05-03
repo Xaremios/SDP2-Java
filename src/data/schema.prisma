@@ -41,16 +41,16 @@ model Machine {
 model Maintenance {
   id              Int    @id @default(autoincrement())
   endtime         DateTime? @db.Time(6)
-  maintenancedate DateTime? @db.Date
-  reason          String?   @db.VarChar(255)
+  maintenancedate DateTime  @db.Date
+  reason          String    @db.VarChar(255)
   remarks         String?   @db.VarChar(255)
   report          Bytes?
-  starttime       DateTime? @db.Time(6)
-  status          String?   @db.VarChar(255)
-  machine_id      Int?
-  reporter_id     Int?
-  Machine         Machine?  @relation(fields: [machine_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "FK_Maintenance_machine_id")
-  User            User?     @relation(fields: [reporter_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "FK_Maintenance_reporter_id")
+  starttime       DateTime  @db.Time(6)
+  status          String    @db.VarChar(255)
+  machine_id      Int
+  reporter_id     Int
+  Machine         Machine   @relation(fields: [machine_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "FK_Maintenance_machine_id")
+  User            User      @relation(fields: [reporter_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "FK_Maintenance_reporter_id")
 
   @@index([machine_id], map: "FK_Maintenance_machine_id")
   @@index([reporter_id], map: "FK_Maintenance_reporter_id")
