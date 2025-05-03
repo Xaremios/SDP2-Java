@@ -95,7 +95,7 @@ export const getById = async (id: number, userId: number, role: string): Promise
   });
 
   if (!machine) {
-    throw ServiceError.notFound('No site with this id exists');
+    throw ServiceError.notFound('No machine with this id exists');
   }
 
   return machine;
