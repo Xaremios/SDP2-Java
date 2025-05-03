@@ -11,6 +11,7 @@ import type {
   CreateSiteResponse,
   GetAllSitesResponse,
   GetSiteByIdResponse,
+  GetSiteMetricResponse,
   UpdateSiteRequest,
   UpdateSiteResponse,
 } from '../types/site';
@@ -123,6 +124,49 @@ getMaintenancesBySiteId.validationScheme = {
     amount: Joi.number().integer().positive(),
     status: Joi.string().allow('').max(255).optional(),
     filterLatest: Joi.boolean(),
+
+  },
+};
+
+const getSiteMetricDates = (ctx: KoaContext<number[], IdParams>) => {
+  ctx.body = siteService.getSiteMetricDates(ctx.params.id);
+};
+getSiteMetricDates.validationScheme = {
+  params: {
+    id: Joi.number().integer().positive().required(),
+  },
+};
+
+const getSiteMetrics = (ctx: KoaContext<GetSiteMetricResponse[], IdParams>) => {
+  const metric = siteService.getSiteMetrics(ctx.params.id);
+
+  if (metric === undefined) {
+    ctx.throw(404, `%%Site metrics not found for site ID ${ctx.params.id}.`);
+  }
+
+  ctx.body = metric;
+};
+getSiteMetrics.validationScheme = {
+  params: {
+    id: Joi.number().integer().positive().required(),
+  },
+};
+
+const getSiteMetric = (ctx: KoaContext<GetSiteMetricResponse, IdParams>) => {
+  const metric = siteService.getSiteMetric(ctx.params.id, ctx.query.date as string);
+
+  if (metric === undefined) {
+    ctx.throw(404, `%%Site metric not found for site ID ${ctx.params.id} on the specified date.`);
+  }
+
+  ctx.body = metric;
+};
+getSiteMetric.validationScheme = {
+  params: {
+    id: Joi.number().integer().positive().required(),
+  },
+  query: {
+    date: Joi.number().integer().positive().required(),
   },
 };
 
@@ -154,6 +198,21 @@ export default (parent: KoaRouter) => {
     requireManagerOrAdmin,
     validate(updateSite.validationScheme), 
     updateSite,
+  );
+  router.get(
+    '/:id/metric/dates',
+    validate(getSiteMetricDates.validationScheme),
+    getSiteMetricDates,
+  );
+  router.get(
+    '/:id/metric',
+    validate(getSiteMetric.validationScheme),
+    getSiteMetric,
+  );
+  router.get(
+    '/:id/metrics',
+    validate(getSiteMetrics.validationScheme),
+    getSiteMetrics,
   );
 
   router.get(

@@ -1,9 +1,10 @@
-import { prisma } from '../data';
-import type { Site, SiteCreateInput, SiteUpdateInput } from '../types/site';
+import {prisma} from '../data';
+import type {Site, SiteCreateInput, SiteMetric, SiteMetricData, SiteUpdateInput} from '../types/site';
 import ServiceError from '../core/serviceError';
 import Role from '../core/roles';
 import * as userService from './user';
 import handleDBError from './_handleDBError';
+import siteMetricsDatajson from '../data/sitesMetricsMockData.json';
 
 const SITE_SELECT = {
   id: true,
@@ -137,3 +138,34 @@ const checkSiteNameExists = async (name: string, currentSiteId?: number) => {
     throw ServiceError.notFound('Site with this name already exists');
   }
 };
+
+export function getSiteMetricDates(id: number): number[] {
+  const siteMetricData: SiteMetricData = siteMetricsDatajson;
+
+  const site = siteMetricData.sites.find((site) => site.id === id);
+
+  return site ? site.metrics.map((metric) => metric.date) : [];
+}
+
+export function getSiteMetrics(id: number): SiteMetric[]|undefined {
+  const siteMetricData: SiteMetricData = siteMetricsDatajson;
+
+  const site = siteMetricData.sites.find((site) => site.id === id);
+  return site?.metrics;
+}
+
+export function getSiteMetric(id: number, dateString: string): SiteMetric|undefined {
+  const metrics = getSiteMetrics(id);
+  const queryDate = new Date(Number.parseInt(dateString));
+
+  return metrics?.find((metric) => isSameDay(metric.date, queryDate));
+}
+
+function isSameDay(unixTimestamp: number, date: Date): boolean {
+  const unixDate = new Date(unixTimestamp);
+  return (
+    unixDate.getFullYear() === date.getFullYear() &&
+        unixDate.getMonth() === date.getMonth() &&
+        unixDate.getDate() === date.getDate()
+  );
+}
