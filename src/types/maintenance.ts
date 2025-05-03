@@ -4,16 +4,16 @@ import type {Machine} from './machine';
 
 export interface Maintenance extends Entity {
   endtime: Date | null;
-  maintenancedate: Date | null;
-  reason: string | null;
+  maintenancedate: Date;
+  reason: string;
   remarks: string | null;
   report: Uint8Array<ArrayBufferLike> | null;
-  starttime: Date | null;
-  status: string | null;
-  machine_id: number | null;
-  reporter_id: number | null;
-  Machine?: Pick<Machine, 'code' | 'name'> | null;
-  User?: Pick<User, 'firstname' | 'lastname'> | null;
+  starttime: Date;
+  status: string;
+  machine_id: number;
+  reporter_id: number;
+  Machine?: Pick<Machine, 'code' | 'name'>;
+  User?: Pick<User, 'firstname' | 'lastname'>;
 }
 
 export interface GetMaintenanceByIdResponse extends Maintenance {}
