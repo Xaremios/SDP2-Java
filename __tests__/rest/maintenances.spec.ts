@@ -78,13 +78,13 @@ describe('Maintenances', () => {
       const response = await request.get(`/api/maintenances/${maintenance1Id}`)
         .set('Authorization', adminToken);
       expect(response.statusCode).toBe(200);
-      expect(response.body).toMatchObject({
+      expect(response.body).toEqual(expect.objectContaining({
         reason: 'MaintenanceReasonA',
         remarks: 'MaintenanceRemarksA',
         status: 'COMPLETED',
         machine_id: machine1Id,
         reporter_id: technicianUserId,
-      });
+      }));
     });
   });
 
@@ -116,46 +116,46 @@ describe('Maintenances', () => {
       const response = await request.get(`/api/machines/${machine1Id}/maintenances/lastMaintenance`)
         .set('Authorization', adminToken);
       expect(response.statusCode).toBe(200);
-      expect(response.body).toMatchObject({
+      expect(response.body).toEqual(expect.objectContaining({
         id: maintenance2Id,
         reason: 'MaintenanceReasonB',
         reporter_id: technicianUserId,
-      });
+      }));
     });
 
     it('should return 200 OK and maintenance details for a MANAGER user', async () => {
       const response = await request.get(`/api/machines/${machine1Id}/maintenances/lastMaintenance`)
         .set('Authorization', managerToken);
       expect(response.statusCode).toBe(200);
-      expect(response.body).toMatchObject({
+      expect(response.body).toEqual(expect.objectContaining({
         id: maintenance2Id,
         reason: 'MaintenanceReasonB',
         reporter_id: technicianUserId,
-      });
+      }));
     });
 
     it('should return 200 OK and maintenance details for a RESPONSIBLE user', async () => {
       const response = await request.get(`/api/machines/${machine1Id}/maintenances/lastMaintenance`)
         .set('Authorization', responsibleToken);
       expect(response.statusCode).toBe(200);
-      expect(response.body).toMatchObject({
+      expect(response.body).toEqual(expect.objectContaining({
         id: maintenance2Id,
         reason: 'MaintenanceReasonB',
         reporter_id: technicianUserId,
-      });
+      }));
     });
 
     it('should return the correct maintenance details in the response body', async () => {
       const response = await request.get(`/api/machines/${machine1Id}/maintenances/lastMaintenance`)
         .set('Authorization', adminToken);
       expect(response.statusCode).toBe(200);
-      expect(response.body).toMatchObject({
+      expect(response.body).toEqual(expect.objectContaining({
         reason: 'MaintenanceReasonB',
         remarks: 'MaintenanceRemarksB',
         status: 'COMPLETED',
         machine_id: machine1Id,
         reporter_id: technicianUserId,
-      });
+      }));
     });
   });
 
@@ -194,7 +194,7 @@ describe('Maintenances', () => {
       expect(response.body.items.some((maintenance: any) => maintenance.id === maintenance2Id)).toBe(true);
       expect(response.body.items.some((maintenance: any) => maintenance.id === maintenance3Id)).toBe(true);
       const maintenanceAlpha = response.body.items.find((maintenance: any) => maintenance.id === maintenance2Id);
-      expect(maintenanceAlpha).toMatchObject({
+      expect(maintenanceAlpha).toEqual(expect.objectContaining({
         id: maintenance2Id,
         status: 'COMPLETED',
         machine_id: machine1Id,
@@ -208,7 +208,7 @@ describe('Maintenances', () => {
           firstname: 'Technician',
           lastname: 'LastName',
         },
-      });
+      }));
     });
 
     it('should return 200 OK and recent maintenances of a site for an ADMIN user', async () => {
@@ -220,7 +220,7 @@ describe('Maintenances', () => {
       expect(response.body.items.length).toBe(1);
       expect(response.body.items.some((maintenance: any) => maintenance.id === maintenance3Id)).toBe(true);
       const maintenanceAlpha = response.body.items.find((maintenance: any) => maintenance.id === maintenance3Id);
-      expect(maintenanceAlpha).toMatchObject({
+      expect(maintenanceAlpha).toEqual(expect.objectContaining({
         id: maintenance3Id,
         status: 'COMPLETED',
         machine_id: machine2Id,
@@ -234,7 +234,7 @@ describe('Maintenances', () => {
           firstname: 'Technician',
           lastname: 'LastName',
         },
-      });
+      }));
     });
 
     it('should return maintenances filtered by status if status is explicitly provided', async () => {
@@ -282,7 +282,7 @@ describe('Maintenances', () => {
       expect(response.body.items.some((maintenance: any) => maintenance.id === maintenance2Id)).toBe(true);
       expect(response.body.items.some((maintenance: any) => maintenance.id === maintenance3Id)).toBe(true);
       const maintenanceAlpha = response.body.items.find((maintenance: any) => maintenance.id === maintenance2Id);
-      expect(maintenanceAlpha).toMatchObject({
+      expect(maintenanceAlpha).toEqual(expect.objectContaining({
         id: maintenance2Id,
         status: 'COMPLETED',
         machine_id: machine1Id,
@@ -296,7 +296,7 @@ describe('Maintenances', () => {
           firstname: 'Technician',
           lastname: 'LastName',
         },
-      });
+      }));
     });
 
     it('should return 200 OK and recent maintenances for a TECHNICIAN user', async () => {
@@ -308,7 +308,7 @@ describe('Maintenances', () => {
       expect(response.body.items.length).toBe(1);
       expect(response.body.items.some((maintenance: any) => maintenance.id === maintenance3Id)).toBe(true);
       const maintenanceAlpha = response.body.items.find((maintenance: any) => maintenance.id === maintenance3Id);
-      expect(maintenanceAlpha).toMatchObject({
+      expect(maintenanceAlpha).toEqual(expect.objectContaining({
         id: maintenance3Id,
         status: 'COMPLETED',
         machine_id: machine2Id,
@@ -322,7 +322,7 @@ describe('Maintenances', () => {
           firstname: 'Technician',
           lastname: 'LastName',
         },
-      });
+      }));
     });
 
     it('should return maintenances filtered by status if status is explicitly provided', async () => {
