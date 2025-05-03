@@ -3,7 +3,7 @@ import Router from '@koa/router';
 import * as userService from '../service/user';
 import type {KoaContext, KoaRouter, ShopfloorAppContext, ShopfloorAppState} from '../types/koa';
 import type {GetAllUsersResponse, GetUserByIdResponse, GetUserRequest} from '../types/user';
-import {makeRequireRole, requireAuthentication} from '../core/auth';
+import {requireAuthentication} from '../core/auth';
 import Role from '../core/roles';
 import Joi from 'joi';
 import validate from '../core/validation';
@@ -59,12 +59,12 @@ getUserById.validationScheme = {
 export default (parent: KoaRouter) => {
   const router = new Router<ShopfloorAppState, ShopfloorAppContext>({ prefix: '/users' });
 
-  const requireManagerOrAdmin = makeRequireRole(Role.MANAGER, Role.ADMINISTRATOR);
+  //const requireManagerOrAdmin = makeRequireRole(Role.MANAGER, Role.ADMINISTRATOR);
 
   router.get(
     '/',
     requireAuthentication,
-    requireManagerOrAdmin,
+    //requireManagerOrAdmin,
     validate(getAllUsers.validationScheme),
     getAllUsers,
   );

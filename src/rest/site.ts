@@ -1,5 +1,6 @@
 import Router from '@koa/router';
 import * as siteService from '../service/site';
+import * as maintenanceService from '../service/maintenance';
 import type {KoaContext, KoaRouter, ShopfloorAppContext, ShopfloorAppState} from '../types/koa';
 import {makeRequireRole, requireAuthentication} from '../core/auth';
 import Joi from 'joi';
@@ -14,6 +15,9 @@ import type {
   UpdateSiteRequest,
   UpdateSiteResponse,
 } from '../types/site';
+import type {
+  GetAllMaintenancesBySiteResponse,
+} from '../types/maintenance';
 import Role from '../core/roles';
 
 const getAllSites = async (ctx: KoaContext<GetAllSitesResponse>) => {
@@ -92,6 +96,39 @@ updateSite.validationScheme = {
     streetnumber: Joi.number().integer().positive(),
     zipcode: Joi.number().integer().positive(),
     responsible_id: Joi.number().integer().positive(),
+  },
+};
+
+// GET /sites/:site_id/maintenances
+const getMaintenancesBySiteId = async (ctx: KoaContext<GetAllMaintenancesBySiteResponse, { id: number }>) => {
+  const { page, amount, filterString, status, filterLatest } = ctx.query;
+  const { id } = ctx.params;
+
+  ctx.body = {
+    items: await maintenanceService.getAllBySiteId(
+      id,
+      parseInt(page as string),
+      parseInt(amount as string),
+      status as string,
+      filterLatest === 'true' ? true : false,
+      filterString as string,
+    ),
+    totalCount: await maintenanceService.getCount(
+      id,
+    ),
+  };
+};
+getMaintenancesBySiteId.validationScheme = {
+  params: {
+    id: Joi.number().positive().required(),
+  },
+  query: {
+    filterString: Joi.string().allow('').max(255).optional(),
+    page: Joi.number().integer().positive(),
+    amount: Joi.number().integer().positive(),
+    status: Joi.string().allow('').max(255).optional(),
+    filterLatest: Joi.boolean(),
+
   },
 };
 
@@ -180,6 +217,12 @@ export default (parent: KoaRouter) => {
     '/:id/metrics',
     validate(getSiteMetrics.validationScheme),
     getSiteMetrics,
+  );
+
+  router.get(
+    '/:id/maintenances',
+    validate(getMaintenancesBySiteId.validationScheme),
+    getMaintenancesBySiteId,
   );
 
   parent
