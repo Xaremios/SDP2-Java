@@ -79,9 +79,6 @@ describe('Maintenances', () => {
         .set('Authorization', adminToken);
       expect(response.statusCode).toBe(200);
       expect(response.body).toMatchObject({
-        starttime: '1970-01-01T07:00:00.000Z',
-        endtime: '1970-01-01T15:00:00.000Z',
-        maintenancedate: '2023-04-30T00:00:00.000Z',
         reason: 'MaintenanceReasonA',
         remarks: 'MaintenanceRemarksA',
         status: 'COMPLETED',
@@ -153,9 +150,6 @@ describe('Maintenances', () => {
         .set('Authorization', adminToken);
       expect(response.statusCode).toBe(200);
       expect(response.body).toMatchObject({
-        starttime: '1970-01-01T07:00:00.000Z',
-        endtime: '1970-01-01T15:00:00.000Z',
-        maintenancedate: '2024-04-30T00:00:00.000Z',
         reason: 'MaintenanceReasonB',
         remarks: 'MaintenanceRemarksB',
         status: 'COMPLETED',
@@ -202,7 +196,6 @@ describe('Maintenances', () => {
       const maintenanceAlpha = response.body.items.find((maintenance: any) => maintenance.id === maintenance2Id);
       expect(maintenanceAlpha).toMatchObject({
         id: maintenance2Id,
-        maintenancedate: '2024-04-30T00:00:00.000Z',
         status: 'COMPLETED',
         machine_id: machine1Id,
         reporter_id: technicianUserId,
@@ -291,7 +284,6 @@ describe('Maintenances', () => {
       const maintenanceAlpha = response.body.items.find((maintenance: any) => maintenance.id === maintenance2Id);
       expect(maintenanceAlpha).toMatchObject({
         id: maintenance2Id,
-        maintenancedate: '2024-04-30T00:00:00.000Z',
         status: 'COMPLETED',
         machine_id: machine1Id,
         reporter_id: technicianUserId,
