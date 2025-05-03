@@ -146,6 +146,12 @@ export default function withServer(setter: (s: supertest.Agent) => void): void {
   });
 
   afterAll(async () => {
+    if (process.env.NODE_ENV === 'testing') {
+      await prisma.maintenance.deleteMany();
+      await prisma.machine.deleteMany();
+      await prisma.site.deleteMany();
+      await prisma.user.deleteMany();
+    }
     await prisma.$executeRawUnsafe('CALL sys.ps_truncate_all_tables(false)');
     await server.stop();
   });

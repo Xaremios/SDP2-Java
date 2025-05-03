@@ -2,6 +2,7 @@ import type {Agent} from 'supertest';
 import withServer, {
   site1Id,
   machine1Id,
+  technicianUserId,
 } from '../helpers/withServer';
 import {loginAdmin, loginManager, loginResponsible} from '../helpers/login';
 import {prisma} from '../../src/data';
@@ -88,7 +89,7 @@ describe('Machines (/api/machines)', () => {
       productinfo: 'test',
       productionstatus: 'HEALTHY',
       status: 'RUNNING',
-      technician_id: 1,
+      technician_id: technicianUserId,
       site_id: site1Id,
     };
 
@@ -125,7 +126,7 @@ describe('Machines (/api/machines)', () => {
 
     it('should return 400 Bad Request (Validation Failed) when updating name to an existing name (of another machine)',
       async () => {
-        const duplicateNameData = {...updateData, name: 'MachineNameA'};
+        const duplicateNameData = {...updateData, name: 'MachineNameA', technician_id: technicianUserId};
         const response = await request.put(`/api/machines/${machine1Id}`)
           .set('Authorization', adminToken)
           .send(duplicateNameData);
@@ -133,9 +134,9 @@ describe('Machines (/api/machines)', () => {
         expect(response.body.code).toBe('VALIDATION_FAILED');
       });
 
-    it('should return 409 Conflict when updating site_id to non-existent site', async () => {
+    it('should return 404 Conflict when updating site_id to non-existent site', async () => {
       const nonExistentSiteId = 888888;
-      const invalidRespData = {...updateData, site_id: nonExistentSiteId};
+      const invalidRespData = {...updateData, site_id: nonExistentSiteId, technician_id: technicianUserId};
       const response = await request.put(`/api/machines/${machine1Id}`)
         .set('Authorization', adminToken)
         .send(invalidRespData);
@@ -146,7 +147,8 @@ describe('Machines (/api/machines)', () => {
 
     it('should return 200 OK and updated machine details for an ADMIN user', async () => {
       const randomMachineName = crypto.randomUUID();
-      const adminUpdateData = {...updateData, name: randomMachineName, site_id: site1Id};
+      const adminUpdateData = {...updateData, name: randomMachineName, site_id: site1Id,
+        technician_id: technicianUserId};
       const response = await request.put(`/api/machines/${machine1Id}`)
         .set('Authorization', adminToken)
         .send(adminUpdateData);
