@@ -1,8 +1,18 @@
-import type {GetAllNotificationsResponse, GetNotificationByIdResponse} from '../types/notif';
-import type {KoaContext} from '../types/koa';
+import type {
+  CreateNotificationRequest,
+  CreateNotificationResponse,
+  GetAllNotificationsResponse,
+  GetNotificationByIdResponse,
+  UpdateNotificationRequest,
+  UpdateNotificationResponse,
+} from '../types/notif';
+import type {KoaContext, KoaRouter, ShopfloorAppContext, ShopfloorAppState} from '../types/koa';
 import * as notifsService from '../service/notif';
 import Joi from 'joi';
 import type {IdParams} from '../types/common';
+import {requireAuthentication} from '../core/auth';
+import Router from '@koa/router';
+import validate from '../core/validation';
 
 const getAllNotifs = async (ctx: KoaContext<GetAllNotificationsResponse>) => {
   const { filterString, page, amount } = ctx.query;
@@ -41,3 +51,72 @@ getNotifById.validationScheme = {
   },
 };
 
+const createNotif = async (ctx: KoaContext<CreateNotificationResponse, void, CreateNotificationRequest>) => {
+  const newNotif = await notifsService.create({
+    ...ctx.request.body,
+  });
+  ctx.status = 201;
+  ctx.body = newNotif;
+};
+createNotif.validationScheme = {
+  body: {
+    title: Joi.string().min(1).max(255),
+    description: Joi.string().min(1).max(255),
+    site_id: Joi.number().integer().positive(),
+  },
+};
+
+const updateNotif = async (
+  ctx: KoaContext<UpdateNotificationResponse, IdParams, UpdateNotificationRequest>,
+) => {
+  ctx.body = await notifsService.updateById(ctx.params.id, {
+    ...ctx.request.body,
+  });
+};
+updateNotif.validationScheme = {
+  body: Joi.object({
+    read: Joi.boolean().required(),
+  }),
+};
+
+const getUnreadNotificationCountByUserAndRole = async (ctx: KoaContext<{ count: number }>) => {
+  const count = await notifsService.getUnreadNotificationCount(
+    ctx.state.session.userId,
+    ctx.state.session.role,
+  );
+  ctx.body = { count };
+};
+getUnreadNotificationCountByUserAndRole.validationScheme = {
+  query: Joi.object().max(0), 
+};
+
+export default (parent: KoaRouter) => {
+  const router = new Router<ShopfloorAppState, ShopfloorAppContext>({ prefix: '/notifications' });
+
+  router.use(requireAuthentication);
+
+  router.get(
+    '/',
+    validate(getAllNotifs.validateScheme),
+    getAllNotifs,
+  );
+  router.post(
+    '/',
+    validate(createNotif.validationScheme),
+    createNotif,
+  );
+  router.get(
+    '/:id',
+    validate(getNotifById.validationScheme),
+    getNotifById,
+  );
+  router.put(
+    '/:id',
+    validate(updateNotif.validationScheme),
+    updateNotif,
+  );
+
+  parent
+    .use(router.routes())
+    .use(router.allowedMethods());
+};

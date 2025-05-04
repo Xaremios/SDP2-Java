@@ -1,7 +1,13 @@
 import {prisma} from '../data';
 import Role from '../core/roles';
-import type {GetNotificationByIdResponse, Notif, UpdateNotificationResponse} from '../types/notif';
+import type {
+  GetNotificationByIdResponse,
+  Notif,
+  NotificationCreateInput,
+  UpdateNotificationResponse,
+} from '../types/notif';
 import ServiceError from '../core/serviceError';
+import handleDBError from './_handleDBError';
 
 const NOTIFICATION_SELECT = {
   id: true,
@@ -99,33 +105,55 @@ export const getById = async (id: number, userId: number, role: string): Promise
   return notif;
 };
 
-export const updateById = async (id: number, userId: number, role: string): Promise<UpdateNotificationResponse> => {
-  const extraFilter = role.includes(Role.RESPONSIBLE)
-    ? { Site: { responsible_id: userId } }
-    : {};
-
-  const notification = await prisma.notification.findFirst({
-    where: {
-      id,
-      ...extraFilter,
-    },
-    include: {
-      Site: {
-        select: {
-          responsible_id: true,
+export const updateById = async (id: number, { read }: { read: boolean }): Promise<UpdateNotificationResponse> => {
+  try {
+    const notification = await prisma.notification.findFirst({
+      where: { id },
+      include: {
+        Site: {
+          select: {
+            responsible_id: true,
+          },
         },
       },
-    },
-  });
+    });
 
-  if (!notification) {
-    throw ServiceError.notFound('Notificatie niet gevonden');
+    if (!notification) {
+      throw ServiceError.notFound('Notificatie niet gevonden');
+    }
+
+    const updatedNotification = await prisma.notification.update({
+      where: { id },
+      data: {
+        read,
+      },
+    });
+
+    return updatedNotification;
+  } catch (error) {
+    throw handleDBError(error);
   }
+};
 
-  const updatedNotification = await prisma.notification.update({
-    where: { id },
-    data: { read: true },
-  });
-
-  return updatedNotification;
+export const create = async ({
+  description,
+  timestamp,
+  title,
+  read,
+  site_id,
+}: NotificationCreateInput): Promise<Notif> => {
+  try {
+    return await prisma.notification.create({
+      data: {
+        description,
+        timestamp,
+        title,
+        read,
+        site_id,
+      },
+      select: NOTIFICATION_SELECT,
+    });
+  } catch (error) {
+    throw handleDBError(error);
+  }
 };
