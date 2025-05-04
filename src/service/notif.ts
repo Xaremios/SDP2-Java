@@ -1,10 +1,6 @@
 import {prisma} from '../data';
 import Role from '../core/roles';
-import type {
-  GetAllNotificationsResponse,
-  GetNotificationByIdResponse,
-  UpdateNotificationResponse,
-} from '../types/notification';
+import type {GetNotificationByIdResponse, Notif, UpdateNotificationResponse} from '../types/notif';
 import ServiceError from '../core/serviceError';
 
 const NOTIFICATION_SELECT = {
@@ -33,8 +29,8 @@ export const getAllNotifications = async (
   filterString: string,
   page: number,
   amount: number,
-): Promise<GetAllNotificationsResponse> => {
-  const notifications = await prisma.notification.findMany({
+): Promise<Notif[]> => {
+  return  prisma.notification.findMany({
     where: {
       ...(role.includes(Role.RESPONSIBLE)
         ? { Site: { responsible_id: userId } }
@@ -63,23 +59,12 @@ export const getAllNotifications = async (
       timestamp: 'desc',
     },
   });
+};
 
-  const total = await prisma.notification.count({
-    where: {
-      ...(role.includes(Role.RESPONSIBLE)
-        ? { Site: { responsible_id: userId } }
-        : {}),
-      OR: [
-        { title: { contains: filterString } },
-        { description: { contains: filterString } },
-      ],
-    },
+export const getCount = async (userId: number, role: string): Promise<number> => {
+  return prisma.notification.count({
+    where: role.includes(Role.RESPONSIBLE) ? { Site: {responsible_id: userId}} : {},
   });
-
-  return {
-    totalCount: total,
-    items: notifications,
-  };
 };
 
 export const getUnreadNotificationCount = async (

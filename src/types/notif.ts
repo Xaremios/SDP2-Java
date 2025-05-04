@@ -1,7 +1,7 @@
 import type {Entity, ListWithCountResponse} from './common';
 import type {Site} from './site';
 
-export interface Notification extends Entity {
+export interface Notif extends Entity {
   description: string;
   timestamp: Date;
   title: string;
@@ -23,7 +23,7 @@ export interface NotificationUpdateInput extends NotificationCreateInput {}
 export interface CreateNotificationRequest extends NotificationCreateInput {}
 export interface UpdateNotificationRequest extends NotificationUpdateInput {}
 
-export interface GetAllNotificationsResponse extends ListWithCountResponse<Notification> {}
-export interface GetNotificationByIdResponse extends Notification {}
+export interface GetAllNotificationsResponse extends ListWithCountResponse<Notif> {}
+export interface GetNotificationByIdResponse extends Notif {}
 export interface CreateNotificationResponse extends GetNotificationByIdResponse {}
 export interface UpdateNotificationResponse extends GetNotificationByIdResponse {}
