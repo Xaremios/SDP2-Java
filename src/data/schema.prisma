@@ -61,6 +61,7 @@ model Notification {
   description               String                      @db.VarChar(255)
   timestamp                 DateTime                    @db.DateTime(6)
   title                     String                      @db.VarChar(255)
+  read                      Boolean
   site_id                   Int
   Site                      Site                        @relation(fields: [site_id], references: [id], onUpdate: Restrict, map: "FK_Notification_site_id")
   NotificationEntity_LABELS NotificationEntity_LABELS[] @ignore

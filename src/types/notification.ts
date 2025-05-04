@@ -5,6 +5,7 @@ export interface Notification extends Entity {
   description: string;
   timestamp: Date;
   title: string;
+  read: boolean;
   site_id: number;
   Site?: Pick<Site, 'name' | 'city' | 'country' | 'street' | 'streetnumber' | 'zipcode' | 'responsible'>;
 }
@@ -13,6 +14,7 @@ export interface NotificationCreateInput {
   description: string;
   timestamp: Date;
   title: string;
+  read: boolean;
   site_id: number;
 }
 
