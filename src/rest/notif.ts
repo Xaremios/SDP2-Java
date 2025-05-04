@@ -74,9 +74,9 @@ const updateNotif = async (
   });
 };
 updateNotif.validationScheme = {
-  body: Joi.object({
+  params:{
     read: Joi.boolean().required(),
-  }),
+  },
 };
 
 const getUnreadNotificationCountByUserAndRole = async (ctx: KoaContext<{ count: number }>) => {
@@ -86,9 +86,7 @@ const getUnreadNotificationCountByUserAndRole = async (ctx: KoaContext<{ count: 
   );
   ctx.body = { count };
 };
-getUnreadNotificationCountByUserAndRole.validationScheme = {
-  query: Joi.object().max(0), 
-};
+getUnreadNotificationCountByUserAndRole.validationScheme = {};
 
 export default (parent: KoaRouter) => {
   const router = new Router<ShopfloorAppState, ShopfloorAppContext>({ prefix: '/notifications' });
