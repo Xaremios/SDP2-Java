@@ -31,7 +31,7 @@ const SITE_SELECT_LIMITED = {
   name: true,
 };
 
-export const getAllSites = async (userId: number, role: string): Promise<SiteLimited[]> => {
+export const getAllSitesLimited = async (userId: number, role: string): Promise<SiteLimited[]> => {
   
   if (!role)
     throw ServiceError.notFound('No similar role found');

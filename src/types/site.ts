@@ -1,5 +1,6 @@
 import type { Entity, ListWithCountResponse } from './common';
 import type { User } from './user';
+import type { ListResponse } from './common';
 
 export interface Site extends Entity {
   active: boolean;
@@ -56,6 +57,7 @@ export interface SiteUpdateInput extends SiteCreateInput {}
 export interface CreateSiteRequest extends SiteCreateInput {}
 export interface UpdateSiteRequest extends SiteUpdateInput {}
 
+export interface GetAllSitesLimitedResponse extends ListResponse<SiteLimited> {}
 export interface GetAllSitesResponse extends ListWithCountResponse<Site> {}
 export interface GetSiteByIdResponse extends Site {}
 export interface GetSiteMetricResponse extends SiteMetric {}
