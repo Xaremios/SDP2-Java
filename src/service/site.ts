@@ -1,5 +1,5 @@
 import {prisma} from '../data';
-import type {Site, SiteCreateInput, SiteMetric, SiteMetricData, SiteUpdateInput} from '../types/site';
+import type {Site, SiteCreateInput, SiteMetric, SiteMetricData, SiteUpdateInput, SiteLimited} from '../types/site';
 import ServiceError from '../core/serviceError';
 import Role from '../core/roles';
 import * as userService from './user';
@@ -24,6 +24,54 @@ const SITE_SELECT = {
       role: true,
     },
   },
+};
+
+const SITE_SELECT_LIMITED = {
+  id: true,
+  name: true,
+};
+
+export const getAllSites = async (userId: number, role: string): Promise<SiteLimited[]> => {
+  
+  if (!role)
+    throw ServiceError.notFound('No similar role found');
+
+  if (role.includes(Role.RESPONSIBLE)) {
+    return prisma.site.findMany({
+      where: {
+        responsible_id: userId,
+      },
+      select: SITE_SELECT_LIMITED,
+    });
+  }
+
+  if (role.includes(Role.MANAGER) || role.includes(Role.ADMINISTRATOR)) {
+    return prisma.site.findMany({
+      select: SITE_SELECT_LIMITED,
+    });
+  }
+
+  if (role.includes(Role.TECHNICIAN)) {
+    const machines = await prisma.machine.findMany({
+      where: { technician_id: userId },
+      select: { site_id: true },
+    });
+    
+    const siteIds = [
+      ...new Set(
+        machines
+          .map((m) => m.site_id)
+          .filter((id): id is number => id !== null),
+      ),
+    ];
+
+    return prisma.site.findMany({
+      where: { id: { in: siteIds } },
+      select: SITE_SELECT_LIMITED,
+    });
+  }
+
+  return [];
 };
 
 export const getAll = async (

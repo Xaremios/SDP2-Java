@@ -47,6 +47,10 @@ export interface MachineMetric {
   downtimeHours: number;
 }
 
+export interface SiteLimited {
+  name: string;
+}
+
 export interface SiteUpdateInput extends SiteCreateInput {}
 
 export interface CreateSiteRequest extends SiteCreateInput {}
