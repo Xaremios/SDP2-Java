@@ -51,9 +51,6 @@ export const getAllBySiteIdLimited = async (
   const results = await prisma.machine.findMany({
     where: {
       site_id: siteId,
-      name: {
-        not: null,
-      },
     },
     select: MACHINE_SELECT_LIMITED,
   });
