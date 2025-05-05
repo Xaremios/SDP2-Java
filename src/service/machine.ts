@@ -1,10 +1,15 @@
 import {prisma} from '../data';
-import type {Machine, MachineUpdateInput} from '../types/machine';
+import type {Machine, MachineUpdateInput, MachineLimited} from '../types/machine';
 import ServiceError from '../core/serviceError';
 import handleDBError from './_handleDBError';
 import * as userService from './user';
 import Role from '../core/roles';
 import MachineStatus from '../core/machineStatus';
+
+const MACHINE_SELECT_LIMITED = {
+  id: true,
+  name: true,
+};
 
 const MACHINE_SELECT = {
   id: true,
@@ -38,6 +43,22 @@ const MACHINE_SELECT = {
       responsible: true,
     },
   },
+};
+
+export const getAllBySiteIdLimited = async (
+  siteId: number,
+): Promise<MachineLimited[]> => {
+  const results = await prisma.machine.findMany({
+    where: {
+      site_id: siteId,
+      name: {
+        not: null,
+      },
+    },
+    select: MACHINE_SELECT_LIMITED,
+  });
+
+  return results as MachineLimited[];
 };
 
 export const getAllBySiteId = async (
