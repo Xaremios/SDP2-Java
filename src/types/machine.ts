@@ -1,4 +1,4 @@
-import type {Entity, ListWithCountResponse} from './common';
+import type {Entity, ListResponse, ListWithCountResponse} from './common';
 import type {User} from './user';
 import type {Site} from './site';
 
@@ -32,11 +32,16 @@ export interface MachineCreateInput {
   technician_id: number;
 }
 
+export interface MachineLimited {
+  name: string;
+}
+
 export interface MachineUpdateInput extends MachineCreateInput {}
 
 export interface CreateMachineRequest extends MachineCreateInput {}
 export interface UpdateMachineRequest extends MachineUpdateInput {}
 
+export interface GetAllMachinesBySiteLimitedResponse extends ListResponse<MachineLimited> {}
 export interface GetAllMachinesResponse extends ListWithCountResponse<Machine> {}
 export interface GetMachineByIdResponse extends Machine {}
 export interface GetAllMachinesBySiteResponse extends ListWithCountResponse<Machine> {}

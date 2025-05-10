@@ -10,6 +10,7 @@ import type {IdParams} from '../types/common';
 import type {
   CreateSiteRequest,
   CreateSiteResponse,
+  GetAllSitesLimitedResponse,
   GetAllSitesResponse,
   GetSiteByIdResponse,
   GetSiteMetricResponse,
@@ -20,6 +21,14 @@ import type {
   GetAllMaintenancesBySiteResponse,
 } from '../types/maintenance';
 import Role from '../core/roles';
+
+const getAllSitesLimited = async (ctx: KoaContext<GetAllSitesLimitedResponse>) => {
+  const sites = await siteService.getAllSitesLimited(ctx.state.session.userId, ctx.state.session.role);
+  ctx.body = {
+    items: sites,
+  };
+};
+getAllSitesLimited.validationScheme = null;
 
 const getAllSites = async (ctx: KoaContext<GetAllSitesResponse>) => {
   const { filterActive, filterString, page, amount } = ctx.query;
@@ -191,6 +200,11 @@ export default (parent: KoaRouter) => {
 
   router.use(requireAuthentication);
 
+  router.get(
+    '/overview',
+    validate(getAllSitesLimited.validationScheme),
+    getAllSitesLimited,
+  );
   router.get(
     '/',
     validate(getAllSites.validationScheme),
