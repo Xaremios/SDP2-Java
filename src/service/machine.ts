@@ -1,10 +1,17 @@
 import {prisma} from '../data';
-import type {Machine, MachineUpdateInput, MachineLimited} from '../types/machine';
+import type {
+  Machine,
+  MachineUpdateInput,
+  MachineLimited,
+  MachineMetricWithDate,
+  MachineMetricData,
+} from '../types/machine';
 import ServiceError from '../core/serviceError';
 import handleDBError from './_handleDBError';
 import * as userService from './user';
 import Role from '../core/roles';
 import MachineStatus from '../core/machineStatus';
+import machineMetricsDataJson from '../data/machineMetricsMockData.json';
 
 const MACHINE_SELECT_LIMITED = {
   id: true,
@@ -176,3 +183,10 @@ export const getMachinesAllRunning = async (siteId: number): Promise<boolean> =>
 
   return machines.every((machine) => machine.status === MachineStatus.RUNNING);
 };
+
+export function getMachineMetrics(id: number): MachineMetricWithDate[]|undefined {
+  const machineMetricData: MachineMetricData = machineMetricsDataJson;
+
+  const machine = machineMetricData.machines.find((machine) => machine.id === id);
+  return machine?.metrics;
+}

@@ -1,0 +1,4684 @@
+{
+  "machines": [
+    {
+      "id": 0,
+      "name": "machine 0",
+      "metrics": [
+        {
+          "date": 1745991017000,
+          "unitsProduced": 20,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746077417000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746163817000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746250217000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746336617000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746423017000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746509417000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746595817000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746682217000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746768617000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746855017000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746941417000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747027817000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747114217000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747200617000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747287017000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747373417000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747459817000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747546217000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747632617000,
+          "unitsProduced": 40,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747719017000,
+          "unitsProduced": 20,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747805417000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747891817000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747978217000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748064617000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748151017000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748237417000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748323817000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748410217000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748496617000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "name": "machine 1",
+      "metrics": [
+        {
+          "date": 1745991017000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746077417000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746163817000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746250217000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746336617000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746423017000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746509417000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746595817000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746682217000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746768617000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746855017000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746941417000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747027817000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747114217000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747200617000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747287017000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747373417000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747459817000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747546217000,
+          "unitsProduced": 40,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747632617000,
+          "unitsProduced": 20,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747719017000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747805417000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747891817000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747978217000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748064617000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748151017000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748237417000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748323817000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748410217000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748496617000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "machine 2",
+      "metrics": [
+        {
+          "date": 1745991017000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746077417000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746163817000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746250217000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746336617000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746423017000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746509417000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746595817000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746682217000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746768617000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746855017000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746941417000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747027817000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747114217000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747200617000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747287017000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747373417000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747459817000,
+          "unitsProduced": 40,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747546217000,
+          "unitsProduced": 20,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747632617000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747719017000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747805417000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747891817000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747978217000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748064617000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748151017000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748237417000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748323817000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748410217000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748496617000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "machine 3",
+      "metrics": [
+        {
+          "date": 1745991017000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746077417000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746163817000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746250217000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746336617000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746423017000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746509417000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746595817000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746682217000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746768617000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746855017000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746941417000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747027817000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747114217000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747200617000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747287017000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747373417000,
+          "unitsProduced": 40,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747459817000,
+          "unitsProduced": 20,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747546217000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747632617000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747719017000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747805417000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747891817000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747978217000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748064617000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748151017000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748237417000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748323817000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748410217000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748496617000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "machine 4",
+      "metrics": [
+        {
+          "date": 1745991017000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746077417000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746163817000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746250217000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746336617000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746423017000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746509417000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746595817000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746682217000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746768617000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746855017000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746941417000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747027817000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747114217000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747200617000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747287017000,
+          "unitsProduced": 40,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747373417000,
+          "unitsProduced": 20,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747459817000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747546217000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747632617000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747719017000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747805417000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747891817000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747978217000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748064617000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748151017000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748237417000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748323817000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748410217000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748496617000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "machine 5",
+      "metrics": [
+        {
+          "date": 1745991017000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746077417000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746163817000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746250217000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746336617000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746423017000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746509417000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746595817000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746682217000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746768617000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746855017000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746941417000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747027817000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747114217000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747200617000,
+          "unitsProduced": 40,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747287017000,
+          "unitsProduced": 20,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747373417000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747459817000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747546217000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747632617000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747719017000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747805417000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747891817000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747978217000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748064617000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748151017000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748237417000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748323817000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748410217000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748496617000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "machine 6",
+      "metrics": [
+        {
+          "date": 1745991017000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746077417000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746163817000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746250217000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746336617000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746423017000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746509417000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746595817000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746682217000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746768617000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746855017000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746941417000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747027817000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747114217000,
+          "unitsProduced": 40,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747200617000,
+          "unitsProduced": 20,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747287017000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747373417000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747459817000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747546217000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747632617000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747719017000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747805417000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747891817000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747978217000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748064617000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748151017000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748237417000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748323817000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748410217000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748496617000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "machine 7",
+      "metrics": [
+        {
+          "date": 1745991017000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746077417000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746163817000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746250217000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746336617000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746423017000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746509417000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746595817000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746682217000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746768617000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746855017000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746941417000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747027817000,
+          "unitsProduced": 40,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747114217000,
+          "unitsProduced": 20,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747200617000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747287017000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747373417000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747459817000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747546217000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747632617000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747719017000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747805417000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747891817000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747978217000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748064617000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748151017000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748237417000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748323817000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748410217000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748496617000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "machine 8",
+      "metrics": [
+        {
+          "date": 1745991017000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746077417000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746163817000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746250217000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746336617000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746423017000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746509417000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746595817000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746682217000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746768617000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746855017000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746941417000,
+          "unitsProduced": 40,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747027817000,
+          "unitsProduced": 20,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747114217000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747200617000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747287017000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747373417000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747459817000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747546217000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747632617000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747719017000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747805417000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747891817000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747978217000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748064617000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748151017000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748237417000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748323817000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748410217000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748496617000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.0
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "machine 9",
+      "metrics": [
+        {
+          "date": 1745991017000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746077417000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746163817000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746250217000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746336617000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746423017000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746509417000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746595817000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746682217000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746768617000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746855017000,
+          "unitsProduced": 40,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746941417000,
+          "unitsProduced": 20,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747027817000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747114217000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747200617000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747287017000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747373417000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747459817000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747546217000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747632617000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747719017000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747805417000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747891817000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747978217000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748064617000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748151017000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748237417000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748323817000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748410217000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748496617000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.5
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "machine 10",
+      "metrics": [
+        {
+          "date": 1745991017000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746077417000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746163817000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746250217000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746336617000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746423017000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746509417000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746595817000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746682217000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746768617000,
+          "unitsProduced": 40,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746855017000,
+          "unitsProduced": 20,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746941417000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747027817000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747114217000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747200617000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747287017000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747373417000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747459817000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747546217000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747632617000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747719017000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747805417000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747891817000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747978217000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748064617000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748151017000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748237417000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748323817000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748410217000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748496617000,
+          "unitsProduced": 40,
+          "downtimeHours": 3.0
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "machine 11",
+      "metrics": [
+        {
+          "date": 1745991017000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746077417000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746163817000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746250217000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746336617000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746423017000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746509417000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746595817000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746682217000,
+          "unitsProduced": 40,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746768617000,
+          "unitsProduced": 20,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746855017000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746941417000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747027817000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747114217000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747200617000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747287017000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747373417000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747459817000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747546217000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747632617000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747719017000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747805417000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747891817000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747978217000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748064617000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748151017000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748237417000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748323817000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748410217000,
+          "unitsProduced": 40,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748496617000,
+          "unitsProduced": 20,
+          "downtimeHours": 1.5
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "machine 12",
+      "metrics": [
+        {
+          "date": 1745991017000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746077417000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746163817000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746250217000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746336617000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746423017000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746509417000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746595817000,
+          "unitsProduced": 40,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746682217000,
+          "unitsProduced": 20,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746768617000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746855017000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746941417000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747027817000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747114217000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747200617000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747287017000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747373417000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747459817000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747546217000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747632617000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747719017000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747805417000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747891817000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747978217000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748064617000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748151017000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748237417000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748323817000,
+          "unitsProduced": 40,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748410217000,
+          "unitsProduced": 20,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748496617000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.0
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "name": "machine 13",
+      "metrics": [
+        {
+          "date": 1745991017000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746077417000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746163817000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746250217000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746336617000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746423017000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746509417000,
+          "unitsProduced": 40,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746595817000,
+          "unitsProduced": 20,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746682217000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746768617000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746855017000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746941417000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747027817000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747114217000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747200617000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747287017000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747373417000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747459817000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747546217000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747632617000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747719017000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747805417000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747891817000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747978217000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748064617000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748151017000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748237417000,
+          "unitsProduced": 40,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748323817000,
+          "unitsProduced": 20,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748410217000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748496617000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "machine 14",
+      "metrics": [
+        {
+          "date": 1745991017000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746077417000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746163817000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746250217000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746336617000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746423017000,
+          "unitsProduced": 40,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746509417000,
+          "unitsProduced": 20,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746595817000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746682217000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746768617000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746855017000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746941417000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747027817000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747114217000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747200617000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747287017000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747373417000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747459817000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747546217000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747632617000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747719017000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747805417000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747891817000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747978217000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748064617000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748151017000,
+          "unitsProduced": 40,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748237417000,
+          "unitsProduced": 20,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748323817000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748410217000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748496617000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "machine 15",
+      "metrics": [
+        {
+          "date": 1745991017000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746077417000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746163817000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746250217000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746336617000,
+          "unitsProduced": 40,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746423017000,
+          "unitsProduced": 20,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746509417000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746595817000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746682217000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746768617000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746855017000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746941417000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747027817000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747114217000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747200617000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747287017000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747373417000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747459817000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747546217000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747632617000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747719017000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747805417000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747891817000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747978217000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748064617000,
+          "unitsProduced": 40,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748151017000,
+          "unitsProduced": 20,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748237417000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748323817000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748410217000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748496617000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "machine 16",
+      "metrics": [
+        {
+          "date": 1745991017000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746077417000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746163817000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746250217000,
+          "unitsProduced": 40,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746336617000,
+          "unitsProduced": 20,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746423017000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746509417000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746595817000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746682217000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746768617000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746855017000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746941417000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747027817000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747114217000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747200617000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747287017000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747373417000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747459817000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747546217000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747632617000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747719017000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747805417000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747891817000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747978217000,
+          "unitsProduced": 40,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748064617000,
+          "unitsProduced": 20,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748151017000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748237417000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748323817000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748410217000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748496617000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "name": "machine 17",
+      "metrics": [
+        {
+          "date": 1745991017000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746077417000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746163817000,
+          "unitsProduced": 40,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746250217000,
+          "unitsProduced": 20,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746336617000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746423017000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746509417000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746595817000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746682217000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746768617000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746855017000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746941417000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747027817000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747114217000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747200617000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747287017000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747373417000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747459817000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747546217000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747632617000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747719017000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747805417000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747891817000,
+          "unitsProduced": 40,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747978217000,
+          "unitsProduced": 20,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748064617000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748151017000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748237417000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748323817000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748410217000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748496617000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "machine 18",
+      "metrics": [
+        {
+          "date": 1745991017000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746077417000,
+          "unitsProduced": 40,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746163817000,
+          "unitsProduced": 20,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746250217000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746336617000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746423017000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746509417000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746595817000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746682217000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746768617000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746855017000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746941417000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747027817000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747114217000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747200617000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747287017000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747373417000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747459817000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747546217000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747632617000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747719017000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747805417000,
+          "unitsProduced": 40,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747891817000,
+          "unitsProduced": 20,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747978217000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748064617000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748151017000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748237417000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748323817000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748410217000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748496617000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "name": "machine 19",
+      "metrics": [
+        {
+          "date": 1745991017000,
+          "unitsProduced": 40,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746077417000,
+          "unitsProduced": 20,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746163817000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746250217000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746336617000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746423017000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746509417000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746595817000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746682217000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746768617000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746855017000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746941417000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747027817000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747114217000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747200617000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747287017000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747373417000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747459817000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747546217000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747632617000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747719017000,
+          "unitsProduced": 40,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747805417000,
+          "unitsProduced": 20,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747891817000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747978217000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748064617000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748151017000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748237417000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748323817000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748410217000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748496617000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "name": "machine 20",
+      "metrics": [
+        {
+          "date": 1745991017000,
+          "unitsProduced": 20,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746077417000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746163817000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746250217000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746336617000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746423017000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746509417000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746595817000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746682217000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746768617000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746855017000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746941417000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747027817000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747114217000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747200617000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747287017000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747373417000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747459817000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747546217000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747632617000,
+          "unitsProduced": 40,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747719017000,
+          "unitsProduced": 20,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747805417000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747891817000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747978217000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748064617000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748151017000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748237417000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748323817000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748410217000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748496617000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "name": "machine 21",
+      "metrics": [
+        {
+          "date": 1745991017000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746077417000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746163817000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746250217000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746336617000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746423017000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746509417000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746595817000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746682217000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746768617000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746855017000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746941417000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747027817000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747114217000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747200617000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747287017000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747373417000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747459817000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747546217000,
+          "unitsProduced": 40,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747632617000,
+          "unitsProduced": 20,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747719017000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747805417000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747891817000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747978217000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748064617000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748151017000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748237417000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748323817000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748410217000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748496617000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "name": "machine 22",
+      "metrics": [
+        {
+          "date": 1745991017000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746077417000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746163817000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746250217000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746336617000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746423017000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746509417000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746595817000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746682217000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746768617000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746855017000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746941417000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747027817000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747114217000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747200617000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747287017000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747373417000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747459817000,
+          "unitsProduced": 40,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747546217000,
+          "unitsProduced": 20,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747632617000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747719017000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747805417000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747891817000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747978217000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748064617000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748151017000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748237417000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748323817000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748410217000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748496617000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "name": "machine 23",
+      "metrics": [
+        {
+          "date": 1745991017000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746077417000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746163817000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746250217000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746336617000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746423017000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746509417000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746595817000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746682217000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746768617000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746855017000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746941417000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747027817000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747114217000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747200617000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747287017000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747373417000,
+          "unitsProduced": 40,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747459817000,
+          "unitsProduced": 20,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747546217000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747632617000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747719017000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747805417000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747891817000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747978217000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748064617000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748151017000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748237417000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748323817000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748410217000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748496617000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "name": "machine 24",
+      "metrics": [
+        {
+          "date": 1745991017000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746077417000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746163817000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746250217000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746336617000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746423017000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746509417000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746595817000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746682217000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746768617000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746855017000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746941417000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747027817000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747114217000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747200617000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747287017000,
+          "unitsProduced": 40,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747373417000,
+          "unitsProduced": 20,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747459817000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747546217000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747632617000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747719017000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747805417000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747891817000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747978217000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748064617000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748151017000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748237417000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748323817000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748410217000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748496617000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "name": "machine 25",
+      "metrics": [
+        {
+          "date": 1745991017000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746077417000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746163817000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746250217000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746336617000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746423017000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746509417000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746595817000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746682217000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746768617000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746855017000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746941417000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747027817000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747114217000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747200617000,
+          "unitsProduced": 40,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747287017000,
+          "unitsProduced": 20,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747373417000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747459817000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747546217000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747632617000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747719017000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747805417000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747891817000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747978217000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748064617000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748151017000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748237417000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748323817000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748410217000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748496617000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "name": "machine 26",
+      "metrics": [
+        {
+          "date": 1745991017000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746077417000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746163817000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746250217000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746336617000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746423017000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746509417000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746595817000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746682217000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746768617000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746855017000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746941417000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747027817000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747114217000,
+          "unitsProduced": 40,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747200617000,
+          "unitsProduced": 20,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747287017000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747373417000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747459817000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747546217000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747632617000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747719017000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747805417000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747891817000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747978217000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748064617000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748151017000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748237417000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748323817000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748410217000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748496617000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "name": "machine 27",
+      "metrics": [
+        {
+          "date": 1745991017000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746077417000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746163817000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746250217000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746336617000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746423017000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746509417000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746595817000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746682217000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746768617000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746855017000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746941417000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747027817000,
+          "unitsProduced": 40,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747114217000,
+          "unitsProduced": 20,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747200617000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747287017000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747373417000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747459817000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747546217000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747632617000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747719017000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747805417000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747891817000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747978217000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748064617000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748151017000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748237417000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748323817000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748410217000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748496617000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "name": "machine 28",
+      "metrics": [
+        {
+          "date": 1745991017000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746077417000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746163817000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746250217000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746336617000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746423017000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746509417000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746595817000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746682217000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746768617000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746855017000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746941417000,
+          "unitsProduced": 40,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747027817000,
+          "unitsProduced": 20,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747114217000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747200617000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747287017000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747373417000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747459817000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747546217000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747632617000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747719017000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747805417000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747891817000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747978217000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748064617000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748151017000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748237417000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748323817000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748410217000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748496617000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.0
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "name": "machine 29",
+      "metrics": [
+        {
+          "date": 1745991017000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746077417000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746163817000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746250217000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746336617000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746423017000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746509417000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746595817000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1746682217000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1746768617000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1746855017000,
+          "unitsProduced": 40,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1746941417000,
+          "unitsProduced": 20,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747027817000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747114217000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747200617000,
+          "unitsProduced": 35,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747287017000,
+          "unitsProduced": 40,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747373417000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747459817000,
+          "unitsProduced": 25,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747546217000,
+          "unitsProduced": 30,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747632617000,
+          "unitsProduced": 35,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1747719017000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1747805417000,
+          "unitsProduced": 20,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1747891817000,
+          "unitsProduced": 25,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1747978217000,
+          "unitsProduced": 30,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748064617000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748151017000,
+          "unitsProduced": 40,
+          "downtimeHours": 2.5
+        },
+        {
+          "date": 1748237417000,
+          "unitsProduced": 20,
+          "downtimeHours": 3.0
+        },
+        {
+          "date": 1748323817000,
+          "unitsProduced": 25,
+          "downtimeHours": 1.5
+        },
+        {
+          "date": 1748410217000,
+          "unitsProduced": 30,
+          "downtimeHours": 2.0
+        },
+        {
+          "date": 1748496617000,
+          "unitsProduced": 35,
+          "downtimeHours": 2.5
+        }
+      ]
+    }
+  ]
+}
