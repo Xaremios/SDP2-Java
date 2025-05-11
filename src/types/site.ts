@@ -11,7 +11,7 @@ export interface Site extends Entity {
   street: string;
   streetnumber: number;
   zipcode: number;
-  responsible: Pick<User, 'id' | 'firstname' | 'lastname' | 'role'>;
+  responsible: Pick<User, 'id' | 'firstname' | 'lastname' | 'role'> | null;
 }
 
 export interface SiteCreateInput {
