@@ -1,10 +1,24 @@
 import {prisma} from '../data';
-import type {Machine, MachineUpdateInput} from '../types/machine';
+import type {Machine, MachineUpdateInput, MachineLimited, MachineCoordinates} from '../types/machine';
 import ServiceError from '../core/serviceError';
 import handleDBError from './_handleDBError';
 import * as userService from './user';
 import Role from '../core/roles';
 import MachineStatus from '../core/machineStatus';
+
+const MACHINE_SELECT_LIMITED = {
+  id: true,
+  name: true,
+};
+
+const MACHINE_SELECT_LIMITED_FLOORPLAN = {
+  id: true,
+  name: true,
+  x: true,
+  y: true,
+  status: true,
+  productionstatus: true,
+};
 
 const MACHINE_SELECT = {
   id: true,
@@ -38,6 +52,19 @@ const MACHINE_SELECT = {
       responsible: true,
     },
   },
+};
+
+export const getAllBySiteIdLimited = async (
+  siteId: number,
+): Promise<MachineLimited[]> => {
+  const results = await prisma.machine.findMany({
+    where: {
+      site_id: siteId,
+    },
+    select: MACHINE_SELECT_LIMITED,
+  });
+
+  return results as MachineLimited[];
 };
 
 export const getAllBySiteId = async (
@@ -157,4 +184,18 @@ export const getMachinesAllRunning = async (siteId: number): Promise<boolean> =>
   });
 
   return machines.every((machine) => machine.status === MachineStatus.RUNNING);
+};
+
+export const getAllBySiteIdFloorPlan = async (
+  siteId: number,
+): Promise<MachineCoordinates[]> => {
+  const results = await prisma.machine.findMany({
+    where: {
+      site_id: siteId,
+      active: true,
+    },
+    select: MACHINE_SELECT_LIMITED_FLOORPLAN,
+  });
+
+  return results as MachineCoordinates[];
 };
