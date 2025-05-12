@@ -141,3 +141,4 @@ build/
 package-lock.json
 
 .env.test
+.env.production
