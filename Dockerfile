@@ -9,6 +9,7 @@ COPY .yarn* ./
 RUN corepack enable
 RUN yarn set version berry
 RUN yarn install
+RUN yarn prisma generate
 COPY . ./
 RUN yarn build
 
