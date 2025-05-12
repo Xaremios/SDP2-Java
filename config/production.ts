@@ -13,7 +13,7 @@ export default {
     maxDelay: '5000',
   },
   cors: {
-    origins: ['http://sdp2-frontend.kittycloud.eu'],
+    origins: ['https://sdp2-frontend.kittycloud.eu'],
     maxAge: 3 * 60 * 60,
   },
 };
