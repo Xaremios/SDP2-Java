@@ -2,9 +2,11 @@ import {prisma} from '../data';
 import type {
   Machine,
   MachineUpdateInput,
+  MachineAll,
   MachineLimited,
   MachineMetricWithDate,
   MachineMetricData,
+  MachineCoordinates,
 } from '../types/machine';
 import ServiceError from '../core/serviceError';
 import handleDBError from './_handleDBError';
@@ -13,9 +15,44 @@ import Role from '../core/roles';
 import MachineStatus from '../core/machineStatus';
 import machineMetricsDataJson from '../data/machineMetricsMockData.json';
 
+const MACHINE_SELECT_ALL = {
+  id: true,
+  active: true,
+  code: true,
+  last_downtime: true,
+  name: true,
+  productinfo: true,
+  productionstatus: true,
+  status: true,
+  site_id: true,
+  technician_id: true,
+  User: {
+    select: {
+      id: true,
+      firstname: true,
+      lastname: true,
+    },
+  },
+  Site: {
+    select: {
+      id: true,
+      name: true,
+    },
+  },
+};
+
 const MACHINE_SELECT_LIMITED = {
   id: true,
   name: true,
+};
+
+const MACHINE_SELECT_LIMITED_FLOORPLAN = {
+  id: true,
+  name: true,
+  x: true,
+  y: true,
+  status: true,
+  productionstatus: true,
 };
 
 const MACHINE_SELECT = {
@@ -73,7 +110,7 @@ export const getAllBySiteId = async (
   filterProductionStatus: string,
   page: number,
   amount: number,
-): Promise<Machine[]> => {
+): Promise<MachineAll[]> => {
   return prisma.machine.findMany({
     where: {
       site_id: siteId,
@@ -93,7 +130,7 @@ export const getAllBySiteId = async (
         },
       ],
     },
-    select: MACHINE_SELECT,
+    select: MACHINE_SELECT_ALL,
     skip: (page - 1) * amount,
     take: amount,
   });
@@ -189,4 +226,18 @@ export function getMachineMetrics(id: number): MachineMetricWithDate[]|undefined
 
   const machine = machineMetricData.machines.find((machine) => machine.id === id);
   return machine?.metrics;
-}
+};
+
+export const getAllBySiteIdFloorPlan = async (
+  siteId: number,
+): Promise<MachineCoordinates[]> => {
+  const results = await prisma.machine.findMany({
+    where: {
+      site_id: siteId,
+      active: true,
+    },
+    select: MACHINE_SELECT_LIMITED_FLOORPLAN,
+  });
+
+  return results as MachineCoordinates[];
+};

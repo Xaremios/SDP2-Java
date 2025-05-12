@@ -18,6 +18,20 @@ export interface Machine extends Entity {
   Site?: Pick<Site, 'name' | 'city' | 'country' | 'street' | 'streetnumber' | 'zipcode' | 'responsible'>;
 }
 
+export interface MachineAll extends Entity {
+  active: boolean;
+  code: string;
+  last_downtime: Date | null;
+  name: string;
+  productinfo: string;
+  productionstatus: string;
+  status: string;
+  site_id: number;
+  technician_id: number;
+  User?: Pick<User, 'id' | 'firstname' | 'lastname'>;
+  Site?: Pick<Site, 'id' | 'name'>;
+}
+
 export interface MachineCreateInput {
   active: boolean;
   code: string;
@@ -52,15 +66,24 @@ export interface MachineMetricWithDate {
   downtimeHours: number;
 }
 
+export interface MachineCoordinates {
+  name: string;
+  x: number | null;
+  y: number | null;
+  productionstatus: string;
+  status: string;
+}
+
 export interface MachineUpdateInput extends MachineCreateInput {}
 
 export interface CreateMachineRequest extends MachineCreateInput {}
 export interface UpdateMachineRequest extends MachineUpdateInput {}
 
 export interface GetAllMachinesBySiteLimitedResponse extends ListResponse<MachineLimited> {}
+export interface GetAllMachinesBySiteCoordinatesResponse extends ListResponse<MachineCoordinates> {}
 export interface GetAllMachinesResponse extends ListWithCountResponse<Machine> {}
 export interface GetMachineByIdResponse extends Machine {}
-export interface GetAllMachinesBySiteResponse extends ListWithCountResponse<Machine> {}
+export interface GetAllMachinesBySiteResponse extends ListWithCountResponse<MachineAll> {}
 export interface CreateMachineResponse extends GetMachineByIdResponse {}
 export interface UpdateMachineResponse extends GetMachineByIdResponse {}
 

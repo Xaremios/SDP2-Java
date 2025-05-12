@@ -1,6 +1,7 @@
 import type {KoaContext, KoaRouter, ShopfloorAppContext, ShopfloorAppState} from '../types/koa';
 import type {
   GetAllMachinesBySiteLimitedResponse,
+  GetAllMachinesBySiteCoordinatesResponse,
   GetAllMachinesBySiteResponse,
   GetMachineByIdResponse,
   GetMachineMetricResponse,
@@ -20,7 +21,7 @@ import validate from '../core/validation';
 import machineStatus from '../core/machineStatus';
 import productionStatus from '../core/productionStatus';
 
-// GET /machines/site/:site_id (no pagination)
+// GET /machines/site/:site_id/overview (no pagination)
 const getAllBySiteIdLimited = async (ctx: KoaContext<GetAllMachinesBySiteLimitedResponse, { site_id: number }>) => {
   const { site_id } = ctx.params;
   const machines = await machineService.getAllBySiteIdLimited(site_id);
@@ -29,6 +30,21 @@ const getAllBySiteIdLimited = async (ctx: KoaContext<GetAllMachinesBySiteLimited
   };
 };
 getAllBySiteIdLimited.validationScheme = {
+  params: {
+    site_id: Joi.number().positive().required(),
+  },
+};
+
+// GET /machines/sites/:site_id/coordinates
+const getAllBySiteIdFloorPlan = async (ctx: KoaContext<GetAllMachinesBySiteCoordinatesResponse, 
+  { site_id: number }>) => {
+  const { site_id } = ctx.params;
+  const machines = await machineService.getAllBySiteIdFloorPlan(site_id);
+  ctx.body = {
+    items: machines,
+  };
+};
+getAllBySiteIdFloorPlan.validationScheme = {
   params: {
     site_id: Joi.number().positive().required(),
   },
@@ -89,17 +105,17 @@ const updateMachine = async (ctx: KoaContext<UpdateMachineResponse, IdParams, Up
 updateMachine.validationScheme = {
   params: { id: Joi.number().integer().positive() },
   body: {
-    name: Joi.string().min(1).max(255),
-    code: Joi.string().max(255),
+    name: Joi.string().min(1).max(255).optional(),
+    code: Joi.string().max(255).optional(),
     image: Joi.any().allow(null).optional(),
     image_name: Joi.string().max(255).allow(null).optional(),
-    last_downtime: Joi.date().allow(null),
-    productinfo: Joi.string().max(255),
-    productionstatus: Joi.string().max(255),
-    status: Joi.string().max(255),
-    active: Joi.boolean(),
-    technician_id: Joi.number().integer().positive(),
-    site_id: Joi.number().integer().positive(),
+    last_downtime: Joi.date().allow(null).optional(),
+    productinfo: Joi.string().max(255).optional(),
+    productionstatus: Joi.string().max(255).optional(),
+    status: Joi.string().max(255).optional(),
+    active: Joi.boolean().optional(),
+    technician_id: Joi.number().integer().positive().optional(),
+    site_id: Joi.number().integer().positive().optional(),
   },
 };
 
@@ -151,6 +167,12 @@ export default (parent: KoaRouter) => {
     '/sites/:site_id/overview',
     validate(getAllBySiteIdLimited.validationScheme),
     getAllBySiteIdLimited,
+  );
+
+  router.get(
+    '/sites/:site_id/coordinates',
+    validate(getAllBySiteIdFloorPlan.validationScheme),
+    getAllBySiteIdFloorPlan,
   );
 
   router.put(

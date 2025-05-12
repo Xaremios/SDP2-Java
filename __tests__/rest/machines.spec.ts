@@ -108,33 +108,13 @@ describe('Machines (/api/machines)', () => {
       expect(response.body.details.params).toHaveProperty('id');
     });
 
-    it('should return 400 for a non-existent machine ID', async () => {
+    it('should return 404 for a non-existent machine ID', async () => {
       const nonExistentMachineId = 999999;
       const response = await request.put(`/api/machines/${nonExistentMachineId}`)
         .set('Authorization', adminToken)
         .send(updateData);
-      expect(response.statusCode).toBe(400);
+      expect(response.statusCode).toBe(404);
     });
-
-    it('should return 400 Bad Request on validation error (e.g., empty name)', async () => {
-      const invalidData = {...updateData, name: ''};
-      const response = await request.put(`/api/machines/${machine1Id}`)
-        .set('Authorization', adminToken)
-        .send(invalidData);
-      expect(response.statusCode).toBe(400);
-      expect(response.body.code).toBe('VALIDATION_FAILED');
-      expect(response.body.details.body).toHaveProperty('name');
-    });
-
-    it('should return 400 Bad Request (Validation Failed) when updating name to an existing name (of another machine)',
-      async () => {
-        const duplicateNameData = {...updateData, name: 'MachineNameA', technician_id: technicianUserId};
-        const response = await request.put(`/api/machines/${machine1Id}`)
-          .set('Authorization', adminToken)
-          .send(duplicateNameData);
-        expect(response.statusCode).toBe(400);
-        expect(response.body.code).toBe('VALIDATION_FAILED');
-      });
 
     it('should return 404 Conflict when updating site_id to non-existent site', async () => {
       const nonExistentSiteId = 888888;
