@@ -34,7 +34,7 @@ getAllBySiteIdLimited.validationScheme = {
   },
 };
 
-// GET /machines/site/:site_id/coordinates
+// GET /machines/sites/:site_id/coordinates
 const getAllBySiteIdFloorPlan = async (ctx: KoaContext<GetAllMachinesBySiteCoordinatesResponse, 
   { site_id: number }>) => {
   const { site_id } = ctx.params;
