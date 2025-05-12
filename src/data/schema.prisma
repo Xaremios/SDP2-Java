@@ -30,6 +30,8 @@ model Machine {
   status           String       @db.VarChar(255)
   site_id          Int
   technician_id    Int
+  x                Float?
+  y                Float?
   User             User         @relation(fields: [technician_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "FK_Machine_TECHNICIAN_ID")
   Site             Site         @relation(fields: [site_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "FK_Machine_site_id")
   Maintenance      Maintenance[]
@@ -88,10 +90,10 @@ model Site {
   street                         String         @db.VarChar(255)
   streetnumber                   Int
   zipcode                        Int
-  responsible_id                 Int
+  responsible_id                 Int?
   Machine                        Machine[]
   Notification                   Notification[]
-  responsible                    User           @relation("Site_RESPONSIBLE_IDToUser", fields: [responsible_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "FK_Site_RESPONSIBLE_ID")
+  responsible                    User?          @relation("Site_RESPONSIBLE_IDToUser", fields: [responsible_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "FK_Site_RESPONSIBLE_ID")
   User_User_SITE_IDToSite        User[]         @relation("User_SITE_IDToSite")
 
   @@index([responsible_id], map: "FK_Site_RESPONSIBLE_ID")
