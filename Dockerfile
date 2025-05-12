@@ -1,4 +1,4 @@
-FROM node:23-slim AS build
+FROM node:23-bullseye-slim AS build
 
 WORKDIR /app
 
@@ -9,8 +9,8 @@ COPY .yarn* ./
 RUN corepack enable
 RUN yarn set version berry
 RUN yarn install
-RUN yarn prisma generate
 COPY . ./
+RUN yarn prisma generate
 RUN yarn build
 
 FROM node:23-bullseye-slim
