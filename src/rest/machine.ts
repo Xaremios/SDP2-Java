@@ -104,17 +104,17 @@ const updateMachine = async (ctx: KoaContext<UpdateMachineResponse, IdParams, Up
 updateMachine.validationScheme = {
   params: { id: Joi.number().integer().positive() },
   body: {
-    name: Joi.string().min(1).max(255),
-    code: Joi.string().max(255),
+    name: Joi.string().min(1).max(255).optional(),
+    code: Joi.string().max(255).optional(),
     image: Joi.any().allow(null).optional(),
     image_name: Joi.string().max(255).allow(null).optional(),
-    last_downtime: Joi.date().allow(null),
-    productinfo: Joi.string().max(255),
-    productionstatus: Joi.string().max(255),
-    status: Joi.string().max(255),
-    active: Joi.boolean(),
-    technician_id: Joi.number().integer().positive(),
-    site_id: Joi.number().integer().positive(),
+    last_downtime: Joi.date().allow(null).optional(),
+    productinfo: Joi.string().max(255).optional(),
+    productionstatus: Joi.string().max(255).optional(),
+    status: Joi.string().max(255).optional(),
+    active: Joi.boolean().optional(),
+    technician_id: Joi.number().integer().positive().optional(),
+    site_id: Joi.number().integer().positive().optional(),
   },
 };
 
