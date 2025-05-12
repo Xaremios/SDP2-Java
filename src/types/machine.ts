@@ -36,12 +36,21 @@ export interface MachineLimited {
   name: string;
 }
 
+export interface MachineCoordinates {
+  name: string;
+  x: number | null;
+  y: number | null;
+  productionstatus: string;
+  status: string;
+}
+
 export interface MachineUpdateInput extends MachineCreateInput {}
 
 export interface CreateMachineRequest extends MachineCreateInput {}
 export interface UpdateMachineRequest extends MachineUpdateInput {}
 
 export interface GetAllMachinesBySiteLimitedResponse extends ListResponse<MachineLimited> {}
+export interface GetAllMachinesBySiteCoordinatesResponse extends ListResponse<MachineCoordinates> {}
 export interface GetAllMachinesResponse extends ListWithCountResponse<Machine> {}
 export interface GetMachineByIdResponse extends Machine {}
 export interface GetAllMachinesBySiteResponse extends ListWithCountResponse<Machine> {}
