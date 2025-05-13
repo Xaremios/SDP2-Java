@@ -20,7 +20,14 @@ import type {
 import type {
   GetAllMaintenancesBySiteResponse,
 } from '../types/maintenance';
+import type {
+  GetAllMachinesBySiteLimitedResponse,
+  GetAllMachinesBySiteCoordinatesResponse,
+  GetAllMachinesBySiteResponse,
+} from '../types/machine';
 import Role from '../core/roles';
+import machineStatus from '../core/machineStatus';
+import productionStatus from '../core/productionStatus';
 
 const getAllSitesLimited = async (ctx: KoaContext<GetAllSitesLimitedResponse>) => {
   const sites = await siteService.getAllSitesLimited(ctx.state.session.userId, ctx.state.session.role);
@@ -109,7 +116,7 @@ updateSite.validationScheme = {
   },
 };
 
-// GET /sites/:site_id/maintenances
+// GET /sites/:id/maintenances
 const getMaintenancesBySiteId = async (ctx: KoaContext<GetAllMaintenancesBySiteResponse, { id: number }>) => {
   const { page, amount, filterString, status, filterLatest } = ctx.query;
   const { id } = ctx.params;
@@ -193,6 +200,68 @@ getMachinesAllRunning.validationScheme = {
   },
 };
 
+// GET /sites/:id/machines/overview (no pagination)
+const getAllBySiteIdLimited = async (ctx: KoaContext<GetAllMachinesBySiteLimitedResponse, { id: number }>) => {
+  const { id } = ctx.params;
+  const machines = await machineService.getAllBySiteIdLimited(id);
+  ctx.body = {
+    items: machines,
+  };
+};
+getAllBySiteIdLimited.validationScheme = {
+  params: {
+    id: Joi.number().positive().required(),
+  },
+};
+
+// GET /sites/:id/machines/coordinates
+const getAllBySiteIdFloorPlan = async (ctx: KoaContext<GetAllMachinesBySiteCoordinatesResponse, 
+  { id: number }>) => {
+  const { id } = ctx.params;
+  const machines = await machineService.getAllBySiteIdFloorPlan(id);
+  ctx.body = {
+    items: machines,
+  };
+};
+getAllBySiteIdFloorPlan.validationScheme = {
+  params: {
+    id: Joi.number().positive().required(),
+  },
+};
+
+// GET /sites/:id/machines
+const getAllBySiteId = async (ctx: KoaContext<GetAllMachinesBySiteResponse, { id: number }>) => {
+  const { filterActive, filterString, filterStatus, filterProductionStatus, page, amount } = ctx.query;
+  const { id } = ctx.params;
+  ctx.body = {
+    items: await machineService.getAllBySiteId(
+      id,
+      filterActive === 'true' ? true : false,
+      filterString as string,
+      filterStatus as string,
+      filterProductionStatus as string,
+      parseInt(page as string),
+      parseInt(amount as string),
+    ),
+    totalCount: await machineService.getCount(
+      id,
+    ),
+  };
+};
+getAllBySiteId.validationScheme = {
+  params: {
+    id: Joi.number().positive().required(),
+  },
+  query: {
+    filterActive: Joi.boolean(),
+    filterString: Joi.string().min(0).max(255),
+    filterStatus: Joi.string().uppercase().valid(...Object.values(machineStatus), ''),
+    filterProductionStatus: Joi.string().uppercase().valid(...Object.values(productionStatus), ''),
+    page: Joi.number().integer().positive(),
+    amount: Joi.number().integer().positive(),
+  },
+};
+
 export default (parent: KoaRouter) => {
   const router = new Router<ShopfloorAppState, ShopfloorAppContext>({ prefix: '/sites' });
 
@@ -253,6 +322,24 @@ export default (parent: KoaRouter) => {
     '/:id/machine/allRunning',
     validate(getMachinesAllRunning.validationScheme),
     getMachinesAllRunning,
+  );
+
+  router.get(
+    '/:id/machines/overview',
+    validate(getAllBySiteIdLimited.validationScheme),
+    getAllBySiteIdLimited,
+  );
+
+  router.get(
+    '/:id/machines',
+    validate(getAllBySiteId.validationScheme),
+    getAllBySiteId,
+  );
+
+  router.get(
+    '/:id/machines/coordinates',
+    validate(getAllBySiteIdFloorPlan.validationScheme),
+    getAllBySiteIdFloorPlan,
   );
 
   parent
