@@ -159,7 +159,7 @@ const getSiteMetrics = (ctx: KoaContext<GetSiteMetricsResponse, IdParams>) => {
     metrics = siteService.getSiteMetricsByDateRange(
       ctx.params.id,
       parseInt(startDate as string),
-      parseInt(endDate as string)
+      parseInt(endDate as string),
     );
   } else {
     metrics = siteService.getSiteMetrics(ctx.params.id);
