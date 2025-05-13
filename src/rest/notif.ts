@@ -78,7 +78,8 @@ updateNotif.validationScheme = {
     id: Joi.number().integer().positive().required(),
   },
   body: {
-    read: Joi.boolean().required(),
+    isRead: Joi.boolean(),
+    isNew: Joi.boolean(),
   },
 };
 
@@ -89,7 +90,8 @@ const getUnreadNotificationCountByUserAndRole = async (ctx: KoaContext<{ count: 
   );
   ctx.body = { count };
 };
-getUnreadNotificationCountByUserAndRole.validationScheme = {};
+getUnreadNotificationCountByUserAndRole.validationScheme = {
+};
 
 export default (parent: KoaRouter) => {
   const router = new Router<ShopfloorAppState, ShopfloorAppContext>({ prefix: '/notifications' });
@@ -105,6 +107,11 @@ export default (parent: KoaRouter) => {
     '/',
     validate(createNotif.validationScheme),
     createNotif,
+  );
+  router.get(
+    '/unread-count',
+    validate(getUnreadNotificationCountByUserAndRole.validationScheme),
+    getUnreadNotificationCountByUserAndRole,
   );
   router.get(
     '/:id',

@@ -106,16 +106,15 @@ export const getById = async (id: number, userId: number, role: string): Promise
   return notif;
 };
 
-export const updateById = async (id: number, { isRead }: { isRead: boolean }): Promise<UpdateNotificationResponse> => {
+export const updateById = async (
+  id: number,
+  data: { isRead?: boolean; isNew?: boolean },
+): Promise<UpdateNotificationResponse> => {
   try {
     const notification = await prisma.notification.findFirst({
       where: { id },
       include: {
-        Site: {
-          select: {
-            responsible_id: true,
-          },
-        },
+        Site: { select: { responsible_id: true } },
       },
     });
 
@@ -125,9 +124,7 @@ export const updateById = async (id: number, { isRead }: { isRead: boolean }): P
 
     const updatedNotification = await prisma.notification.update({
       where: { id },
-      data: {
-        isRead: isRead,
-      },
+      data,
     });
 
     return updatedNotification;
