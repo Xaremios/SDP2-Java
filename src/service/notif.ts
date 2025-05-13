@@ -83,13 +83,10 @@ export const getById = async (id: number, userId: number, role: string): Promise
     ? { Site: { responsible_id: userId } }
     : {};
 
-  const notif = await prisma.notification.findUnique({
-    where: {
-      id,
-      ...extraFilter,
-    },
-    select: NOTIFICATION_SELECT,
-  });
+const notif = await prisma.notification.findFirst({
+  where: { id, ...extraFilter },
+  select: NOTIFICATION_SELECT,
+});
 
   if(!notif) throw ServiceError.notFound('No notification with this id exists');
 
