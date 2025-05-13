@@ -14,7 +14,8 @@ const NOTIFICATION_SELECT = {
   description: true,
   timestamp: true,
   title: true,
-  read: true,
+  isRead: true,
+  isNew: true,
   site_id: true,
   Site: {
     select: {
@@ -79,7 +80,7 @@ export const getUnreadNotificationCount = async (
 ): Promise<number> => {
   return prisma.notification.count({
     where: {
-      read: false,
+      isRead: false,
       ...(role.includes(Role.RESPONSIBLE)
         ? { Site: { responsible_id: userId } }
         : {}),
@@ -105,7 +106,7 @@ export const getById = async (id: number, userId: number, role: string): Promise
   return notif;
 };
 
-export const updateById = async (id: number, { read }: { read: boolean }): Promise<UpdateNotificationResponse> => {
+export const updateById = async (id: number, { isRead }: { isRead: boolean }): Promise<UpdateNotificationResponse> => {
   try {
     const notification = await prisma.notification.findFirst({
       where: { id },
@@ -125,7 +126,7 @@ export const updateById = async (id: number, { read }: { read: boolean }): Promi
     const updatedNotification = await prisma.notification.update({
       where: { id },
       data: {
-        read,
+        isRead: isRead,
       },
     });
 
@@ -139,7 +140,8 @@ export const create = async ({
   description,
   timestamp,
   title,
-  read,
+  isRead,
+  isNew,
   site_id,
 }: NotificationCreateInput): Promise<Notif> => {
   try {
@@ -148,7 +150,8 @@ export const create = async ({
         description,
         timestamp,
         title,
-        read,
+        isRead,
+        isNew,
         site_id,
       },
       select: NOTIFICATION_SELECT,

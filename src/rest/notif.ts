@@ -30,11 +30,11 @@ const getAllNotifs = async (ctx: KoaContext<GetAllNotificationsResponse>) => {
     ),
   };
 };
-getAllNotifs.validateScheme = {
+getAllNotifs.validationScheme = {
   query: {
-    filterString: Joi.string().min(0).max(255),
-    page: Joi.number().integer().positive(),
-    amount: Joi.number().integer().positive(),
+    filterString: Joi.string().allow('').max(255).required(),
+    page: Joi.number().integer().positive().required(),
+    amount: Joi.number().integer().positive().required(),
   },
 };
 
@@ -74,7 +74,10 @@ const updateNotif = async (
   });
 };
 updateNotif.validationScheme = {
-  params:{
+  params: {
+    id: Joi.number().integer().positive().required(),
+  },
+  body: {
     read: Joi.boolean().required(),
   },
 };
@@ -95,7 +98,7 @@ export default (parent: KoaRouter) => {
 
   router.get(
     '/',
-    validate(getAllNotifs.validateScheme),
+    validate(getAllNotifs.validationScheme),
     getAllNotifs,
   );
   router.post(

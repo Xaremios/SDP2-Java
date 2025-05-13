@@ -5,16 +5,18 @@ export interface Notif extends Entity {
   description: string;
   timestamp: Date;
   title: string;
-  read: boolean;
+  isRead: boolean;
+  isNew: boolean;
   site_id: number;
-  Site?: Pick<Site, 'name' | 'city' | 'country' | 'street' | 'streetnumber' | 'zipcode' | 'responsible'>;
+  Site?: Pick<Site, 'name' | 'city' | 'country' | 'street' | 'streetnumber' | 'zipcode'> | null;
 }
 
 export interface NotificationCreateInput {
   description: string;
   timestamp: Date;
   title: string;
-  read: boolean;
+  isRead: boolean;
+  isNew: boolean;
   site_id: number;
 }
 
