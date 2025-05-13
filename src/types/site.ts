@@ -61,5 +61,6 @@ export interface GetAllSitesLimitedResponse extends ListResponse<SiteLimited> {}
 export interface GetAllSitesResponse extends ListWithCountResponse<Site> {}
 export interface GetSiteByIdResponse extends Site {}
 export interface GetSiteMetricResponse extends SiteMetric {}
+export interface GetSiteMetricsResponse extends Array<SiteMetric> {}
 export interface CreateSiteResponse extends GetSiteByIdResponse {}
 export interface UpdateSiteResponse extends GetSiteByIdResponse {}
