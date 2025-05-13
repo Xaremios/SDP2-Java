@@ -81,7 +81,6 @@
   - Made the column `reporter_id` on table `maintenance` required. This step will fail if there are existing NULL values in that column.
   - Added the required column `description` to the `Notification` table without a default value. This is not possible if the table is not empty.
   - Added the required column `id` to the `Notification` table without a default value. This is not possible if the table is not empty.
-  - Added the required column `timestamp` to the `Notification` table without a default value. This is not possible if the table is not empty.
   - Added the required column `title` to the `Notification` table without a default value. This is not possible if the table is not empty.
   - Added the required column `city` to the `Site` table without a default value. This is not possible if the table is not empty.
   - Added the required column `country` to the `Site` table without a default value. This is not possible if the table is not empty.
@@ -207,7 +206,7 @@ ALTER TABLE `notification` DROP PRIMARY KEY,
     ADD COLUMN `id` INTEGER NOT NULL AUTO_INCREMENT,
     ADD COLUMN `isNew` BOOLEAN NOT NULL DEFAULT true,
     ADD COLUMN `isRead` BOOLEAN NOT NULL DEFAULT false,
-    ADD COLUMN `timestamp` DATETIME(6) NOT NULL,
+    ADD COLUMN `timestamp` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
     ADD COLUMN `title` VARCHAR(255) NOT NULL,
     MODIFY `site_id` INTEGER NOT NULL,
     ADD PRIMARY KEY (`id`);

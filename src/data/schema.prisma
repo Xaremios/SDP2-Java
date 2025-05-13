@@ -59,7 +59,7 @@ model Maintenance {
 model Notification {
   id                        Int                      @id @default(autoincrement())
   description               String                      @db.VarChar(255)
-  timestamp                 DateTime                    @db.DateTime(6)
+  timestamp                 DateTime                    @db.DateTime(6) @default(now())
   title                     String                      @db.VarChar(255)
   isRead                    Boolean                     @default(false)
   isNew                     Boolean                     @default(true)
