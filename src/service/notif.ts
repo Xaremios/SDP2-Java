@@ -47,19 +47,9 @@ export const getAllNotifications = async (
         { description: { contains: filterString } },
       ],
     },
-    include: {
-      Site: {
-        select: {
-          name: true,
-          city: true,
-          country: true,
-          street: true,
-          streetnumber: true,
-          zipcode: true,
-          responsible: true,
-        },
-      },
-    },
+include: {
+  Site: NOTIFICATION_SELECT.Site,
+}
     skip: (page - 1) * amount,
     take: amount,
     orderBy: {
