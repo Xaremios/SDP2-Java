@@ -49,7 +49,7 @@ export const getAllNotifications = async (
     },
 include: {
   Site: NOTIFICATION_SELECT.Site,
-}
+},
     skip: (page - 1) * amount,
     take: amount,
     orderBy: {
