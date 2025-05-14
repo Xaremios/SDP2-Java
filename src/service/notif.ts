@@ -47,9 +47,9 @@ export const getAllNotifications = async (
         { description: { contains: filterString } },
       ],
     },
-include: {
-  Site: NOTIFICATION_SELECT.Site,
-},
+    include: {
+      Site: NOTIFICATION_SELECT.Site,
+    },
     skip: (page - 1) * amount,
     take: amount,
     orderBy: {
@@ -83,10 +83,10 @@ export const getById = async (id: number, userId: number, role: string): Promise
     ? { Site: { responsible_id: userId } }
     : {};
 
-const notif = await prisma.notification.findFirst({
-  where: { id, ...extraFilter },
-  select: NOTIFICATION_SELECT,
-});
+  const notif = await prisma.notification.findFirst({
+    where: { id, ...extraFilter },
+    select: NOTIFICATION_SELECT,
+  });
 
   if(!notif) throw ServiceError.notFound('No notification with this id exists');
 
@@ -106,7 +106,7 @@ export const updateById = async (
     });
 
     if (!notification) {
-      throw ServiceError.notFound('Notificatie niet gevonden');
+      throw ServiceError.notFound('Notification not found');
     }
 
     const updatedNotification = await prisma.notification.update({
