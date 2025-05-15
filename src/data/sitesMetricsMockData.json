@@ -4,127 +4,6660 @@
       "id": 0,
       "name": "Site 0",
       "metrics": [
-        { "date": 1745991017000, "scrap": 20, "scrapPercentageChange": 0.10, "machines": [ { "id": 0, "unitsProduced": 30, "downtimeHours": 2.0 }, { "id": 10, "unitsProduced": 28, "downtimeHours": 2.5 }, { "id": 20, "unitsProduced": 32, "downtimeHours": 1.8 } ] },
-        { "date": 1746077417000, "scrap": 22, "scrapPercentageChange": 0.11, "machines": [ { "id": 0, "unitsProduced": 32, "downtimeHours": 2.2 }, { "id": 10, "unitsProduced": 30, "downtimeHours": 2.6 }, { "id": 20, "unitsProduced": 34, "downtimeHours": 2.0 } ] },
-        { "date": 1746163817000, "scrap": 18, "scrapPercentageChange": 0.08, "machines": [ { "id": 0, "unitsProduced": 28, "downtimeHours": 2.4 }, { "id": 10, "unitsProduced": 26, "downtimeHours": 2.8 }, { "id": 20, "unitsProduced": 30, "downtimeHours": 2.1 } ] },
-        { "date": 1746250217000, "scrap": 24, "scrapPercentageChange": 0.13, "machines": [ { "id": 0, "unitsProduced": 34, "downtimeHours": 2.1 }, { "id": 10, "unitsProduced": 32, "downtimeHours": 2.5 }, { "id": 20, "unitsProduced": 36, "downtimeHours": 1.9 } ] },
-        { "date": 1746336617000, "scrap": 26, "scrapPercentageChange": 0.12, "machines": [ { "id": 0, "unitsProduced": 36, "downtimeHours": 2.0 }, { "id": 10, "unitsProduced": 34, "downtimeHours": 2.3 }, { "id": 20, "unitsProduced": 38, "downtimeHours": 1.7 } ] },
-        { "date": 1746423017000, "scrap": 23, "scrapPercentageChange": 0.09, "machines": [ { "id": 0, "unitsProduced": 33, "downtimeHours": 2.3 }, { "id": 10, "unitsProduced": 31, "downtimeHours": 2.7 }, { "id": 20, "unitsProduced": 35, "downtimeHours": 2.0 } ] },
-        { "date": 1746509417000, "scrap": 27, "scrapPercentageChange": 0.15, "machines": [ { "id": 0, "unitsProduced": 37, "downtimeHours": 1.8 }, { "id": 10, "unitsProduced": 35, "downtimeHours": 2.2 }, { "id": 20, "unitsProduced": 39, "downtimeHours": 1.6 } ] }
+        {
+          "date": 1745991017000,
+          "scrap": 27,
+          "scrapPercentageChange": 0.08,
+          "machines": [
+            {
+              "id": 0,
+              "unitsProduced": 29,
+              "downtimeHours": 2.95
+            },
+            {
+              "id": 10,
+              "unitsProduced": 25,
+              "downtimeHours": 3.1
+            },
+            {
+              "id": 20,
+              "unitsProduced": 37,
+              "downtimeHours": 2.09
+            }
+          ]
+        },
+        {
+          "date": 1746077417000,
+          "scrap": 25,
+          "scrapPercentageChange": 0.08,
+          "machines": [
+            {
+              "id": 0,
+              "unitsProduced": 31,
+              "downtimeHours": 2.0
+            },
+            {
+              "id": 10,
+              "unitsProduced": 40,
+              "downtimeHours": 1.74
+            },
+            {
+              "id": 20,
+              "unitsProduced": 36,
+              "downtimeHours": 2.35
+            }
+          ]
+        },
+        {
+          "date": 1746163817000,
+          "scrap": 23,
+          "scrapPercentageChange": 0.05,
+          "machines": [
+            {
+              "id": 0,
+              "unitsProduced": 36,
+              "downtimeHours": 1.96
+            },
+            {
+              "id": 10,
+              "unitsProduced": 30,
+              "downtimeHours": 3.2
+            },
+            {
+              "id": 20,
+              "unitsProduced": 29,
+              "downtimeHours": 1.79
+            }
+          ]
+        },
+        {
+          "date": 1746250217000,
+          "scrap": 39,
+          "scrapPercentageChange": 0.12,
+          "machines": [
+            {
+              "id": 0,
+              "unitsProduced": 45,
+              "downtimeHours": 2.45
+            },
+            {
+              "id": 10,
+              "unitsProduced": 30,
+              "downtimeHours": 2.36
+            },
+            {
+              "id": 20,
+              "unitsProduced": 28,
+              "downtimeHours": 2.25
+            }
+          ]
+        },
+        {
+          "date": 1746336617000,
+          "scrap": 26,
+          "scrapPercentageChange": 0.11,
+          "machines": [
+            {
+              "id": 0,
+              "unitsProduced": 40,
+              "downtimeHours": 2.75
+            },
+            {
+              "id": 10,
+              "unitsProduced": 26,
+              "downtimeHours": 2.89
+            },
+            {
+              "id": 20,
+              "unitsProduced": 43,
+              "downtimeHours": 3.12
+            }
+          ]
+        },
+        {
+          "date": 1746423017000,
+          "scrap": 37,
+          "scrapPercentageChange": 0.06,
+          "machines": [
+            {
+              "id": 0,
+              "unitsProduced": 31,
+              "downtimeHours": 2.19
+            },
+            {
+              "id": 10,
+              "unitsProduced": 28,
+              "downtimeHours": 1.56
+            },
+            {
+              "id": 20,
+              "unitsProduced": 36,
+              "downtimeHours": 3.15
+            }
+          ]
+        },
+        {
+          "date": 1746509417000,
+          "scrap": 26,
+          "scrapPercentageChange": 0.16,
+          "machines": [
+            {
+              "id": 0,
+              "unitsProduced": 45,
+              "downtimeHours": 2.78
+            },
+            {
+              "id": 10,
+              "unitsProduced": 34,
+              "downtimeHours": 3.2
+            },
+            {
+              "id": 20,
+              "unitsProduced": 45,
+              "downtimeHours": 1.67
+            }
+          ]
+        },
+        {
+          "date": 1746595817000,
+          "scrap": 39,
+          "scrapPercentageChange": 0.16,
+          "machines": [
+            {
+              "id": 0,
+              "unitsProduced": 38,
+              "downtimeHours": 1.85
+            },
+            {
+              "id": 10,
+              "unitsProduced": 38,
+              "downtimeHours": 3.37
+            },
+            {
+              "id": 20,
+              "unitsProduced": 25,
+              "downtimeHours": 1.61
+            }
+          ]
+        },
+        {
+          "date": 1746682217000,
+          "scrap": 18,
+          "scrapPercentageChange": 0.17,
+          "machines": [
+            {
+              "id": 0,
+              "unitsProduced": 30,
+              "downtimeHours": 3.05
+            },
+            {
+              "id": 10,
+              "unitsProduced": 37,
+              "downtimeHours": 2.75
+            },
+            {
+              "id": 20,
+              "unitsProduced": 26,
+              "downtimeHours": 3.16
+            }
+          ]
+        },
+        {
+          "date": 1746768617000,
+          "scrap": 21,
+          "scrapPercentageChange": 0.16,
+          "machines": [
+            {
+              "id": 0,
+              "unitsProduced": 37,
+              "downtimeHours": 1.81
+            },
+            {
+              "id": 10,
+              "unitsProduced": 43,
+              "downtimeHours": 1.6
+            },
+            {
+              "id": 20,
+              "unitsProduced": 41,
+              "downtimeHours": 3.16
+            }
+          ]
+        },
+        {
+          "date": 1746855017000,
+          "scrap": 34,
+          "scrapPercentageChange": 0.08,
+          "machines": [
+            {
+              "id": 0,
+              "unitsProduced": 34,
+              "downtimeHours": 3.42
+            },
+            {
+              "id": 10,
+              "unitsProduced": 34,
+              "downtimeHours": 1.54
+            },
+            {
+              "id": 20,
+              "unitsProduced": 32,
+              "downtimeHours": 3.33
+            }
+          ]
+        },
+        {
+          "date": 1746941417000,
+          "scrap": 33,
+          "scrapPercentageChange": 0.09,
+          "machines": [
+            {
+              "id": 0,
+              "unitsProduced": 38,
+              "downtimeHours": 3.29
+            },
+            {
+              "id": 10,
+              "unitsProduced": 44,
+              "downtimeHours": 2.7
+            },
+            {
+              "id": 20,
+              "unitsProduced": 38,
+              "downtimeHours": 1.9
+            }
+          ]
+        },
+        {
+          "date": 1747027817000,
+          "scrap": 26,
+          "scrapPercentageChange": 0.16,
+          "machines": [
+            {
+              "id": 0,
+              "unitsProduced": 41,
+              "downtimeHours": 2.29
+            },
+            {
+              "id": 10,
+              "unitsProduced": 45,
+              "downtimeHours": 2.61
+            },
+            {
+              "id": 20,
+              "unitsProduced": 32,
+              "downtimeHours": 2.99
+            }
+          ]
+        },
+        {
+          "date": 1747114217000,
+          "scrap": 21,
+          "scrapPercentageChange": 0.07,
+          "machines": [
+            {
+              "id": 0,
+              "unitsProduced": 32,
+              "downtimeHours": 2.03
+            },
+            {
+              "id": 10,
+              "unitsProduced": 34,
+              "downtimeHours": 3.25
+            },
+            {
+              "id": 20,
+              "unitsProduced": 28,
+              "downtimeHours": 2.37
+            }
+          ]
+        },
+        {
+          "date": 1747200617000,
+          "scrap": 22,
+          "scrapPercentageChange": 0.11,
+          "machines": [
+            {
+              "id": 0,
+              "unitsProduced": 45,
+              "downtimeHours": 1.68
+            },
+            {
+              "id": 10,
+              "unitsProduced": 42,
+              "downtimeHours": 1.66
+            },
+            {
+              "id": 20,
+              "unitsProduced": 30,
+              "downtimeHours": 2.78
+            }
+          ]
+        },
+        {
+          "date": 1747287017000,
+          "scrap": 19,
+          "scrapPercentageChange": 0.07,
+          "machines": [
+            {
+              "id": 0,
+              "unitsProduced": 39,
+              "downtimeHours": 2.78
+            },
+            {
+              "id": 10,
+              "unitsProduced": 44,
+              "downtimeHours": 2.01
+            },
+            {
+              "id": 20,
+              "unitsProduced": 28,
+              "downtimeHours": 3.43
+            }
+          ]
+        },
+        {
+          "date": 1747373417000,
+          "scrap": 19,
+          "scrapPercentageChange": 0.11,
+          "machines": [
+            {
+              "id": 0,
+              "unitsProduced": 25,
+              "downtimeHours": 2.98
+            },
+            {
+              "id": 10,
+              "unitsProduced": 40,
+              "downtimeHours": 2.35
+            },
+            {
+              "id": 20,
+              "unitsProduced": 31,
+              "downtimeHours": 2.52
+            }
+          ]
+        },
+        {
+          "date": 1747459817000,
+          "scrap": 36,
+          "scrapPercentageChange": 0.07,
+          "machines": [
+            {
+              "id": 0,
+              "unitsProduced": 42,
+              "downtimeHours": 3.2
+            },
+            {
+              "id": 10,
+              "unitsProduced": 30,
+              "downtimeHours": 2.73
+            },
+            {
+              "id": 20,
+              "unitsProduced": 26,
+              "downtimeHours": 1.59
+            }
+          ]
+        },
+        {
+          "date": 1747546217000,
+          "scrap": 35,
+          "scrapPercentageChange": 0.06,
+          "machines": [
+            {
+              "id": 0,
+              "unitsProduced": 41,
+              "downtimeHours": 2.96
+            },
+            {
+              "id": 10,
+              "unitsProduced": 25,
+              "downtimeHours": 1.93
+            },
+            {
+              "id": 20,
+              "unitsProduced": 41,
+              "downtimeHours": 2.52
+            }
+          ]
+        },
+        {
+          "date": 1747632617000,
+          "scrap": 31,
+          "scrapPercentageChange": 0.13,
+          "machines": [
+            {
+              "id": 0,
+              "unitsProduced": 40,
+              "downtimeHours": 3.46
+            },
+            {
+              "id": 10,
+              "unitsProduced": 43,
+              "downtimeHours": 3.34
+            },
+            {
+              "id": 20,
+              "unitsProduced": 40,
+              "downtimeHours": 2.79
+            }
+          ]
+        },
+        {
+          "date": 1747719017000,
+          "scrap": 32,
+          "scrapPercentageChange": 0.15,
+          "machines": [
+            {
+              "id": 0,
+              "unitsProduced": 26,
+              "downtimeHours": 3.46
+            },
+            {
+              "id": 10,
+              "unitsProduced": 33,
+              "downtimeHours": 2.34
+            },
+            {
+              "id": 20,
+              "unitsProduced": 40,
+              "downtimeHours": 2.02
+            }
+          ]
+        },
+        {
+          "date": 1747805417000,
+          "scrap": 28,
+          "scrapPercentageChange": 0.07,
+          "machines": [
+            {
+              "id": 0,
+              "unitsProduced": 44,
+              "downtimeHours": 2.02
+            },
+            {
+              "id": 10,
+              "unitsProduced": 35,
+              "downtimeHours": 2.34
+            },
+            {
+              "id": 20,
+              "unitsProduced": 29,
+              "downtimeHours": 2.14
+            }
+          ]
+        },
+        {
+          "date": 1747891817000,
+          "scrap": 28,
+          "scrapPercentageChange": 0.16,
+          "machines": [
+            {
+              "id": 0,
+              "unitsProduced": 45,
+              "downtimeHours": 3.1
+            },
+            {
+              "id": 10,
+              "unitsProduced": 29,
+              "downtimeHours": 2.01
+            },
+            {
+              "id": 20,
+              "unitsProduced": 37,
+              "downtimeHours": 2.61
+            }
+          ]
+        },
+        {
+          "date": 1747978217000,
+          "scrap": 33,
+          "scrapPercentageChange": 0.16,
+          "machines": [
+            {
+              "id": 0,
+              "unitsProduced": 41,
+              "downtimeHours": 2.36
+            },
+            {
+              "id": 10,
+              "unitsProduced": 27,
+              "downtimeHours": 2.31
+            },
+            {
+              "id": 20,
+              "unitsProduced": 45,
+              "downtimeHours": 1.91
+            }
+          ]
+        },
+        {
+          "date": 1748064617000,
+          "scrap": 22,
+          "scrapPercentageChange": 0.06,
+          "machines": [
+            {
+              "id": 0,
+              "unitsProduced": 30,
+              "downtimeHours": 1.96
+            },
+            {
+              "id": 10,
+              "unitsProduced": 39,
+              "downtimeHours": 3.09
+            },
+            {
+              "id": 20,
+              "unitsProduced": 40,
+              "downtimeHours": 2.85
+            }
+          ]
+        },
+        {
+          "date": 1748151017000,
+          "scrap": 28,
+          "scrapPercentageChange": 0.12,
+          "machines": [
+            {
+              "id": 0,
+              "unitsProduced": 41,
+              "downtimeHours": 1.72
+            },
+            {
+              "id": 10,
+              "unitsProduced": 38,
+              "downtimeHours": 2.1
+            },
+            {
+              "id": 20,
+              "unitsProduced": 35,
+              "downtimeHours": 3.39
+            }
+          ]
+        },
+        {
+          "date": 1748237417000,
+          "scrap": 39,
+          "scrapPercentageChange": 0.06,
+          "machines": [
+            {
+              "id": 0,
+              "unitsProduced": 42,
+              "downtimeHours": 3.2
+            },
+            {
+              "id": 10,
+              "unitsProduced": 44,
+              "downtimeHours": 3.29
+            },
+            {
+              "id": 20,
+              "unitsProduced": 34,
+              "downtimeHours": 3.35
+            }
+          ]
+        },
+        {
+          "date": 1748323817000,
+          "scrap": 29,
+          "scrapPercentageChange": 0.15,
+          "machines": [
+            {
+              "id": 0,
+              "unitsProduced": 40,
+              "downtimeHours": 3.27
+            },
+            {
+              "id": 10,
+              "unitsProduced": 28,
+              "downtimeHours": 3.03
+            },
+            {
+              "id": 20,
+              "unitsProduced": 32,
+              "downtimeHours": 2.74
+            }
+          ]
+        },
+        {
+          "date": 1748410217000,
+          "scrap": 38,
+          "scrapPercentageChange": 0.07,
+          "machines": [
+            {
+              "id": 0,
+              "unitsProduced": 41,
+              "downtimeHours": 2.93
+            },
+            {
+              "id": 10,
+              "unitsProduced": 28,
+              "downtimeHours": 2.35
+            },
+            {
+              "id": 20,
+              "unitsProduced": 28,
+              "downtimeHours": 2.69
+            }
+          ]
+        },
+        {
+          "date": 1748496617000,
+          "scrap": 24,
+          "scrapPercentageChange": 0.09,
+          "machines": [
+            {
+              "id": 0,
+              "unitsProduced": 29,
+              "downtimeHours": 3.28
+            },
+            {
+              "id": 10,
+              "unitsProduced": 25,
+              "downtimeHours": 2.47
+            },
+            {
+              "id": 20,
+              "unitsProduced": 42,
+              "downtimeHours": 2.09
+            }
+          ]
+        }
       ]
     },
     {
       "id": 1,
       "name": "Ghent site",
       "metrics": [
-        { "date": 1745991017000, "scrap": 31, "scrapPercentageChange": 0.12, "machines": [ { "id": 1, "unitsProduced": 28, "downtimeHours": 4.48 }, { "id": 11, "unitsProduced": 26, "downtimeHours": 5.10 }, { "id": 21, "unitsProduced": 30, "downtimeHours": 3.95 } ] },
-        { "date": 1746077417000, "scrap": 22, "scrapPercentageChange": 0.07, "machines": [ { "id": 1, "unitsProduced": 35, "downtimeHours": 1.90 }, { "id": 11, "unitsProduced": 33, "downtimeHours": 2.45 }, { "id": 21, "unitsProduced": 36, "downtimeHours": 1.60 } ] },
-        { "date": 1746163817000, "scrap": 19, "scrapPercentageChange": 0.15, "machines": [ { "id": 1, "unitsProduced": 42, "downtimeHours": 1.60 }, { "id": 11, "unitsProduced": 40, "downtimeHours": 2.05 }, { "id": 21, "unitsProduced": 44, "downtimeHours": 1.30 } ] },
-        { "date": 1746250217000, "scrap": 20, "scrapPercentageChange": 0.10, "machines": [ { "id": 1, "unitsProduced": 40, "downtimeHours": 1.70 }, { "id": 11, "unitsProduced": 38, "downtimeHours": 2.10 }, { "id": 21, "unitsProduced": 42, "downtimeHours": 1.40 } ] },
-        { "date": 1746336617000, "scrap": 21, "scrapPercentageChange": 0.11, "machines": [ { "id": 1, "unitsProduced": 41, "downtimeHours": 1.65 }, { "id": 11, "unitsProduced": 39, "downtimeHours": 2.00 }, { "id": 21, "unitsProduced": 43, "downtimeHours": 1.35 } ] },
-        { "date": 1746423017000, "scrap": 22, "scrapPercentageChange": 0.14, "machines": [ { "id": 1, "unitsProduced": 42, "downtimeHours": 1.60 }, { "id": 11, "unitsProduced": 40, "downtimeHours": 1.95 }, { "id": 21, "unitsProduced": 44, "downtimeHours": 1.30 } ] },
-        { "date": 1746509417000, "scrap": 23, "scrapPercentageChange": 0.13, "machines": [ { "id": 1, "unitsProduced": 43, "downtimeHours": 1.55 }, { "id": 11, "unitsProduced": 41, "downtimeHours": 1.90 }, { "id": 21, "unitsProduced": 45, "downtimeHours": 1.25 } ] }
+        {
+          "date": 1745991017000,
+          "scrap": 38,
+          "scrapPercentageChange": 0.06,
+          "machines": [
+            {
+              "id": 1,
+              "unitsProduced": 32,
+              "downtimeHours": 3.02
+            },
+            {
+              "id": 11,
+              "unitsProduced": 45,
+              "downtimeHours": 1.71
+            },
+            {
+              "id": 21,
+              "unitsProduced": 45,
+              "downtimeHours": 2.36
+            }
+          ]
+        },
+        {
+          "date": 1746077417000,
+          "scrap": 27,
+          "scrapPercentageChange": 0.12,
+          "machines": [
+            {
+              "id": 1,
+              "unitsProduced": 42,
+              "downtimeHours": 3.27
+            },
+            {
+              "id": 11,
+              "unitsProduced": 41,
+              "downtimeHours": 1.62
+            },
+            {
+              "id": 21,
+              "unitsProduced": 33,
+              "downtimeHours": 1.53
+            }
+          ]
+        },
+        {
+          "date": 1746163817000,
+          "scrap": 36,
+          "scrapPercentageChange": 0.05,
+          "machines": [
+            {
+              "id": 1,
+              "unitsProduced": 41,
+              "downtimeHours": 2.87
+            },
+            {
+              "id": 11,
+              "unitsProduced": 27,
+              "downtimeHours": 2.73
+            },
+            {
+              "id": 21,
+              "unitsProduced": 39,
+              "downtimeHours": 1.86
+            }
+          ]
+        },
+        {
+          "date": 1746250217000,
+          "scrap": 19,
+          "scrapPercentageChange": 0.09,
+          "machines": [
+            {
+              "id": 1,
+              "unitsProduced": 36,
+              "downtimeHours": 1.63
+            },
+            {
+              "id": 11,
+              "unitsProduced": 44,
+              "downtimeHours": 2.33
+            },
+            {
+              "id": 21,
+              "unitsProduced": 41,
+              "downtimeHours": 2.83
+            }
+          ]
+        },
+        {
+          "date": 1746336617000,
+          "scrap": 23,
+          "scrapPercentageChange": 0.07,
+          "machines": [
+            {
+              "id": 1,
+              "unitsProduced": 39,
+              "downtimeHours": 2.57
+            },
+            {
+              "id": 11,
+              "unitsProduced": 25,
+              "downtimeHours": 3.02
+            },
+            {
+              "id": 21,
+              "unitsProduced": 31,
+              "downtimeHours": 3.41
+            }
+          ]
+        },
+        {
+          "date": 1746423017000,
+          "scrap": 35,
+          "scrapPercentageChange": 0.1,
+          "machines": [
+            {
+              "id": 1,
+              "unitsProduced": 30,
+              "downtimeHours": 2.51
+            },
+            {
+              "id": 11,
+              "unitsProduced": 26,
+              "downtimeHours": 3.21
+            },
+            {
+              "id": 21,
+              "unitsProduced": 41,
+              "downtimeHours": 2.0
+            }
+          ]
+        },
+        {
+          "date": 1746509417000,
+          "scrap": 18,
+          "scrapPercentageChange": 0.09,
+          "machines": [
+            {
+              "id": 1,
+              "unitsProduced": 35,
+              "downtimeHours": 2.0
+            },
+            {
+              "id": 11,
+              "unitsProduced": 31,
+              "downtimeHours": 2.27
+            },
+            {
+              "id": 21,
+              "unitsProduced": 39,
+              "downtimeHours": 3.21
+            }
+          ]
+        },
+        {
+          "date": 1746595817000,
+          "scrap": 19,
+          "scrapPercentageChange": 0.06,
+          "machines": [
+            {
+              "id": 1,
+              "unitsProduced": 45,
+              "downtimeHours": 1.64
+            },
+            {
+              "id": 11,
+              "unitsProduced": 31,
+              "downtimeHours": 1.75
+            },
+            {
+              "id": 21,
+              "unitsProduced": 45,
+              "downtimeHours": 2.22
+            }
+          ]
+        },
+        {
+          "date": 1746682217000,
+          "scrap": 31,
+          "scrapPercentageChange": 0.14,
+          "machines": [
+            {
+              "id": 1,
+              "unitsProduced": 38,
+              "downtimeHours": 1.73
+            },
+            {
+              "id": 11,
+              "unitsProduced": 40,
+              "downtimeHours": 1.61
+            },
+            {
+              "id": 21,
+              "unitsProduced": 36,
+              "downtimeHours": 2.83
+            }
+          ]
+        },
+        {
+          "date": 1746768617000,
+          "scrap": 37,
+          "scrapPercentageChange": 0.15,
+          "machines": [
+            {
+              "id": 1,
+              "unitsProduced": 25,
+              "downtimeHours": 2.76
+            },
+            {
+              "id": 11,
+              "unitsProduced": 28,
+              "downtimeHours": 2.86
+            },
+            {
+              "id": 21,
+              "unitsProduced": 40,
+              "downtimeHours": 1.97
+            }
+          ]
+        },
+        {
+          "date": 1746855017000,
+          "scrap": 33,
+          "scrapPercentageChange": 0.1,
+          "machines": [
+            {
+              "id": 1,
+              "unitsProduced": 26,
+              "downtimeHours": 3.1
+            },
+            {
+              "id": 11,
+              "unitsProduced": 38,
+              "downtimeHours": 1.86
+            },
+            {
+              "id": 21,
+              "unitsProduced": 29,
+              "downtimeHours": 2.63
+            }
+          ]
+        },
+        {
+          "date": 1746941417000,
+          "scrap": 30,
+          "scrapPercentageChange": 0.09,
+          "machines": [
+            {
+              "id": 1,
+              "unitsProduced": 34,
+              "downtimeHours": 3.13
+            },
+            {
+              "id": 11,
+              "unitsProduced": 32,
+              "downtimeHours": 1.92
+            },
+            {
+              "id": 21,
+              "unitsProduced": 31,
+              "downtimeHours": 1.83
+            }
+          ]
+        },
+        {
+          "date": 1747027817000,
+          "scrap": 19,
+          "scrapPercentageChange": 0.09,
+          "machines": [
+            {
+              "id": 1,
+              "unitsProduced": 31,
+              "downtimeHours": 1.98
+            },
+            {
+              "id": 11,
+              "unitsProduced": 33,
+              "downtimeHours": 3.3
+            },
+            {
+              "id": 21,
+              "unitsProduced": 38,
+              "downtimeHours": 3.26
+            }
+          ]
+        },
+        {
+          "date": 1747114217000,
+          "scrap": 18,
+          "scrapPercentageChange": 0.13,
+          "machines": [
+            {
+              "id": 1,
+              "unitsProduced": 35,
+              "downtimeHours": 3.42
+            },
+            {
+              "id": 11,
+              "unitsProduced": 41,
+              "downtimeHours": 3.39
+            },
+            {
+              "id": 21,
+              "unitsProduced": 39,
+              "downtimeHours": 2.61
+            }
+          ]
+        },
+        {
+          "date": 1747200617000,
+          "scrap": 33,
+          "scrapPercentageChange": 0.13,
+          "machines": [
+            {
+              "id": 1,
+              "unitsProduced": 32,
+              "downtimeHours": 2.0
+            },
+            {
+              "id": 11,
+              "unitsProduced": 36,
+              "downtimeHours": 3.42
+            },
+            {
+              "id": 21,
+              "unitsProduced": 43,
+              "downtimeHours": 2.19
+            }
+          ]
+        },
+        {
+          "date": 1747287017000,
+          "scrap": 22,
+          "scrapPercentageChange": 0.05,
+          "machines": [
+            {
+              "id": 1,
+              "unitsProduced": 36,
+              "downtimeHours": 1.77
+            },
+            {
+              "id": 11,
+              "unitsProduced": 25,
+              "downtimeHours": 1.97
+            },
+            {
+              "id": 21,
+              "unitsProduced": 44,
+              "downtimeHours": 2.59
+            }
+          ]
+        },
+        {
+          "date": 1747373417000,
+          "scrap": 32,
+          "scrapPercentageChange": 0.06,
+          "machines": [
+            {
+              "id": 1,
+              "unitsProduced": 35,
+              "downtimeHours": 2.46
+            },
+            {
+              "id": 11,
+              "unitsProduced": 41,
+              "downtimeHours": 3.46
+            },
+            {
+              "id": 21,
+              "unitsProduced": 32,
+              "downtimeHours": 3.16
+            }
+          ]
+        },
+        {
+          "date": 1747459817000,
+          "scrap": 28,
+          "scrapPercentageChange": 0.11,
+          "machines": [
+            {
+              "id": 1,
+              "unitsProduced": 26,
+              "downtimeHours": 1.56
+            },
+            {
+              "id": 11,
+              "unitsProduced": 27,
+              "downtimeHours": 2.27
+            },
+            {
+              "id": 21,
+              "unitsProduced": 32,
+              "downtimeHours": 3.46
+            }
+          ]
+        },
+        {
+          "date": 1747546217000,
+          "scrap": 32,
+          "scrapPercentageChange": 0.14,
+          "machines": [
+            {
+              "id": 1,
+              "unitsProduced": 30,
+              "downtimeHours": 3.28
+            },
+            {
+              "id": 11,
+              "unitsProduced": 25,
+              "downtimeHours": 2.53
+            },
+            {
+              "id": 21,
+              "unitsProduced": 35,
+              "downtimeHours": 1.78
+            }
+          ]
+        },
+        {
+          "date": 1747632617000,
+          "scrap": 38,
+          "scrapPercentageChange": 0.15,
+          "machines": [
+            {
+              "id": 1,
+              "unitsProduced": 35,
+              "downtimeHours": 2.97
+            },
+            {
+              "id": 11,
+              "unitsProduced": 29,
+              "downtimeHours": 1.67
+            },
+            {
+              "id": 21,
+              "unitsProduced": 36,
+              "downtimeHours": 1.87
+            }
+          ]
+        },
+        {
+          "date": 1747719017000,
+          "scrap": 19,
+          "scrapPercentageChange": 0.15,
+          "machines": [
+            {
+              "id": 1,
+              "unitsProduced": 29,
+              "downtimeHours": 3.32
+            },
+            {
+              "id": 11,
+              "unitsProduced": 39,
+              "downtimeHours": 1.6
+            },
+            {
+              "id": 21,
+              "unitsProduced": 28,
+              "downtimeHours": 2.1
+            }
+          ]
+        },
+        {
+          "date": 1747805417000,
+          "scrap": 30,
+          "scrapPercentageChange": 0.09,
+          "machines": [
+            {
+              "id": 1,
+              "unitsProduced": 36,
+              "downtimeHours": 3.47
+            },
+            {
+              "id": 11,
+              "unitsProduced": 25,
+              "downtimeHours": 3.35
+            },
+            {
+              "id": 21,
+              "unitsProduced": 27,
+              "downtimeHours": 2.66
+            }
+          ]
+        },
+        {
+          "date": 1747891817000,
+          "scrap": 26,
+          "scrapPercentageChange": 0.1,
+          "machines": [
+            {
+              "id": 1,
+              "unitsProduced": 45,
+              "downtimeHours": 2.36
+            },
+            {
+              "id": 11,
+              "unitsProduced": 37,
+              "downtimeHours": 2.68
+            },
+            {
+              "id": 21,
+              "unitsProduced": 27,
+              "downtimeHours": 3.44
+            }
+          ]
+        },
+        {
+          "date": 1747978217000,
+          "scrap": 20,
+          "scrapPercentageChange": 0.07,
+          "machines": [
+            {
+              "id": 1,
+              "unitsProduced": 44,
+              "downtimeHours": 2.54
+            },
+            {
+              "id": 11,
+              "unitsProduced": 28,
+              "downtimeHours": 2.62
+            },
+            {
+              "id": 21,
+              "unitsProduced": 28,
+              "downtimeHours": 3.5
+            }
+          ]
+        },
+        {
+          "date": 1748064617000,
+          "scrap": 18,
+          "scrapPercentageChange": 0.07,
+          "machines": [
+            {
+              "id": 1,
+              "unitsProduced": 38,
+              "downtimeHours": 2.86
+            },
+            {
+              "id": 11,
+              "unitsProduced": 42,
+              "downtimeHours": 2.61
+            },
+            {
+              "id": 21,
+              "unitsProduced": 29,
+              "downtimeHours": 3.0
+            }
+          ]
+        },
+        {
+          "date": 1748151017000,
+          "scrap": 33,
+          "scrapPercentageChange": 0.15,
+          "machines": [
+            {
+              "id": 1,
+              "unitsProduced": 40,
+              "downtimeHours": 2.24
+            },
+            {
+              "id": 11,
+              "unitsProduced": 30,
+              "downtimeHours": 2.75
+            },
+            {
+              "id": 21,
+              "unitsProduced": 35,
+              "downtimeHours": 2.9
+            }
+          ]
+        },
+        {
+          "date": 1748237417000,
+          "scrap": 28,
+          "scrapPercentageChange": 0.11,
+          "machines": [
+            {
+              "id": 1,
+              "unitsProduced": 33,
+              "downtimeHours": 2.66
+            },
+            {
+              "id": 11,
+              "unitsProduced": 27,
+              "downtimeHours": 2.47
+            },
+            {
+              "id": 21,
+              "unitsProduced": 29,
+              "downtimeHours": 2.68
+            }
+          ]
+        },
+        {
+          "date": 1748323817000,
+          "scrap": 22,
+          "scrapPercentageChange": 0.13,
+          "machines": [
+            {
+              "id": 1,
+              "unitsProduced": 44,
+              "downtimeHours": 3.04
+            },
+            {
+              "id": 11,
+              "unitsProduced": 28,
+              "downtimeHours": 3.29
+            },
+            {
+              "id": 21,
+              "unitsProduced": 38,
+              "downtimeHours": 2.37
+            }
+          ]
+        },
+        {
+          "date": 1748410217000,
+          "scrap": 23,
+          "scrapPercentageChange": 0.1,
+          "machines": [
+            {
+              "id": 1,
+              "unitsProduced": 37,
+              "downtimeHours": 3.3
+            },
+            {
+              "id": 11,
+              "unitsProduced": 43,
+              "downtimeHours": 2.92
+            },
+            {
+              "id": 21,
+              "unitsProduced": 33,
+              "downtimeHours": 1.87
+            }
+          ]
+        },
+        {
+          "date": 1748496617000,
+          "scrap": 30,
+          "scrapPercentageChange": 0.09,
+          "machines": [
+            {
+              "id": 1,
+              "unitsProduced": 41,
+              "downtimeHours": 2.48
+            },
+            {
+              "id": 11,
+              "unitsProduced": 28,
+              "downtimeHours": 1.84
+            },
+            {
+              "id": 21,
+              "unitsProduced": 26,
+              "downtimeHours": 3.12
+            }
+          ]
+        }
       ]
     },
     {
       "id": 2,
       "name": "Bruges site",
       "metrics": [
-        { "date": 1745991017000, "scrap": 18, "scrapPercentageChange": 0.05, "machines": [ { "id": 2, "unitsProduced": 42, "downtimeHours": 2.30 }, { "id": 12, "unitsProduced": 40, "downtimeHours": 2.75 }, { "id": 22, "unitsProduced": 45, "downtimeHours": 1.95 } ] },
-        { "date": 1746077417000, "scrap": 27, "scrapPercentageChange": 0.11, "machines": [ { "id": 2, "unitsProduced": 46, "downtimeHours": 2.60 }, { "id": 12, "unitsProduced": 44, "downtimeHours": 3.05 }, { "id": 22, "unitsProduced": 48, "downtimeHours": 2.20 } ] },
-        { "date": 1746163817000, "scrap": 30, "scrapPercentageChange": 0.09, "machines": [ { "id": 2, "unitsProduced": 44, "downtimeHours": 2.25 }, { "id": 12, "unitsProduced": 42, "downtimeHours": 2.70 }, { "id": 22, "unitsProduced": 47, "downtimeHours": 3.30 } ] },
-        { "date": 1746250217000, "scrap": 29, "scrapPercentageChange": 0.14, "machines": [ { "id": 2, "unitsProduced": 45, "downtimeHours": 2.20 }, { "id": 12, "unitsProduced": 43, "downtimeHours": 2.65 }, { "id": 22, "unitsProduced": 46, "downtimeHours": 3.10 } ] },
-        { "date": 1746336617000, "scrap": 28, "scrapPercentageChange": 0.12, "machines": [ { "id": 2, "unitsProduced": 44, "downtimeHours": 2.30 }, { "id": 12, "unitsProduced": 42, "downtimeHours": 2.75 }, { "id": 22, "unitsProduced": 45, "downtimeHours": 2.00 } ] },
-        { "date": 1746423017000, "scrap": 26, "scrapPercentageChange": 0.10, "machines": [ { "id": 2, "unitsProduced": 42, "downtimeHours": 2.40 }, { "id": 12, "unitsProduced": 40, "downtimeHours": 2.80 }, { "id": 22, "unitsProduced": 43, "downtimeHours": 2.10 } ] },
-        { "date": 1746509417000, "scrap": 27, "scrapPercentageChange": 0.11, "machines": [ { "id": 2, "unitsProduced": 43, "downtimeHours": 2.35 }, { "id": 12, "unitsProduced": 41, "downtimeHours": 2.90 }, { "id": 22, "unitsProduced": 44, "downtimeHours": 2.15 } ] }
+        {
+          "date": 1745991017000,
+          "scrap": 21,
+          "scrapPercentageChange": 0.08,
+          "machines": [
+            {
+              "id": 2,
+              "unitsProduced": 32,
+              "downtimeHours": 3.46
+            },
+            {
+              "id": 12,
+              "unitsProduced": 26,
+              "downtimeHours": 2.41
+            },
+            {
+              "id": 22,
+              "unitsProduced": 44,
+              "downtimeHours": 2.62
+            }
+          ]
+        },
+        {
+          "date": 1746077417000,
+          "scrap": 34,
+          "scrapPercentageChange": 0.07,
+          "machines": [
+            {
+              "id": 2,
+              "unitsProduced": 26,
+              "downtimeHours": 1.65
+            },
+            {
+              "id": 12,
+              "unitsProduced": 31,
+              "downtimeHours": 2.78
+            },
+            {
+              "id": 22,
+              "unitsProduced": 33,
+              "downtimeHours": 1.95
+            }
+          ]
+        },
+        {
+          "date": 1746163817000,
+          "scrap": 22,
+          "scrapPercentageChange": 0.07,
+          "machines": [
+            {
+              "id": 2,
+              "unitsProduced": 33,
+              "downtimeHours": 3.26
+            },
+            {
+              "id": 12,
+              "unitsProduced": 41,
+              "downtimeHours": 1.85
+            },
+            {
+              "id": 22,
+              "unitsProduced": 35,
+              "downtimeHours": 3.31
+            }
+          ]
+        },
+        {
+          "date": 1746250217000,
+          "scrap": 33,
+          "scrapPercentageChange": 0.07,
+          "machines": [
+            {
+              "id": 2,
+              "unitsProduced": 27,
+              "downtimeHours": 3.13
+            },
+            {
+              "id": 12,
+              "unitsProduced": 41,
+              "downtimeHours": 2.09
+            },
+            {
+              "id": 22,
+              "unitsProduced": 42,
+              "downtimeHours": 1.71
+            }
+          ]
+        },
+        {
+          "date": 1746336617000,
+          "scrap": 33,
+          "scrapPercentageChange": 0.14,
+          "machines": [
+            {
+              "id": 2,
+              "unitsProduced": 32,
+              "downtimeHours": 2.34
+            },
+            {
+              "id": 12,
+              "unitsProduced": 25,
+              "downtimeHours": 3.35
+            },
+            {
+              "id": 22,
+              "unitsProduced": 34,
+              "downtimeHours": 2.75
+            }
+          ]
+        },
+        {
+          "date": 1746423017000,
+          "scrap": 29,
+          "scrapPercentageChange": 0.05,
+          "machines": [
+            {
+              "id": 2,
+              "unitsProduced": 32,
+              "downtimeHours": 2.26
+            },
+            {
+              "id": 12,
+              "unitsProduced": 44,
+              "downtimeHours": 1.61
+            },
+            {
+              "id": 22,
+              "unitsProduced": 37,
+              "downtimeHours": 2.45
+            }
+          ]
+        },
+        {
+          "date": 1746509417000,
+          "scrap": 29,
+          "scrapPercentageChange": 0.15,
+          "machines": [
+            {
+              "id": 2,
+              "unitsProduced": 27,
+              "downtimeHours": 2.74
+            },
+            {
+              "id": 12,
+              "unitsProduced": 28,
+              "downtimeHours": 2.0
+            },
+            {
+              "id": 22,
+              "unitsProduced": 45,
+              "downtimeHours": 2.8
+            }
+          ]
+        },
+        {
+          "date": 1746595817000,
+          "scrap": 40,
+          "scrapPercentageChange": 0.16,
+          "machines": [
+            {
+              "id": 2,
+              "unitsProduced": 34,
+              "downtimeHours": 2.88
+            },
+            {
+              "id": 12,
+              "unitsProduced": 34,
+              "downtimeHours": 3.15
+            },
+            {
+              "id": 22,
+              "unitsProduced": 31,
+              "downtimeHours": 2.56
+            }
+          ]
+        },
+        {
+          "date": 1746682217000,
+          "scrap": 40,
+          "scrapPercentageChange": 0.12,
+          "machines": [
+            {
+              "id": 2,
+              "unitsProduced": 28,
+              "downtimeHours": 2.76
+            },
+            {
+              "id": 12,
+              "unitsProduced": 34,
+              "downtimeHours": 3.37
+            },
+            {
+              "id": 22,
+              "unitsProduced": 36,
+              "downtimeHours": 2.4
+            }
+          ]
+        },
+        {
+          "date": 1746768617000,
+          "scrap": 38,
+          "scrapPercentageChange": 0.08,
+          "machines": [
+            {
+              "id": 2,
+              "unitsProduced": 43,
+              "downtimeHours": 1.83
+            },
+            {
+              "id": 12,
+              "unitsProduced": 33,
+              "downtimeHours": 2.68
+            },
+            {
+              "id": 22,
+              "unitsProduced": 44,
+              "downtimeHours": 2.68
+            }
+          ]
+        },
+        {
+          "date": 1746855017000,
+          "scrap": 36,
+          "scrapPercentageChange": 0.1,
+          "machines": [
+            {
+              "id": 2,
+              "unitsProduced": 36,
+              "downtimeHours": 3.35
+            },
+            {
+              "id": 12,
+              "unitsProduced": 34,
+              "downtimeHours": 1.83
+            },
+            {
+              "id": 22,
+              "unitsProduced": 42,
+              "downtimeHours": 2.94
+            }
+          ]
+        },
+        {
+          "date": 1746941417000,
+          "scrap": 31,
+          "scrapPercentageChange": 0.09,
+          "machines": [
+            {
+              "id": 2,
+              "unitsProduced": 28,
+              "downtimeHours": 3.03
+            },
+            {
+              "id": 12,
+              "unitsProduced": 34,
+              "downtimeHours": 1.74
+            },
+            {
+              "id": 22,
+              "unitsProduced": 35,
+              "downtimeHours": 2.93
+            }
+          ]
+        },
+        {
+          "date": 1747027817000,
+          "scrap": 38,
+          "scrapPercentageChange": 0.07,
+          "machines": [
+            {
+              "id": 2,
+              "unitsProduced": 34,
+              "downtimeHours": 2.51
+            },
+            {
+              "id": 12,
+              "unitsProduced": 27,
+              "downtimeHours": 2.48
+            },
+            {
+              "id": 22,
+              "unitsProduced": 38,
+              "downtimeHours": 3.26
+            }
+          ]
+        },
+        {
+          "date": 1747114217000,
+          "scrap": 21,
+          "scrapPercentageChange": 0.16,
+          "machines": [
+            {
+              "id": 2,
+              "unitsProduced": 27,
+              "downtimeHours": 1.6
+            },
+            {
+              "id": 12,
+              "unitsProduced": 31,
+              "downtimeHours": 1.78
+            },
+            {
+              "id": 22,
+              "unitsProduced": 41,
+              "downtimeHours": 1.55
+            }
+          ]
+        },
+        {
+          "date": 1747200617000,
+          "scrap": 19,
+          "scrapPercentageChange": 0.1,
+          "machines": [
+            {
+              "id": 2,
+              "unitsProduced": 32,
+              "downtimeHours": 3.46
+            },
+            {
+              "id": 12,
+              "unitsProduced": 27,
+              "downtimeHours": 2.91
+            },
+            {
+              "id": 22,
+              "unitsProduced": 45,
+              "downtimeHours": 2.98
+            }
+          ]
+        },
+        {
+          "date": 1747287017000,
+          "scrap": 29,
+          "scrapPercentageChange": 0.08,
+          "machines": [
+            {
+              "id": 2,
+              "unitsProduced": 36,
+              "downtimeHours": 2.39
+            },
+            {
+              "id": 12,
+              "unitsProduced": 25,
+              "downtimeHours": 1.96
+            },
+            {
+              "id": 22,
+              "unitsProduced": 37,
+              "downtimeHours": 1.75
+            }
+          ]
+        },
+        {
+          "date": 1747373417000,
+          "scrap": 30,
+          "scrapPercentageChange": 0.16,
+          "machines": [
+            {
+              "id": 2,
+              "unitsProduced": 45,
+              "downtimeHours": 1.94
+            },
+            {
+              "id": 12,
+              "unitsProduced": 30,
+              "downtimeHours": 2.83
+            },
+            {
+              "id": 22,
+              "unitsProduced": 45,
+              "downtimeHours": 2.61
+            }
+          ]
+        },
+        {
+          "date": 1747459817000,
+          "scrap": 35,
+          "scrapPercentageChange": 0.1,
+          "machines": [
+            {
+              "id": 2,
+              "unitsProduced": 27,
+              "downtimeHours": 2.55
+            },
+            {
+              "id": 12,
+              "unitsProduced": 41,
+              "downtimeHours": 1.58
+            },
+            {
+              "id": 22,
+              "unitsProduced": 33,
+              "downtimeHours": 2.59
+            }
+          ]
+        },
+        {
+          "date": 1747546217000,
+          "scrap": 18,
+          "scrapPercentageChange": 0.09,
+          "machines": [
+            {
+              "id": 2,
+              "unitsProduced": 29,
+              "downtimeHours": 2.44
+            },
+            {
+              "id": 12,
+              "unitsProduced": 45,
+              "downtimeHours": 2.82
+            },
+            {
+              "id": 22,
+              "unitsProduced": 39,
+              "downtimeHours": 3.14
+            }
+          ]
+        },
+        {
+          "date": 1747632617000,
+          "scrap": 36,
+          "scrapPercentageChange": 0.16,
+          "machines": [
+            {
+              "id": 2,
+              "unitsProduced": 28,
+              "downtimeHours": 3.44
+            },
+            {
+              "id": 12,
+              "unitsProduced": 26,
+              "downtimeHours": 2.46
+            },
+            {
+              "id": 22,
+              "unitsProduced": 31,
+              "downtimeHours": 2.67
+            }
+          ]
+        },
+        {
+          "date": 1747719017000,
+          "scrap": 20,
+          "scrapPercentageChange": 0.06,
+          "machines": [
+            {
+              "id": 2,
+              "unitsProduced": 42,
+              "downtimeHours": 3.05
+            },
+            {
+              "id": 12,
+              "unitsProduced": 25,
+              "downtimeHours": 1.79
+            },
+            {
+              "id": 22,
+              "unitsProduced": 31,
+              "downtimeHours": 2.82
+            }
+          ]
+        },
+        {
+          "date": 1747805417000,
+          "scrap": 25,
+          "scrapPercentageChange": 0.14,
+          "machines": [
+            {
+              "id": 2,
+              "unitsProduced": 34,
+              "downtimeHours": 2.55
+            },
+            {
+              "id": 12,
+              "unitsProduced": 33,
+              "downtimeHours": 3.25
+            },
+            {
+              "id": 22,
+              "unitsProduced": 26,
+              "downtimeHours": 3.16
+            }
+          ]
+        },
+        {
+          "date": 1747891817000,
+          "scrap": 30,
+          "scrapPercentageChange": 0.13,
+          "machines": [
+            {
+              "id": 2,
+              "unitsProduced": 25,
+              "downtimeHours": 1.58
+            },
+            {
+              "id": 12,
+              "unitsProduced": 40,
+              "downtimeHours": 2.45
+            },
+            {
+              "id": 22,
+              "unitsProduced": 34,
+              "downtimeHours": 2.65
+            }
+          ]
+        },
+        {
+          "date": 1747978217000,
+          "scrap": 34,
+          "scrapPercentageChange": 0.05,
+          "machines": [
+            {
+              "id": 2,
+              "unitsProduced": 42,
+              "downtimeHours": 1.89
+            },
+            {
+              "id": 12,
+              "unitsProduced": 45,
+              "downtimeHours": 2.53
+            },
+            {
+              "id": 22,
+              "unitsProduced": 31,
+              "downtimeHours": 2.48
+            }
+          ]
+        },
+        {
+          "date": 1748064617000,
+          "scrap": 23,
+          "scrapPercentageChange": 0.16,
+          "machines": [
+            {
+              "id": 2,
+              "unitsProduced": 40,
+              "downtimeHours": 2.9
+            },
+            {
+              "id": 12,
+              "unitsProduced": 36,
+              "downtimeHours": 2.76
+            },
+            {
+              "id": 22,
+              "unitsProduced": 42,
+              "downtimeHours": 2.46
+            }
+          ]
+        },
+        {
+          "date": 1748151017000,
+          "scrap": 20,
+          "scrapPercentageChange": 0.1,
+          "machines": [
+            {
+              "id": 2,
+              "unitsProduced": 28,
+              "downtimeHours": 3.43
+            },
+            {
+              "id": 12,
+              "unitsProduced": 38,
+              "downtimeHours": 1.5
+            },
+            {
+              "id": 22,
+              "unitsProduced": 45,
+              "downtimeHours": 1.91
+            }
+          ]
+        },
+        {
+          "date": 1748237417000,
+          "scrap": 31,
+          "scrapPercentageChange": 0.16,
+          "machines": [
+            {
+              "id": 2,
+              "unitsProduced": 40,
+              "downtimeHours": 1.67
+            },
+            {
+              "id": 12,
+              "unitsProduced": 42,
+              "downtimeHours": 3.05
+            },
+            {
+              "id": 22,
+              "unitsProduced": 41,
+              "downtimeHours": 2.34
+            }
+          ]
+        },
+        {
+          "date": 1748323817000,
+          "scrap": 39,
+          "scrapPercentageChange": 0.14,
+          "machines": [
+            {
+              "id": 2,
+              "unitsProduced": 35,
+              "downtimeHours": 1.83
+            },
+            {
+              "id": 12,
+              "unitsProduced": 32,
+              "downtimeHours": 3.44
+            },
+            {
+              "id": 22,
+              "unitsProduced": 28,
+              "downtimeHours": 2.68
+            }
+          ]
+        },
+        {
+          "date": 1748410217000,
+          "scrap": 18,
+          "scrapPercentageChange": 0.11,
+          "machines": [
+            {
+              "id": 2,
+              "unitsProduced": 37,
+              "downtimeHours": 1.54
+            },
+            {
+              "id": 12,
+              "unitsProduced": 28,
+              "downtimeHours": 1.6
+            },
+            {
+              "id": 22,
+              "unitsProduced": 43,
+              "downtimeHours": 3.04
+            }
+          ]
+        },
+        {
+          "date": 1748496617000,
+          "scrap": 20,
+          "scrapPercentageChange": 0.17,
+          "machines": [
+            {
+              "id": 2,
+              "unitsProduced": 44,
+              "downtimeHours": 3.43
+            },
+            {
+              "id": 12,
+              "unitsProduced": 42,
+              "downtimeHours": 2.74
+            },
+            {
+              "id": 22,
+              "unitsProduced": 28,
+              "downtimeHours": 3.14
+            }
+          ]
+        }
       ]
     },
     {
       "id": 3,
       "name": "Antwerp site",
       "metrics": [
-        { "date": 1745991017000, "scrap": 35, "scrapPercentageChange": 0.14, "machines": [ { "id": 3, "unitsProduced": 33, "downtimeHours": 2.95 }, { "id": 13, "unitsProduced": 31, "downtimeHours": 3.20 }, { "id": 23, "unitsProduced": 37, "downtimeHours": 2.80 } ] },
-        { "date": 1746077417000, "scrap": 30, "scrapPercentageChange": 0.08, "machines": [ { "id": 3, "unitsProduced": 35, "downtimeHours": 2.15 }, { "id": 13, "unitsProduced": 33, "downtimeHours": 2.60 }, { "id": 23, "unitsProduced": 39, "downtimeHours": 2.10 } ] },
-        { "date": 1746163817000, "scrap": 40, "scrapPercentageChange": 0.17, "machines": [ { "id": 3, "unitsProduced": 34, "downtimeHours": 2.75 }, { "id": 13, "unitsProduced": 32, "downtimeHours": 3.25 }, { "id": 23, "unitsProduced": 36, "downtimeHours": 2.90 } ] },
-        { "date": 1746250217000, "scrap": 38, "scrapPercentageChange": 0.13, "machines": [ { "id": 3, "unitsProduced": 36, "downtimeHours": 2.50 }, { "id": 13, "unitsProduced": 34, "downtimeHours": 3.00 }, { "id": 23, "unitsProduced": 38, "downtimeHours": 2.60 } ] },
-        { "date": 1746336617000, "scrap": 37, "scrapPercentageChange": 0.12, "machines": [ { "id": 3, "unitsProduced": 35, "downtimeHours": 2.65 }, { "id": 13, "unitsProduced": 33, "downtimeHours": 2.90 }, { "id": 23, "unitsProduced": 37, "downtimeHours": 2.70 } ] },
-        { "date": 1746423017000, "scrap": 39, "scrapPercentageChange": 0.16, "machines": [ { "id": 3, "unitsProduced": 37, "downtimeHours": 2.55 }, { "id": 13, "unitsProduced": 35, "downtimeHours": 3.10 }, { "id": 23, "unitsProduced": 39, "downtimeHours": 2.50 } ] },
-        { "date": 1746509417000, "scrap": 36, "scrapPercentageChange": 0.11, "machines": [ { "id": 3, "unitsProduced": 34, "downtimeHours": 2.80 }, { "id": 13, "unitsProduced": 32, "downtimeHours": 3.15 }, { "id": 23, "unitsProduced": 36, "downtimeHours": 2.85 } ] }
+        {
+          "date": 1745991017000,
+          "scrap": 34,
+          "scrapPercentageChange": 0.14,
+          "machines": [
+            {
+              "id": 3,
+              "unitsProduced": 25,
+              "downtimeHours": 2.33
+            },
+            {
+              "id": 13,
+              "unitsProduced": 34,
+              "downtimeHours": 1.62
+            },
+            {
+              "id": 23,
+              "unitsProduced": 29,
+              "downtimeHours": 1.56
+            }
+          ]
+        },
+        {
+          "date": 1746077417000,
+          "scrap": 23,
+          "scrapPercentageChange": 0.17,
+          "machines": [
+            {
+              "id": 3,
+              "unitsProduced": 37,
+              "downtimeHours": 2.57
+            },
+            {
+              "id": 13,
+              "unitsProduced": 34,
+              "downtimeHours": 1.61
+            },
+            {
+              "id": 23,
+              "unitsProduced": 38,
+              "downtimeHours": 1.51
+            }
+          ]
+        },
+        {
+          "date": 1746163817000,
+          "scrap": 37,
+          "scrapPercentageChange": 0.09,
+          "machines": [
+            {
+              "id": 3,
+              "unitsProduced": 39,
+              "downtimeHours": 2.67
+            },
+            {
+              "id": 13,
+              "unitsProduced": 39,
+              "downtimeHours": 1.84
+            },
+            {
+              "id": 23,
+              "unitsProduced": 44,
+              "downtimeHours": 2.8
+            }
+          ]
+        },
+        {
+          "date": 1746250217000,
+          "scrap": 35,
+          "scrapPercentageChange": 0.1,
+          "machines": [
+            {
+              "id": 3,
+              "unitsProduced": 37,
+              "downtimeHours": 2.7
+            },
+            {
+              "id": 13,
+              "unitsProduced": 41,
+              "downtimeHours": 1.64
+            },
+            {
+              "id": 23,
+              "unitsProduced": 37,
+              "downtimeHours": 1.79
+            }
+          ]
+        },
+        {
+          "date": 1746336617000,
+          "scrap": 38,
+          "scrapPercentageChange": 0.06,
+          "machines": [
+            {
+              "id": 3,
+              "unitsProduced": 31,
+              "downtimeHours": 1.61
+            },
+            {
+              "id": 13,
+              "unitsProduced": 41,
+              "downtimeHours": 2.61
+            },
+            {
+              "id": 23,
+              "unitsProduced": 45,
+              "downtimeHours": 2.09
+            }
+          ]
+        },
+        {
+          "date": 1746423017000,
+          "scrap": 35,
+          "scrapPercentageChange": 0.11,
+          "machines": [
+            {
+              "id": 3,
+              "unitsProduced": 33,
+              "downtimeHours": 2.65
+            },
+            {
+              "id": 13,
+              "unitsProduced": 25,
+              "downtimeHours": 1.82
+            },
+            {
+              "id": 23,
+              "unitsProduced": 27,
+              "downtimeHours": 1.97
+            }
+          ]
+        },
+        {
+          "date": 1746509417000,
+          "scrap": 21,
+          "scrapPercentageChange": 0.06,
+          "machines": [
+            {
+              "id": 3,
+              "unitsProduced": 39,
+              "downtimeHours": 2.89
+            },
+            {
+              "id": 13,
+              "unitsProduced": 29,
+              "downtimeHours": 2.63
+            },
+            {
+              "id": 23,
+              "unitsProduced": 32,
+              "downtimeHours": 2.34
+            }
+          ]
+        },
+        {
+          "date": 1746595817000,
+          "scrap": 38,
+          "scrapPercentageChange": 0.11,
+          "machines": [
+            {
+              "id": 3,
+              "unitsProduced": 35,
+              "downtimeHours": 2.49
+            },
+            {
+              "id": 13,
+              "unitsProduced": 28,
+              "downtimeHours": 3.5
+            },
+            {
+              "id": 23,
+              "unitsProduced": 35,
+              "downtimeHours": 3.41
+            }
+          ]
+        },
+        {
+          "date": 1746682217000,
+          "scrap": 19,
+          "scrapPercentageChange": 0.14,
+          "machines": [
+            {
+              "id": 3,
+              "unitsProduced": 33,
+              "downtimeHours": 2.08
+            },
+            {
+              "id": 13,
+              "unitsProduced": 33,
+              "downtimeHours": 3.32
+            },
+            {
+              "id": 23,
+              "unitsProduced": 27,
+              "downtimeHours": 2.52
+            }
+          ]
+        },
+        {
+          "date": 1746768617000,
+          "scrap": 37,
+          "scrapPercentageChange": 0.14,
+          "machines": [
+            {
+              "id": 3,
+              "unitsProduced": 28,
+              "downtimeHours": 2.06
+            },
+            {
+              "id": 13,
+              "unitsProduced": 29,
+              "downtimeHours": 2.22
+            },
+            {
+              "id": 23,
+              "unitsProduced": 32,
+              "downtimeHours": 1.84
+            }
+          ]
+        },
+        {
+          "date": 1746855017000,
+          "scrap": 38,
+          "scrapPercentageChange": 0.05,
+          "machines": [
+            {
+              "id": 3,
+              "unitsProduced": 35,
+              "downtimeHours": 1.81
+            },
+            {
+              "id": 13,
+              "unitsProduced": 32,
+              "downtimeHours": 1.58
+            },
+            {
+              "id": 23,
+              "unitsProduced": 27,
+              "downtimeHours": 2.22
+            }
+          ]
+        },
+        {
+          "date": 1746941417000,
+          "scrap": 23,
+          "scrapPercentageChange": 0.09,
+          "machines": [
+            {
+              "id": 3,
+              "unitsProduced": 27,
+              "downtimeHours": 3.41
+            },
+            {
+              "id": 13,
+              "unitsProduced": 27,
+              "downtimeHours": 2.36
+            },
+            {
+              "id": 23,
+              "unitsProduced": 27,
+              "downtimeHours": 2.77
+            }
+          ]
+        },
+        {
+          "date": 1747027817000,
+          "scrap": 39,
+          "scrapPercentageChange": 0.11,
+          "machines": [
+            {
+              "id": 3,
+              "unitsProduced": 30,
+              "downtimeHours": 2.66
+            },
+            {
+              "id": 13,
+              "unitsProduced": 37,
+              "downtimeHours": 2.23
+            },
+            {
+              "id": 23,
+              "unitsProduced": 44,
+              "downtimeHours": 3.05
+            }
+          ]
+        },
+        {
+          "date": 1747114217000,
+          "scrap": 27,
+          "scrapPercentageChange": 0.12,
+          "machines": [
+            {
+              "id": 3,
+              "unitsProduced": 33,
+              "downtimeHours": 2.24
+            },
+            {
+              "id": 13,
+              "unitsProduced": 42,
+              "downtimeHours": 2.88
+            },
+            {
+              "id": 23,
+              "unitsProduced": 31,
+              "downtimeHours": 1.66
+            }
+          ]
+        },
+        {
+          "date": 1747200617000,
+          "scrap": 22,
+          "scrapPercentageChange": 0.15,
+          "machines": [
+            {
+              "id": 3,
+              "unitsProduced": 37,
+              "downtimeHours": 1.76
+            },
+            {
+              "id": 13,
+              "unitsProduced": 30,
+              "downtimeHours": 1.51
+            },
+            {
+              "id": 23,
+              "unitsProduced": 43,
+              "downtimeHours": 3.29
+            }
+          ]
+        },
+        {
+          "date": 1747287017000,
+          "scrap": 32,
+          "scrapPercentageChange": 0.12,
+          "machines": [
+            {
+              "id": 3,
+              "unitsProduced": 32,
+              "downtimeHours": 2.57
+            },
+            {
+              "id": 13,
+              "unitsProduced": 32,
+              "downtimeHours": 2.43
+            },
+            {
+              "id": 23,
+              "unitsProduced": 37,
+              "downtimeHours": 3.46
+            }
+          ]
+        },
+        {
+          "date": 1747373417000,
+          "scrap": 20,
+          "scrapPercentageChange": 0.11,
+          "machines": [
+            {
+              "id": 3,
+              "unitsProduced": 29,
+              "downtimeHours": 3.46
+            },
+            {
+              "id": 13,
+              "unitsProduced": 41,
+              "downtimeHours": 3.23
+            },
+            {
+              "id": 23,
+              "unitsProduced": 42,
+              "downtimeHours": 1.64
+            }
+          ]
+        },
+        {
+          "date": 1747459817000,
+          "scrap": 38,
+          "scrapPercentageChange": 0.16,
+          "machines": [
+            {
+              "id": 3,
+              "unitsProduced": 35,
+              "downtimeHours": 3.21
+            },
+            {
+              "id": 13,
+              "unitsProduced": 35,
+              "downtimeHours": 1.77
+            },
+            {
+              "id": 23,
+              "unitsProduced": 30,
+              "downtimeHours": 2.06
+            }
+          ]
+        },
+        {
+          "date": 1747546217000,
+          "scrap": 21,
+          "scrapPercentageChange": 0.13,
+          "machines": [
+            {
+              "id": 3,
+              "unitsProduced": 35,
+              "downtimeHours": 2.85
+            },
+            {
+              "id": 13,
+              "unitsProduced": 45,
+              "downtimeHours": 2.0
+            },
+            {
+              "id": 23,
+              "unitsProduced": 31,
+              "downtimeHours": 2.97
+            }
+          ]
+        },
+        {
+          "date": 1747632617000,
+          "scrap": 26,
+          "scrapPercentageChange": 0.13,
+          "machines": [
+            {
+              "id": 3,
+              "unitsProduced": 42,
+              "downtimeHours": 3.35
+            },
+            {
+              "id": 13,
+              "unitsProduced": 28,
+              "downtimeHours": 2.33
+            },
+            {
+              "id": 23,
+              "unitsProduced": 25,
+              "downtimeHours": 3.01
+            }
+          ]
+        },
+        {
+          "date": 1747719017000,
+          "scrap": 40,
+          "scrapPercentageChange": 0.06,
+          "machines": [
+            {
+              "id": 3,
+              "unitsProduced": 45,
+              "downtimeHours": 3.27
+            },
+            {
+              "id": 13,
+              "unitsProduced": 39,
+              "downtimeHours": 2.45
+            },
+            {
+              "id": 23,
+              "unitsProduced": 25,
+              "downtimeHours": 3.3
+            }
+          ]
+        },
+        {
+          "date": 1747805417000,
+          "scrap": 20,
+          "scrapPercentageChange": 0.06,
+          "machines": [
+            {
+              "id": 3,
+              "unitsProduced": 42,
+              "downtimeHours": 2.97
+            },
+            {
+              "id": 13,
+              "unitsProduced": 44,
+              "downtimeHours": 2.87
+            },
+            {
+              "id": 23,
+              "unitsProduced": 30,
+              "downtimeHours": 1.59
+            }
+          ]
+        },
+        {
+          "date": 1747891817000,
+          "scrap": 40,
+          "scrapPercentageChange": 0.13,
+          "machines": [
+            {
+              "id": 3,
+              "unitsProduced": 37,
+              "downtimeHours": 2.13
+            },
+            {
+              "id": 13,
+              "unitsProduced": 43,
+              "downtimeHours": 2.5
+            },
+            {
+              "id": 23,
+              "unitsProduced": 29,
+              "downtimeHours": 2.31
+            }
+          ]
+        },
+        {
+          "date": 1747978217000,
+          "scrap": 22,
+          "scrapPercentageChange": 0.15,
+          "machines": [
+            {
+              "id": 3,
+              "unitsProduced": 42,
+              "downtimeHours": 2.7
+            },
+            {
+              "id": 13,
+              "unitsProduced": 41,
+              "downtimeHours": 1.55
+            },
+            {
+              "id": 23,
+              "unitsProduced": 43,
+              "downtimeHours": 1.74
+            }
+          ]
+        },
+        {
+          "date": 1748064617000,
+          "scrap": 30,
+          "scrapPercentageChange": 0.05,
+          "machines": [
+            {
+              "id": 3,
+              "unitsProduced": 30,
+              "downtimeHours": 3.19
+            },
+            {
+              "id": 13,
+              "unitsProduced": 36,
+              "downtimeHours": 2.48
+            },
+            {
+              "id": 23,
+              "unitsProduced": 38,
+              "downtimeHours": 2.25
+            }
+          ]
+        },
+        {
+          "date": 1748151017000,
+          "scrap": 38,
+          "scrapPercentageChange": 0.14,
+          "machines": [
+            {
+              "id": 3,
+              "unitsProduced": 27,
+              "downtimeHours": 1.62
+            },
+            {
+              "id": 13,
+              "unitsProduced": 36,
+              "downtimeHours": 3.05
+            },
+            {
+              "id": 23,
+              "unitsProduced": 45,
+              "downtimeHours": 2.23
+            }
+          ]
+        },
+        {
+          "date": 1748237417000,
+          "scrap": 23,
+          "scrapPercentageChange": 0.12,
+          "machines": [
+            {
+              "id": 3,
+              "unitsProduced": 26,
+              "downtimeHours": 2.56
+            },
+            {
+              "id": 13,
+              "unitsProduced": 28,
+              "downtimeHours": 2.44
+            },
+            {
+              "id": 23,
+              "unitsProduced": 27,
+              "downtimeHours": 1.83
+            }
+          ]
+        },
+        {
+          "date": 1748323817000,
+          "scrap": 22,
+          "scrapPercentageChange": 0.15,
+          "machines": [
+            {
+              "id": 3,
+              "unitsProduced": 35,
+              "downtimeHours": 2.58
+            },
+            {
+              "id": 13,
+              "unitsProduced": 34,
+              "downtimeHours": 1.67
+            },
+            {
+              "id": 23,
+              "unitsProduced": 43,
+              "downtimeHours": 2.9
+            }
+          ]
+        },
+        {
+          "date": 1748410217000,
+          "scrap": 29,
+          "scrapPercentageChange": 0.08,
+          "machines": [
+            {
+              "id": 3,
+              "unitsProduced": 36,
+              "downtimeHours": 2.07
+            },
+            {
+              "id": 13,
+              "unitsProduced": 42,
+              "downtimeHours": 2.79
+            },
+            {
+              "id": 23,
+              "unitsProduced": 34,
+              "downtimeHours": 2.98
+            }
+          ]
+        },
+        {
+          "date": 1748496617000,
+          "scrap": 27,
+          "scrapPercentageChange": 0.06,
+          "machines": [
+            {
+              "id": 3,
+              "unitsProduced": 35,
+              "downtimeHours": 2.25
+            },
+            {
+              "id": 13,
+              "unitsProduced": 29,
+              "downtimeHours": 1.9
+            },
+            {
+              "id": 23,
+              "unitsProduced": 32,
+              "downtimeHours": 1.89
+            }
+          ]
+        }
       ]
     },
     {
       "id": 4,
       "name": "Leuven site",
       "metrics": [
-        { "date": 1745991017000, "scrap": 25, "scrapPercentageChange": 0.10, "machines": [ { "id": 4, "unitsProduced": 30, "downtimeHours": 3.40 }, { "id": 14, "unitsProduced": 28, "downtimeHours": 3.75 }, { "id": 24, "unitsProduced": 32, "downtimeHours": 3.10 } ] },
-        { "date": 1746077417000, "scrap": 20, "scrapPercentageChange": 0.06, "machines": [ { "id": 4, "unitsProduced": 33, "downtimeHours": 2.95 }, { "id": 14, "unitsProduced": 31, "downtimeHours": 3.20 }, { "id": 24, "unitsProduced": 35, "downtimeHours": 2.80 } ] },
-        { "date": 1746163817000, "scrap": 18, "scrapPercentageChange": 0.09, "machines": [ { "id": 4, "unitsProduced": 31, "downtimeHours": 2.90 }, { "id": 14, "unitsProduced": 29, "downtimeHours": 3.05 }, { "id": 24, "unitsProduced": 33, "downtimeHours": 2.75 } ] },
-        { "date": 1746250217000, "scrap": 19, "scrapPercentageChange": 0.11, "machines": [ { "id": 4, "unitsProduced": 32, "downtimeHours": 2.85 }, { "id": 14, "unitsProduced": 30, "downtimeHours": 3.00 }, { "id": 24, "unitsProduced": 34, "downtimeHours": 2.70 } ] },
-        { "date": 1746336617000, "scrap": 21, "scrapPercentageChange": 0.13, "machines": [ { "id": 4, "unitsProduced": 34, "downtimeHours": 2.80 }, { "id": 14, "unitsProduced": 32, "downtimeHours": 2.95 }, { "id": 24, "unitsProduced": 36, "downtimeHours": 2.65 } ] },
-        { "date": 1746423017000, "scrap": 22, "scrapPercentageChange": 0.12, "machines": [ { "id": 4, "unitsProduced": 35, "downtimeHours": 2.75 }, { "id": 14, "unitsProduced": 33, "downtimeHours": 3.10 }, { "id": 24, "unitsProduced": 37, "downtimeHours": 2.60 } ] },
-        { "date": 1746509417000, "scrap": 23, "scrapPercentageChange": 0.14, "machines": [ { "id": 4, "unitsProduced": 36, "downtimeHours": 2.70 }, { "id": 14, "unitsProduced": 34, "downtimeHours": 3.15 }, { "id": 24, "unitsProduced": 38, "downtimeHours": 2.55 } ] }
+        {
+          "date": 1745991017000,
+          "scrap": 23,
+          "scrapPercentageChange": 0.16,
+          "machines": [
+            {
+              "id": 4,
+              "unitsProduced": 36,
+              "downtimeHours": 2.39
+            },
+            {
+              "id": 14,
+              "unitsProduced": 27,
+              "downtimeHours": 2.65
+            },
+            {
+              "id": 24,
+              "unitsProduced": 36,
+              "downtimeHours": 2.26
+            }
+          ]
+        },
+        {
+          "date": 1746077417000,
+          "scrap": 23,
+          "scrapPercentageChange": 0.12,
+          "machines": [
+            {
+              "id": 4,
+              "unitsProduced": 32,
+              "downtimeHours": 1.98
+            },
+            {
+              "id": 14,
+              "unitsProduced": 35,
+              "downtimeHours": 1.74
+            },
+            {
+              "id": 24,
+              "unitsProduced": 28,
+              "downtimeHours": 1.62
+            }
+          ]
+        },
+        {
+          "date": 1746163817000,
+          "scrap": 32,
+          "scrapPercentageChange": 0.12,
+          "machines": [
+            {
+              "id": 4,
+              "unitsProduced": 33,
+              "downtimeHours": 1.82
+            },
+            {
+              "id": 14,
+              "unitsProduced": 34,
+              "downtimeHours": 2.2
+            },
+            {
+              "id": 24,
+              "unitsProduced": 43,
+              "downtimeHours": 2.57
+            }
+          ]
+        },
+        {
+          "date": 1746250217000,
+          "scrap": 40,
+          "scrapPercentageChange": 0.16,
+          "machines": [
+            {
+              "id": 4,
+              "unitsProduced": 35,
+              "downtimeHours": 3.45
+            },
+            {
+              "id": 14,
+              "unitsProduced": 25,
+              "downtimeHours": 3.38
+            },
+            {
+              "id": 24,
+              "unitsProduced": 37,
+              "downtimeHours": 2.39
+            }
+          ]
+        },
+        {
+          "date": 1746336617000,
+          "scrap": 26,
+          "scrapPercentageChange": 0.14,
+          "machines": [
+            {
+              "id": 4,
+              "unitsProduced": 43,
+              "downtimeHours": 2.2
+            },
+            {
+              "id": 14,
+              "unitsProduced": 30,
+              "downtimeHours": 2.11
+            },
+            {
+              "id": 24,
+              "unitsProduced": 39,
+              "downtimeHours": 1.95
+            }
+          ]
+        },
+        {
+          "date": 1746423017000,
+          "scrap": 19,
+          "scrapPercentageChange": 0.08,
+          "machines": [
+            {
+              "id": 4,
+              "unitsProduced": 42,
+              "downtimeHours": 2.24
+            },
+            {
+              "id": 14,
+              "unitsProduced": 33,
+              "downtimeHours": 1.62
+            },
+            {
+              "id": 24,
+              "unitsProduced": 26,
+              "downtimeHours": 1.51
+            }
+          ]
+        },
+        {
+          "date": 1746509417000,
+          "scrap": 24,
+          "scrapPercentageChange": 0.06,
+          "machines": [
+            {
+              "id": 4,
+              "unitsProduced": 40,
+              "downtimeHours": 3.4
+            },
+            {
+              "id": 14,
+              "unitsProduced": 42,
+              "downtimeHours": 1.93
+            },
+            {
+              "id": 24,
+              "unitsProduced": 32,
+              "downtimeHours": 1.91
+            }
+          ]
+        },
+        {
+          "date": 1746595817000,
+          "scrap": 31,
+          "scrapPercentageChange": 0.17,
+          "machines": [
+            {
+              "id": 4,
+              "unitsProduced": 32,
+              "downtimeHours": 2.18
+            },
+            {
+              "id": 14,
+              "unitsProduced": 35,
+              "downtimeHours": 3.06
+            },
+            {
+              "id": 24,
+              "unitsProduced": 36,
+              "downtimeHours": 1.58
+            }
+          ]
+        },
+        {
+          "date": 1746682217000,
+          "scrap": 18,
+          "scrapPercentageChange": 0.07,
+          "machines": [
+            {
+              "id": 4,
+              "unitsProduced": 39,
+              "downtimeHours": 2.79
+            },
+            {
+              "id": 14,
+              "unitsProduced": 29,
+              "downtimeHours": 2.07
+            },
+            {
+              "id": 24,
+              "unitsProduced": 29,
+              "downtimeHours": 1.88
+            }
+          ]
+        },
+        {
+          "date": 1746768617000,
+          "scrap": 19,
+          "scrapPercentageChange": 0.16,
+          "machines": [
+            {
+              "id": 4,
+              "unitsProduced": 29,
+              "downtimeHours": 3.08
+            },
+            {
+              "id": 14,
+              "unitsProduced": 26,
+              "downtimeHours": 3.15
+            },
+            {
+              "id": 24,
+              "unitsProduced": 29,
+              "downtimeHours": 2.03
+            }
+          ]
+        },
+        {
+          "date": 1746855017000,
+          "scrap": 27,
+          "scrapPercentageChange": 0.12,
+          "machines": [
+            {
+              "id": 4,
+              "unitsProduced": 36,
+              "downtimeHours": 2.88
+            },
+            {
+              "id": 14,
+              "unitsProduced": 35,
+              "downtimeHours": 2.83
+            },
+            {
+              "id": 24,
+              "unitsProduced": 33,
+              "downtimeHours": 3.41
+            }
+          ]
+        },
+        {
+          "date": 1746941417000,
+          "scrap": 28,
+          "scrapPercentageChange": 0.06,
+          "machines": [
+            {
+              "id": 4,
+              "unitsProduced": 42,
+              "downtimeHours": 2.63
+            },
+            {
+              "id": 14,
+              "unitsProduced": 39,
+              "downtimeHours": 2.98
+            },
+            {
+              "id": 24,
+              "unitsProduced": 26,
+              "downtimeHours": 3.04
+            }
+          ]
+        },
+        {
+          "date": 1747027817000,
+          "scrap": 40,
+          "scrapPercentageChange": 0.07,
+          "machines": [
+            {
+              "id": 4,
+              "unitsProduced": 25,
+              "downtimeHours": 2.36
+            },
+            {
+              "id": 14,
+              "unitsProduced": 41,
+              "downtimeHours": 2.66
+            },
+            {
+              "id": 24,
+              "unitsProduced": 39,
+              "downtimeHours": 1.83
+            }
+          ]
+        },
+        {
+          "date": 1747114217000,
+          "scrap": 35,
+          "scrapPercentageChange": 0.12,
+          "machines": [
+            {
+              "id": 4,
+              "unitsProduced": 32,
+              "downtimeHours": 1.71
+            },
+            {
+              "id": 14,
+              "unitsProduced": 37,
+              "downtimeHours": 2.98
+            },
+            {
+              "id": 24,
+              "unitsProduced": 35,
+              "downtimeHours": 3.42
+            }
+          ]
+        },
+        {
+          "date": 1747200617000,
+          "scrap": 32,
+          "scrapPercentageChange": 0.16,
+          "machines": [
+            {
+              "id": 4,
+              "unitsProduced": 27,
+              "downtimeHours": 1.83
+            },
+            {
+              "id": 14,
+              "unitsProduced": 30,
+              "downtimeHours": 2.49
+            },
+            {
+              "id": 24,
+              "unitsProduced": 33,
+              "downtimeHours": 2.35
+            }
+          ]
+        },
+        {
+          "date": 1747287017000,
+          "scrap": 40,
+          "scrapPercentageChange": 0.09,
+          "machines": [
+            {
+              "id": 4,
+              "unitsProduced": 25,
+              "downtimeHours": 3.26
+            },
+            {
+              "id": 14,
+              "unitsProduced": 32,
+              "downtimeHours": 1.8
+            },
+            {
+              "id": 24,
+              "unitsProduced": 31,
+              "downtimeHours": 2.75
+            }
+          ]
+        },
+        {
+          "date": 1747373417000,
+          "scrap": 29,
+          "scrapPercentageChange": 0.14,
+          "machines": [
+            {
+              "id": 4,
+              "unitsProduced": 27,
+              "downtimeHours": 1.71
+            },
+            {
+              "id": 14,
+              "unitsProduced": 39,
+              "downtimeHours": 1.7
+            },
+            {
+              "id": 24,
+              "unitsProduced": 33,
+              "downtimeHours": 3.4
+            }
+          ]
+        },
+        {
+          "date": 1747459817000,
+          "scrap": 21,
+          "scrapPercentageChange": 0.15,
+          "machines": [
+            {
+              "id": 4,
+              "unitsProduced": 31,
+              "downtimeHours": 1.78
+            },
+            {
+              "id": 14,
+              "unitsProduced": 33,
+              "downtimeHours": 2.58
+            },
+            {
+              "id": 24,
+              "unitsProduced": 38,
+              "downtimeHours": 1.85
+            }
+          ]
+        },
+        {
+          "date": 1747546217000,
+          "scrap": 24,
+          "scrapPercentageChange": 0.13,
+          "machines": [
+            {
+              "id": 4,
+              "unitsProduced": 29,
+              "downtimeHours": 2.99
+            },
+            {
+              "id": 14,
+              "unitsProduced": 45,
+              "downtimeHours": 1.63
+            },
+            {
+              "id": 24,
+              "unitsProduced": 38,
+              "downtimeHours": 1.67
+            }
+          ]
+        },
+        {
+          "date": 1747632617000,
+          "scrap": 26,
+          "scrapPercentageChange": 0.07,
+          "machines": [
+            {
+              "id": 4,
+              "unitsProduced": 37,
+              "downtimeHours": 1.58
+            },
+            {
+              "id": 14,
+              "unitsProduced": 25,
+              "downtimeHours": 1.63
+            },
+            {
+              "id": 24,
+              "unitsProduced": 27,
+              "downtimeHours": 2.74
+            }
+          ]
+        },
+        {
+          "date": 1747719017000,
+          "scrap": 39,
+          "scrapPercentageChange": 0.13,
+          "machines": [
+            {
+              "id": 4,
+              "unitsProduced": 30,
+              "downtimeHours": 1.67
+            },
+            {
+              "id": 14,
+              "unitsProduced": 29,
+              "downtimeHours": 2.67
+            },
+            {
+              "id": 24,
+              "unitsProduced": 32,
+              "downtimeHours": 1.58
+            }
+          ]
+        },
+        {
+          "date": 1747805417000,
+          "scrap": 40,
+          "scrapPercentageChange": 0.06,
+          "machines": [
+            {
+              "id": 4,
+              "unitsProduced": 41,
+              "downtimeHours": 1.78
+            },
+            {
+              "id": 14,
+              "unitsProduced": 31,
+              "downtimeHours": 2.81
+            },
+            {
+              "id": 24,
+              "unitsProduced": 40,
+              "downtimeHours": 1.98
+            }
+          ]
+        },
+        {
+          "date": 1747891817000,
+          "scrap": 32,
+          "scrapPercentageChange": 0.13,
+          "machines": [
+            {
+              "id": 4,
+              "unitsProduced": 37,
+              "downtimeHours": 2.08
+            },
+            {
+              "id": 14,
+              "unitsProduced": 32,
+              "downtimeHours": 1.83
+            },
+            {
+              "id": 24,
+              "unitsProduced": 35,
+              "downtimeHours": 2.91
+            }
+          ]
+        },
+        {
+          "date": 1747978217000,
+          "scrap": 33,
+          "scrapPercentageChange": 0.12,
+          "machines": [
+            {
+              "id": 4,
+              "unitsProduced": 30,
+              "downtimeHours": 3.32
+            },
+            {
+              "id": 14,
+              "unitsProduced": 25,
+              "downtimeHours": 3.09
+            },
+            {
+              "id": 24,
+              "unitsProduced": 27,
+              "downtimeHours": 1.71
+            }
+          ]
+        },
+        {
+          "date": 1748064617000,
+          "scrap": 31,
+          "scrapPercentageChange": 0.08,
+          "machines": [
+            {
+              "id": 4,
+              "unitsProduced": 26,
+              "downtimeHours": 3.3
+            },
+            {
+              "id": 14,
+              "unitsProduced": 43,
+              "downtimeHours": 2.84
+            },
+            {
+              "id": 24,
+              "unitsProduced": 41,
+              "downtimeHours": 2.79
+            }
+          ]
+        },
+        {
+          "date": 1748151017000,
+          "scrap": 34,
+          "scrapPercentageChange": 0.15,
+          "machines": [
+            {
+              "id": 4,
+              "unitsProduced": 32,
+              "downtimeHours": 2.04
+            },
+            {
+              "id": 14,
+              "unitsProduced": 34,
+              "downtimeHours": 1.69
+            },
+            {
+              "id": 24,
+              "unitsProduced": 44,
+              "downtimeHours": 1.93
+            }
+          ]
+        },
+        {
+          "date": 1748237417000,
+          "scrap": 21,
+          "scrapPercentageChange": 0.16,
+          "machines": [
+            {
+              "id": 4,
+              "unitsProduced": 35,
+              "downtimeHours": 3.1
+            },
+            {
+              "id": 14,
+              "unitsProduced": 33,
+              "downtimeHours": 3.16
+            },
+            {
+              "id": 24,
+              "unitsProduced": 28,
+              "downtimeHours": 3.34
+            }
+          ]
+        },
+        {
+          "date": 1748323817000,
+          "scrap": 21,
+          "scrapPercentageChange": 0.14,
+          "machines": [
+            {
+              "id": 4,
+              "unitsProduced": 32,
+              "downtimeHours": 2.09
+            },
+            {
+              "id": 14,
+              "unitsProduced": 43,
+              "downtimeHours": 1.51
+            },
+            {
+              "id": 24,
+              "unitsProduced": 28,
+              "downtimeHours": 2.1
+            }
+          ]
+        },
+        {
+          "date": 1748410217000,
+          "scrap": 27,
+          "scrapPercentageChange": 0.16,
+          "machines": [
+            {
+              "id": 4,
+              "unitsProduced": 35,
+              "downtimeHours": 3.17
+            },
+            {
+              "id": 14,
+              "unitsProduced": 32,
+              "downtimeHours": 3.13
+            },
+            {
+              "id": 24,
+              "unitsProduced": 25,
+              "downtimeHours": 3.43
+            }
+          ]
+        },
+        {
+          "date": 1748496617000,
+          "scrap": 32,
+          "scrapPercentageChange": 0.17,
+          "machines": [
+            {
+              "id": 4,
+              "unitsProduced": 34,
+              "downtimeHours": 2.66
+            },
+            {
+              "id": 14,
+              "unitsProduced": 35,
+              "downtimeHours": 1.53
+            },
+            {
+              "id": 24,
+              "unitsProduced": 26,
+              "downtimeHours": 3.32
+            }
+          ]
+        }
       ]
     },
     {
       "id": 5,
       "name": "Namur site",
       "metrics": [
-        { "date": 1745991017000, "scrap": 28, "scrapPercentageChange": 0.11, "machines": [ { "id": 5, "unitsProduced": 39, "downtimeHours": 2.50 }, { "id": 15, "unitsProduced": 37, "downtimeHours": 2.95 }, { "id": 25, "unitsProduced": 41, "downtimeHours": 2.10 } ] },
-        { "date": 1746077417000, "scrap": 19, "scrapPercentageChange": 0.04, "machines": [ { "id": 5, "unitsProduced": 42, "downtimeHours": 1.85 }, { "id": 15, "unitsProduced": 40, "downtimeHours": 2.30 }, { "id": 25, "unitsProduced": 44, "downtimeHours": 1.65 } ] },
-        { "date": 1746163817000, "scrap": 33, "scrapPercentageChange": 0.16, "machines": [ { "id": 5, "unitsProduced": 37, "downtimeHours": 2.90 }, { "id": 15, "unitsProduced": 35, "downtimeHours": 3.25 }, { "id": 25, "unitsProduced": 39, "downtimeHours": 2.45 } ] },
-        { "date": 1746250217000, "scrap": 30, "scrapPercentageChange": 0.12, "machines": [ { "id": 5, "unitsProduced": 38, "downtimeHours": 2.80 }, { "id": 15, "unitsProduced": 36, "downtimeHours": 3.10 }, { "id": 25, "unitsProduced": 40, "downtimeHours": 2.50 } ] },
-        { "date": 1746336617000, "scrap": 31, "scrapPercentageChange": 0.15, "machines": [ { "id": 5, "unitsProduced": 39, "downtimeHours": 2.70 }, { "id": 15, "unitsProduced": 37, "downtimeHours": 3.00 }, { "id": 25, "unitsProduced": 41, "downtimeHours": 2.40 } ] },
-        { "date": 1746423017000, "scrap": 32, "scrapPercentageChange": 0.14, "machines": [ { "id": 5, "unitsProduced": 40, "downtimeHours": 2.60 }, { "id": 15, "unitsProduced": 38, "downtimeHours": 2.95 }, { "id": 25, "unitsProduced": 42, "downtimeHours": 2.35 } ] },
-        { "date": 1746509417000, "scrap": 29, "scrapPercentageChange": 0.10, "machines": [ { "id": 5, "unitsProduced": 37, "downtimeHours": 2.95 }, { "id": 15, "unitsProduced": 35, "downtimeHours": 3.15 }, { "id": 25, "unitsProduced": 39, "downtimeHours": 2.55 } ] }
+        {
+          "date": 1745991017000,
+          "scrap": 25,
+          "scrapPercentageChange": 0.1,
+          "machines": [
+            {
+              "id": 5,
+              "unitsProduced": 28,
+              "downtimeHours": 3.02
+            },
+            {
+              "id": 15,
+              "unitsProduced": 40,
+              "downtimeHours": 2.62
+            },
+            {
+              "id": 25,
+              "unitsProduced": 35,
+              "downtimeHours": 2.65
+            }
+          ]
+        },
+        {
+          "date": 1746077417000,
+          "scrap": 38,
+          "scrapPercentageChange": 0.07,
+          "machines": [
+            {
+              "id": 5,
+              "unitsProduced": 29,
+              "downtimeHours": 2.66
+            },
+            {
+              "id": 15,
+              "unitsProduced": 32,
+              "downtimeHours": 1.67
+            },
+            {
+              "id": 25,
+              "unitsProduced": 28,
+              "downtimeHours": 3.23
+            }
+          ]
+        },
+        {
+          "date": 1746163817000,
+          "scrap": 28,
+          "scrapPercentageChange": 0.08,
+          "machines": [
+            {
+              "id": 5,
+              "unitsProduced": 27,
+              "downtimeHours": 3.19
+            },
+            {
+              "id": 15,
+              "unitsProduced": 31,
+              "downtimeHours": 1.8
+            },
+            {
+              "id": 25,
+              "unitsProduced": 29,
+              "downtimeHours": 2.7
+            }
+          ]
+        },
+        {
+          "date": 1746250217000,
+          "scrap": 32,
+          "scrapPercentageChange": 0.11,
+          "machines": [
+            {
+              "id": 5,
+              "unitsProduced": 45,
+              "downtimeHours": 3.38
+            },
+            {
+              "id": 15,
+              "unitsProduced": 29,
+              "downtimeHours": 2.06
+            },
+            {
+              "id": 25,
+              "unitsProduced": 31,
+              "downtimeHours": 2.56
+            }
+          ]
+        },
+        {
+          "date": 1746336617000,
+          "scrap": 40,
+          "scrapPercentageChange": 0.14,
+          "machines": [
+            {
+              "id": 5,
+              "unitsProduced": 43,
+              "downtimeHours": 3.25
+            },
+            {
+              "id": 15,
+              "unitsProduced": 38,
+              "downtimeHours": 2.5
+            },
+            {
+              "id": 25,
+              "unitsProduced": 39,
+              "downtimeHours": 2.2
+            }
+          ]
+        },
+        {
+          "date": 1746423017000,
+          "scrap": 32,
+          "scrapPercentageChange": 0.06,
+          "machines": [
+            {
+              "id": 5,
+              "unitsProduced": 27,
+              "downtimeHours": 1.78
+            },
+            {
+              "id": 15,
+              "unitsProduced": 44,
+              "downtimeHours": 2.07
+            },
+            {
+              "id": 25,
+              "unitsProduced": 38,
+              "downtimeHours": 2.75
+            }
+          ]
+        },
+        {
+          "date": 1746509417000,
+          "scrap": 36,
+          "scrapPercentageChange": 0.16,
+          "machines": [
+            {
+              "id": 5,
+              "unitsProduced": 37,
+              "downtimeHours": 2.35
+            },
+            {
+              "id": 15,
+              "unitsProduced": 43,
+              "downtimeHours": 2.41
+            },
+            {
+              "id": 25,
+              "unitsProduced": 39,
+              "downtimeHours": 2.19
+            }
+          ]
+        },
+        {
+          "date": 1746595817000,
+          "scrap": 30,
+          "scrapPercentageChange": 0.07,
+          "machines": [
+            {
+              "id": 5,
+              "unitsProduced": 30,
+              "downtimeHours": 3.24
+            },
+            {
+              "id": 15,
+              "unitsProduced": 38,
+              "downtimeHours": 1.96
+            },
+            {
+              "id": 25,
+              "unitsProduced": 43,
+              "downtimeHours": 1.77
+            }
+          ]
+        },
+        {
+          "date": 1746682217000,
+          "scrap": 33,
+          "scrapPercentageChange": 0.12,
+          "machines": [
+            {
+              "id": 5,
+              "unitsProduced": 43,
+              "downtimeHours": 2.56
+            },
+            {
+              "id": 15,
+              "unitsProduced": 27,
+              "downtimeHours": 2.39
+            },
+            {
+              "id": 25,
+              "unitsProduced": 33,
+              "downtimeHours": 1.89
+            }
+          ]
+        },
+        {
+          "date": 1746768617000,
+          "scrap": 26,
+          "scrapPercentageChange": 0.15,
+          "machines": [
+            {
+              "id": 5,
+              "unitsProduced": 45,
+              "downtimeHours": 3.43
+            },
+            {
+              "id": 15,
+              "unitsProduced": 30,
+              "downtimeHours": 2.6
+            },
+            {
+              "id": 25,
+              "unitsProduced": 45,
+              "downtimeHours": 3.22
+            }
+          ]
+        },
+        {
+          "date": 1746855017000,
+          "scrap": 23,
+          "scrapPercentageChange": 0.15,
+          "machines": [
+            {
+              "id": 5,
+              "unitsProduced": 35,
+              "downtimeHours": 1.63
+            },
+            {
+              "id": 15,
+              "unitsProduced": 41,
+              "downtimeHours": 1.56
+            },
+            {
+              "id": 25,
+              "unitsProduced": 42,
+              "downtimeHours": 3.01
+            }
+          ]
+        },
+        {
+          "date": 1746941417000,
+          "scrap": 25,
+          "scrapPercentageChange": 0.16,
+          "machines": [
+            {
+              "id": 5,
+              "unitsProduced": 44,
+              "downtimeHours": 3.38
+            },
+            {
+              "id": 15,
+              "unitsProduced": 40,
+              "downtimeHours": 2.46
+            },
+            {
+              "id": 25,
+              "unitsProduced": 36,
+              "downtimeHours": 1.64
+            }
+          ]
+        },
+        {
+          "date": 1747027817000,
+          "scrap": 20,
+          "scrapPercentageChange": 0.11,
+          "machines": [
+            {
+              "id": 5,
+              "unitsProduced": 29,
+              "downtimeHours": 2.18
+            },
+            {
+              "id": 15,
+              "unitsProduced": 29,
+              "downtimeHours": 1.7
+            },
+            {
+              "id": 25,
+              "unitsProduced": 40,
+              "downtimeHours": 1.87
+            }
+          ]
+        },
+        {
+          "date": 1747114217000,
+          "scrap": 34,
+          "scrapPercentageChange": 0.07,
+          "machines": [
+            {
+              "id": 5,
+              "unitsProduced": 32,
+              "downtimeHours": 2.2
+            },
+            {
+              "id": 15,
+              "unitsProduced": 29,
+              "downtimeHours": 2.2
+            },
+            {
+              "id": 25,
+              "unitsProduced": 33,
+              "downtimeHours": 2.75
+            }
+          ]
+        },
+        {
+          "date": 1747200617000,
+          "scrap": 40,
+          "scrapPercentageChange": 0.11,
+          "machines": [
+            {
+              "id": 5,
+              "unitsProduced": 44,
+              "downtimeHours": 3.26
+            },
+            {
+              "id": 15,
+              "unitsProduced": 25,
+              "downtimeHours": 1.98
+            },
+            {
+              "id": 25,
+              "unitsProduced": 41,
+              "downtimeHours": 3.38
+            }
+          ]
+        },
+        {
+          "date": 1747287017000,
+          "scrap": 40,
+          "scrapPercentageChange": 0.07,
+          "machines": [
+            {
+              "id": 5,
+              "unitsProduced": 31,
+              "downtimeHours": 2.34
+            },
+            {
+              "id": 15,
+              "unitsProduced": 28,
+              "downtimeHours": 1.84
+            },
+            {
+              "id": 25,
+              "unitsProduced": 42,
+              "downtimeHours": 3.26
+            }
+          ]
+        },
+        {
+          "date": 1747373417000,
+          "scrap": 24,
+          "scrapPercentageChange": 0.09,
+          "machines": [
+            {
+              "id": 5,
+              "unitsProduced": 29,
+              "downtimeHours": 2.6
+            },
+            {
+              "id": 15,
+              "unitsProduced": 25,
+              "downtimeHours": 2.94
+            },
+            {
+              "id": 25,
+              "unitsProduced": 35,
+              "downtimeHours": 1.76
+            }
+          ]
+        },
+        {
+          "date": 1747459817000,
+          "scrap": 20,
+          "scrapPercentageChange": 0.1,
+          "machines": [
+            {
+              "id": 5,
+              "unitsProduced": 29,
+              "downtimeHours": 2.9
+            },
+            {
+              "id": 15,
+              "unitsProduced": 38,
+              "downtimeHours": 3.06
+            },
+            {
+              "id": 25,
+              "unitsProduced": 33,
+              "downtimeHours": 2.31
+            }
+          ]
+        },
+        {
+          "date": 1747546217000,
+          "scrap": 24,
+          "scrapPercentageChange": 0.1,
+          "machines": [
+            {
+              "id": 5,
+              "unitsProduced": 45,
+              "downtimeHours": 1.88
+            },
+            {
+              "id": 15,
+              "unitsProduced": 25,
+              "downtimeHours": 2.58
+            },
+            {
+              "id": 25,
+              "unitsProduced": 25,
+              "downtimeHours": 3.13
+            }
+          ]
+        },
+        {
+          "date": 1747632617000,
+          "scrap": 21,
+          "scrapPercentageChange": 0.1,
+          "machines": [
+            {
+              "id": 5,
+              "unitsProduced": 28,
+              "downtimeHours": 2.54
+            },
+            {
+              "id": 15,
+              "unitsProduced": 27,
+              "downtimeHours": 3.16
+            },
+            {
+              "id": 25,
+              "unitsProduced": 27,
+              "downtimeHours": 2.35
+            }
+          ]
+        },
+        {
+          "date": 1747719017000,
+          "scrap": 35,
+          "scrapPercentageChange": 0.12,
+          "machines": [
+            {
+              "id": 5,
+              "unitsProduced": 31,
+              "downtimeHours": 1.64
+            },
+            {
+              "id": 15,
+              "unitsProduced": 38,
+              "downtimeHours": 2.85
+            },
+            {
+              "id": 25,
+              "unitsProduced": 37,
+              "downtimeHours": 2.85
+            }
+          ]
+        },
+        {
+          "date": 1747805417000,
+          "scrap": 32,
+          "scrapPercentageChange": 0.09,
+          "machines": [
+            {
+              "id": 5,
+              "unitsProduced": 31,
+              "downtimeHours": 2.27
+            },
+            {
+              "id": 15,
+              "unitsProduced": 38,
+              "downtimeHours": 2.87
+            },
+            {
+              "id": 25,
+              "unitsProduced": 39,
+              "downtimeHours": 1.53
+            }
+          ]
+        },
+        {
+          "date": 1747891817000,
+          "scrap": 32,
+          "scrapPercentageChange": 0.06,
+          "machines": [
+            {
+              "id": 5,
+              "unitsProduced": 34,
+              "downtimeHours": 1.97
+            },
+            {
+              "id": 15,
+              "unitsProduced": 34,
+              "downtimeHours": 1.82
+            },
+            {
+              "id": 25,
+              "unitsProduced": 39,
+              "downtimeHours": 2.22
+            }
+          ]
+        },
+        {
+          "date": 1747978217000,
+          "scrap": 23,
+          "scrapPercentageChange": 0.15,
+          "machines": [
+            {
+              "id": 5,
+              "unitsProduced": 26,
+              "downtimeHours": 2.54
+            },
+            {
+              "id": 15,
+              "unitsProduced": 30,
+              "downtimeHours": 2.86
+            },
+            {
+              "id": 25,
+              "unitsProduced": 35,
+              "downtimeHours": 2.39
+            }
+          ]
+        },
+        {
+          "date": 1748064617000,
+          "scrap": 23,
+          "scrapPercentageChange": 0.16,
+          "machines": [
+            {
+              "id": 5,
+              "unitsProduced": 26,
+              "downtimeHours": 3.19
+            },
+            {
+              "id": 15,
+              "unitsProduced": 33,
+              "downtimeHours": 2.8
+            },
+            {
+              "id": 25,
+              "unitsProduced": 34,
+              "downtimeHours": 1.5
+            }
+          ]
+        },
+        {
+          "date": 1748151017000,
+          "scrap": 37,
+          "scrapPercentageChange": 0.13,
+          "machines": [
+            {
+              "id": 5,
+              "unitsProduced": 30,
+              "downtimeHours": 1.75
+            },
+            {
+              "id": 15,
+              "unitsProduced": 25,
+              "downtimeHours": 3.2
+            },
+            {
+              "id": 25,
+              "unitsProduced": 41,
+              "downtimeHours": 3.12
+            }
+          ]
+        },
+        {
+          "date": 1748237417000,
+          "scrap": 33,
+          "scrapPercentageChange": 0.16,
+          "machines": [
+            {
+              "id": 5,
+              "unitsProduced": 34,
+              "downtimeHours": 2.52
+            },
+            {
+              "id": 15,
+              "unitsProduced": 32,
+              "downtimeHours": 1.8
+            },
+            {
+              "id": 25,
+              "unitsProduced": 44,
+              "downtimeHours": 1.7
+            }
+          ]
+        },
+        {
+          "date": 1748323817000,
+          "scrap": 25,
+          "scrapPercentageChange": 0.08,
+          "machines": [
+            {
+              "id": 5,
+              "unitsProduced": 29,
+              "downtimeHours": 2.25
+            },
+            {
+              "id": 15,
+              "unitsProduced": 40,
+              "downtimeHours": 1.82
+            },
+            {
+              "id": 25,
+              "unitsProduced": 42,
+              "downtimeHours": 2.36
+            }
+          ]
+        },
+        {
+          "date": 1748410217000,
+          "scrap": 26,
+          "scrapPercentageChange": 0.13,
+          "machines": [
+            {
+              "id": 5,
+              "unitsProduced": 45,
+              "downtimeHours": 3.33
+            },
+            {
+              "id": 15,
+              "unitsProduced": 44,
+              "downtimeHours": 1.59
+            },
+            {
+              "id": 25,
+              "unitsProduced": 34,
+              "downtimeHours": 2.83
+            }
+          ]
+        },
+        {
+          "date": 1748496617000,
+          "scrap": 28,
+          "scrapPercentageChange": 0.09,
+          "machines": [
+            {
+              "id": 5,
+              "unitsProduced": 34,
+              "downtimeHours": 2.95
+            },
+            {
+              "id": 15,
+              "unitsProduced": 37,
+              "downtimeHours": 2.16
+            },
+            {
+              "id": 25,
+              "unitsProduced": 31,
+              "downtimeHours": 1.5
+            }
+          ]
+        }
       ]
     },
     {
       "id": 6,
       "name": "Site 6",
       "metrics": [
-        { "date": 1745991017000, "scrap": 21, "scrapPercentageChange": 0.09, "machines": [ { "id": 6, "unitsProduced": 31, "downtimeHours": 2.1 }, { "id": 16, "unitsProduced": 29, "downtimeHours": 2.6 }, { "id": 26, "unitsProduced": 33, "downtimeHours": 1.9 } ] },
-        { "date": 1746077417000, "scrap": 24, "scrapPercentageChange": 0.07, "machines": [ { "id": 6, "unitsProduced": 34, "downtimeHours": 1.8 }, { "id": 16, "unitsProduced": 32, "downtimeHours": 2.3 }, { "id": 26, "unitsProduced": 36, "downtimeHours": 1.7 } ] },
-        { "date": 1746163817000, "scrap": 26, "scrapPercentageChange": 0.11, "machines": [ { "id": 6, "unitsProduced": 35, "downtimeHours": 2.2 }, { "id": 16, "unitsProduced": 33, "downtimeHours": 2.4 }, { "id": 26, "unitsProduced": 38, "downtimeHours": 1.8 } ] },
-        { "date": 1746250217000, "scrap": 23, "scrapPercentageChange": 0.10, "machines": [ { "id": 6, "unitsProduced": 33, "downtimeHours": 2.0 }, { "id": 16, "unitsProduced": 31, "downtimeHours": 2.5 }, { "id": 26, "unitsProduced": 35, "downtimeHours": 1.9 } ] },
-        { "date": 1746336617000, "scrap": 25, "scrapPercentageChange": 0.13, "machines": [ { "id": 6, "unitsProduced": 36, "downtimeHours": 1.9 }, { "id": 16, "unitsProduced": 34, "downtimeHours": 2.3 }, { "id": 26, "unitsProduced": 38, "downtimeHours": 1.6 } ] },
-        { "date": 1746423017000, "scrap": 27, "scrapPercentageChange": 0.12, "machines": [ { "id": 6, "unitsProduced": 37, "downtimeHours": 1.8 }, { "id": 16, "unitsProduced": 35, "downtimeHours": 2.2 }, { "id": 26, "unitsProduced": 39, "downtimeHours": 1.5 } ] },
-        { "date": 1746509417000, "scrap": 28, "scrapPercentageChange": 0.14, "machines": [ { "id": 6, "unitsProduced": 38, "downtimeHours": 1.7 }, { "id": 16, "unitsProduced": 36, "downtimeHours": 2.1 }, { "id": 26, "unitsProduced": 40, "downtimeHours": 1.4 } ] }
+        {
+          "date": 1745991017000,
+          "scrap": 34,
+          "scrapPercentageChange": 0.09,
+          "machines": [
+            {
+              "id": 6,
+              "unitsProduced": 44,
+              "downtimeHours": 2.16
+            },
+            {
+              "id": 16,
+              "unitsProduced": 26,
+              "downtimeHours": 1.53
+            },
+            {
+              "id": 26,
+              "unitsProduced": 37,
+              "downtimeHours": 2.72
+            }
+          ]
+        },
+        {
+          "date": 1746077417000,
+          "scrap": 28,
+          "scrapPercentageChange": 0.16,
+          "machines": [
+            {
+              "id": 6,
+              "unitsProduced": 40,
+              "downtimeHours": 3.35
+            },
+            {
+              "id": 16,
+              "unitsProduced": 37,
+              "downtimeHours": 2.34
+            },
+            {
+              "id": 26,
+              "unitsProduced": 43,
+              "downtimeHours": 2.4
+            }
+          ]
+        },
+        {
+          "date": 1746163817000,
+          "scrap": 33,
+          "scrapPercentageChange": 0.16,
+          "machines": [
+            {
+              "id": 6,
+              "unitsProduced": 26,
+              "downtimeHours": 1.94
+            },
+            {
+              "id": 16,
+              "unitsProduced": 28,
+              "downtimeHours": 3.09
+            },
+            {
+              "id": 26,
+              "unitsProduced": 28,
+              "downtimeHours": 2.76
+            }
+          ]
+        },
+        {
+          "date": 1746250217000,
+          "scrap": 22,
+          "scrapPercentageChange": 0.17,
+          "machines": [
+            {
+              "id": 6,
+              "unitsProduced": 27,
+              "downtimeHours": 2.32
+            },
+            {
+              "id": 16,
+              "unitsProduced": 26,
+              "downtimeHours": 3.2
+            },
+            {
+              "id": 26,
+              "unitsProduced": 30,
+              "downtimeHours": 3.13
+            }
+          ]
+        },
+        {
+          "date": 1746336617000,
+          "scrap": 30,
+          "scrapPercentageChange": 0.09,
+          "machines": [
+            {
+              "id": 6,
+              "unitsProduced": 29,
+              "downtimeHours": 3.31
+            },
+            {
+              "id": 16,
+              "unitsProduced": 31,
+              "downtimeHours": 2.68
+            },
+            {
+              "id": 26,
+              "unitsProduced": 28,
+              "downtimeHours": 2.17
+            }
+          ]
+        },
+        {
+          "date": 1746423017000,
+          "scrap": 21,
+          "scrapPercentageChange": 0.16,
+          "machines": [
+            {
+              "id": 6,
+              "unitsProduced": 27,
+              "downtimeHours": 1.93
+            },
+            {
+              "id": 16,
+              "unitsProduced": 33,
+              "downtimeHours": 2.8
+            },
+            {
+              "id": 26,
+              "unitsProduced": 39,
+              "downtimeHours": 2.35
+            }
+          ]
+        },
+        {
+          "date": 1746509417000,
+          "scrap": 39,
+          "scrapPercentageChange": 0.06,
+          "machines": [
+            {
+              "id": 6,
+              "unitsProduced": 40,
+              "downtimeHours": 2.53
+            },
+            {
+              "id": 16,
+              "unitsProduced": 25,
+              "downtimeHours": 2.19
+            },
+            {
+              "id": 26,
+              "unitsProduced": 38,
+              "downtimeHours": 1.57
+            }
+          ]
+        },
+        {
+          "date": 1746595817000,
+          "scrap": 40,
+          "scrapPercentageChange": 0.17,
+          "machines": [
+            {
+              "id": 6,
+              "unitsProduced": 27,
+              "downtimeHours": 2.99
+            },
+            {
+              "id": 16,
+              "unitsProduced": 25,
+              "downtimeHours": 2.09
+            },
+            {
+              "id": 26,
+              "unitsProduced": 34,
+              "downtimeHours": 2.68
+            }
+          ]
+        },
+        {
+          "date": 1746682217000,
+          "scrap": 32,
+          "scrapPercentageChange": 0.16,
+          "machines": [
+            {
+              "id": 6,
+              "unitsProduced": 37,
+              "downtimeHours": 2.53
+            },
+            {
+              "id": 16,
+              "unitsProduced": 34,
+              "downtimeHours": 2.43
+            },
+            {
+              "id": 26,
+              "unitsProduced": 29,
+              "downtimeHours": 3.2
+            }
+          ]
+        },
+        {
+          "date": 1746768617000,
+          "scrap": 22,
+          "scrapPercentageChange": 0.17,
+          "machines": [
+            {
+              "id": 6,
+              "unitsProduced": 32,
+              "downtimeHours": 1.59
+            },
+            {
+              "id": 16,
+              "unitsProduced": 44,
+              "downtimeHours": 2.65
+            },
+            {
+              "id": 26,
+              "unitsProduced": 31,
+              "downtimeHours": 2.86
+            }
+          ]
+        },
+        {
+          "date": 1746855017000,
+          "scrap": 23,
+          "scrapPercentageChange": 0.12,
+          "machines": [
+            {
+              "id": 6,
+              "unitsProduced": 35,
+              "downtimeHours": 2.03
+            },
+            {
+              "id": 16,
+              "unitsProduced": 32,
+              "downtimeHours": 2.77
+            },
+            {
+              "id": 26,
+              "unitsProduced": 44,
+              "downtimeHours": 2.07
+            }
+          ]
+        },
+        {
+          "date": 1746941417000,
+          "scrap": 29,
+          "scrapPercentageChange": 0.13,
+          "machines": [
+            {
+              "id": 6,
+              "unitsProduced": 34,
+              "downtimeHours": 2.52
+            },
+            {
+              "id": 16,
+              "unitsProduced": 35,
+              "downtimeHours": 3.14
+            },
+            {
+              "id": 26,
+              "unitsProduced": 40,
+              "downtimeHours": 2.53
+            }
+          ]
+        },
+        {
+          "date": 1747027817000,
+          "scrap": 39,
+          "scrapPercentageChange": 0.07,
+          "machines": [
+            {
+              "id": 6,
+              "unitsProduced": 43,
+              "downtimeHours": 3.19
+            },
+            {
+              "id": 16,
+              "unitsProduced": 28,
+              "downtimeHours": 2.02
+            },
+            {
+              "id": 26,
+              "unitsProduced": 34,
+              "downtimeHours": 2.05
+            }
+          ]
+        },
+        {
+          "date": 1747114217000,
+          "scrap": 36,
+          "scrapPercentageChange": 0.15,
+          "machines": [
+            {
+              "id": 6,
+              "unitsProduced": 29,
+              "downtimeHours": 2.36
+            },
+            {
+              "id": 16,
+              "unitsProduced": 27,
+              "downtimeHours": 2.45
+            },
+            {
+              "id": 26,
+              "unitsProduced": 28,
+              "downtimeHours": 3.14
+            }
+          ]
+        },
+        {
+          "date": 1747200617000,
+          "scrap": 30,
+          "scrapPercentageChange": 0.11,
+          "machines": [
+            {
+              "id": 6,
+              "unitsProduced": 43,
+              "downtimeHours": 1.81
+            },
+            {
+              "id": 16,
+              "unitsProduced": 38,
+              "downtimeHours": 2.84
+            },
+            {
+              "id": 26,
+              "unitsProduced": 44,
+              "downtimeHours": 2.39
+            }
+          ]
+        },
+        {
+          "date": 1747287017000,
+          "scrap": 37,
+          "scrapPercentageChange": 0.15,
+          "machines": [
+            {
+              "id": 6,
+              "unitsProduced": 29,
+              "downtimeHours": 3.01
+            },
+            {
+              "id": 16,
+              "unitsProduced": 41,
+              "downtimeHours": 1.51
+            },
+            {
+              "id": 26,
+              "unitsProduced": 26,
+              "downtimeHours": 2.02
+            }
+          ]
+        },
+        {
+          "date": 1747373417000,
+          "scrap": 28,
+          "scrapPercentageChange": 0.05,
+          "machines": [
+            {
+              "id": 6,
+              "unitsProduced": 45,
+              "downtimeHours": 3.11
+            },
+            {
+              "id": 16,
+              "unitsProduced": 42,
+              "downtimeHours": 2.75
+            },
+            {
+              "id": 26,
+              "unitsProduced": 42,
+              "downtimeHours": 1.83
+            }
+          ]
+        },
+        {
+          "date": 1747459817000,
+          "scrap": 28,
+          "scrapPercentageChange": 0.12,
+          "machines": [
+            {
+              "id": 6,
+              "unitsProduced": 34,
+              "downtimeHours": 2.27
+            },
+            {
+              "id": 16,
+              "unitsProduced": 28,
+              "downtimeHours": 1.78
+            },
+            {
+              "id": 26,
+              "unitsProduced": 40,
+              "downtimeHours": 1.92
+            }
+          ]
+        },
+        {
+          "date": 1747546217000,
+          "scrap": 35,
+          "scrapPercentageChange": 0.07,
+          "machines": [
+            {
+              "id": 6,
+              "unitsProduced": 25,
+              "downtimeHours": 2.41
+            },
+            {
+              "id": 16,
+              "unitsProduced": 32,
+              "downtimeHours": 2.78
+            },
+            {
+              "id": 26,
+              "unitsProduced": 35,
+              "downtimeHours": 1.62
+            }
+          ]
+        },
+        {
+          "date": 1747632617000,
+          "scrap": 36,
+          "scrapPercentageChange": 0.13,
+          "machines": [
+            {
+              "id": 6,
+              "unitsProduced": 43,
+              "downtimeHours": 3.05
+            },
+            {
+              "id": 16,
+              "unitsProduced": 27,
+              "downtimeHours": 2.89
+            },
+            {
+              "id": 26,
+              "unitsProduced": 29,
+              "downtimeHours": 2.58
+            }
+          ]
+        },
+        {
+          "date": 1747719017000,
+          "scrap": 25,
+          "scrapPercentageChange": 0.12,
+          "machines": [
+            {
+              "id": 6,
+              "unitsProduced": 26,
+              "downtimeHours": 2.42
+            },
+            {
+              "id": 16,
+              "unitsProduced": 34,
+              "downtimeHours": 2.93
+            },
+            {
+              "id": 26,
+              "unitsProduced": 28,
+              "downtimeHours": 2.36
+            }
+          ]
+        },
+        {
+          "date": 1747805417000,
+          "scrap": 18,
+          "scrapPercentageChange": 0.08,
+          "machines": [
+            {
+              "id": 6,
+              "unitsProduced": 35,
+              "downtimeHours": 3.44
+            },
+            {
+              "id": 16,
+              "unitsProduced": 27,
+              "downtimeHours": 2.47
+            },
+            {
+              "id": 26,
+              "unitsProduced": 41,
+              "downtimeHours": 2.42
+            }
+          ]
+        },
+        {
+          "date": 1747891817000,
+          "scrap": 38,
+          "scrapPercentageChange": 0.12,
+          "machines": [
+            {
+              "id": 6,
+              "unitsProduced": 28,
+              "downtimeHours": 2.57
+            },
+            {
+              "id": 16,
+              "unitsProduced": 37,
+              "downtimeHours": 2.63
+            },
+            {
+              "id": 26,
+              "unitsProduced": 26,
+              "downtimeHours": 1.8
+            }
+          ]
+        },
+        {
+          "date": 1747978217000,
+          "scrap": 26,
+          "scrapPercentageChange": 0.17,
+          "machines": [
+            {
+              "id": 6,
+              "unitsProduced": 27,
+              "downtimeHours": 3.25
+            },
+            {
+              "id": 16,
+              "unitsProduced": 38,
+              "downtimeHours": 2.12
+            },
+            {
+              "id": 26,
+              "unitsProduced": 41,
+              "downtimeHours": 2.27
+            }
+          ]
+        },
+        {
+          "date": 1748064617000,
+          "scrap": 19,
+          "scrapPercentageChange": 0.16,
+          "machines": [
+            {
+              "id": 6,
+              "unitsProduced": 35,
+              "downtimeHours": 1.68
+            },
+            {
+              "id": 16,
+              "unitsProduced": 25,
+              "downtimeHours": 3.31
+            },
+            {
+              "id": 26,
+              "unitsProduced": 27,
+              "downtimeHours": 1.95
+            }
+          ]
+        },
+        {
+          "date": 1748151017000,
+          "scrap": 28,
+          "scrapPercentageChange": 0.16,
+          "machines": [
+            {
+              "id": 6,
+              "unitsProduced": 25,
+              "downtimeHours": 1.9
+            },
+            {
+              "id": 16,
+              "unitsProduced": 27,
+              "downtimeHours": 2.73
+            },
+            {
+              "id": 26,
+              "unitsProduced": 27,
+              "downtimeHours": 2.0
+            }
+          ]
+        },
+        {
+          "date": 1748237417000,
+          "scrap": 25,
+          "scrapPercentageChange": 0.09,
+          "machines": [
+            {
+              "id": 6,
+              "unitsProduced": 32,
+              "downtimeHours": 1.83
+            },
+            {
+              "id": 16,
+              "unitsProduced": 39,
+              "downtimeHours": 3.1
+            },
+            {
+              "id": 26,
+              "unitsProduced": 45,
+              "downtimeHours": 1.6
+            }
+          ]
+        },
+        {
+          "date": 1748323817000,
+          "scrap": 27,
+          "scrapPercentageChange": 0.07,
+          "machines": [
+            {
+              "id": 6,
+              "unitsProduced": 33,
+              "downtimeHours": 3.08
+            },
+            {
+              "id": 16,
+              "unitsProduced": 31,
+              "downtimeHours": 1.54
+            },
+            {
+              "id": 26,
+              "unitsProduced": 36,
+              "downtimeHours": 2.14
+            }
+          ]
+        },
+        {
+          "date": 1748410217000,
+          "scrap": 25,
+          "scrapPercentageChange": 0.12,
+          "machines": [
+            {
+              "id": 6,
+              "unitsProduced": 34,
+              "downtimeHours": 2.83
+            },
+            {
+              "id": 16,
+              "unitsProduced": 32,
+              "downtimeHours": 3.13
+            },
+            {
+              "id": 26,
+              "unitsProduced": 29,
+              "downtimeHours": 1.72
+            }
+          ]
+        },
+        {
+          "date": 1748496617000,
+          "scrap": 19,
+          "scrapPercentageChange": 0.06,
+          "machines": [
+            {
+              "id": 6,
+              "unitsProduced": 27,
+              "downtimeHours": 2.42
+            },
+            {
+              "id": 16,
+              "unitsProduced": 31,
+              "downtimeHours": 3.3
+            },
+            {
+              "id": 26,
+              "unitsProduced": 37,
+              "downtimeHours": 2.88
+            }
+          ]
+        }
       ]
     },
     {
       "id": 7,
       "name": "Site 7",
       "metrics": [
-        { "date": 1745991017000, "scrap": 23, "scrapPercentageChange": 0.08, "machines": [ { "id": 7, "unitsProduced": 32, "downtimeHours": 1.9 }, { "id": 17, "unitsProduced": 30, "downtimeHours": 2.5 }, { "id": 27, "unitsProduced": 34, "downtimeHours": 1.6 } ] },
-        { "date": 1746077417000, "scrap": 28, "scrapPercentageChange": 0.10, "machines": [ { "id": 7, "unitsProduced": 36, "downtimeHours": 1.7 }, { "id": 17, "unitsProduced": 34, "downtimeHours": 2.1 }, { "id": 27, "unitsProduced": 38, "downtimeHours": 1.4 } ] },
-        { "date": 1746163817000, "scrap": 27, "scrapPercentageChange": 0.06, "machines": [ { "id": 7, "unitsProduced": 34, "downtimeHours": 1.8 }, { "id": 17, "unitsProduced": 32, "downtimeHours": 2.2 }, { "id": 27, "unitsProduced": 36, "downtimeHours": 1.5 } ] },
-        { "date": 1746250217000, "scrap": 29, "scrapPercentageChange": 0.12, "machines": [ { "id": 7, "unitsProduced": 37, "downtimeHours": 1.6 }, { "id": 17, "unitsProduced": 35, "downtimeHours": 2.0 }, { "id": 27, "unitsProduced": 39, "downtimeHours": 1.3 } ] },
-        { "date": 1746336617000, "scrap": 30, "scrapPercentageChange": 0.11, "machines": [ { "id": 7, "unitsProduced": 38, "downtimeHours": 1.5 }, { "id": 17, "unitsProduced": 36, "downtimeHours": 1.9 }, { "id": 27, "unitsProduced": 40, "downtimeHours": 1.2 } ] },
-        { "date": 1746423017000, "scrap": 31, "scrapPercentageChange": 0.13, "machines": [ { "id": 7, "unitsProduced": 39, "downtimeHours": 1.4 }, { "id": 17, "unitsProduced": 37, "downtimeHours": 1.8 }, { "id": 27, "unitsProduced": 41, "downtimeHours": 1.1 } ] },
-        { "date": 1746509417000, "scrap": 32, "scrapPercentageChange": 0.14, "machines": [ { "id": 7, "unitsProduced": 40, "downtimeHours": 1.3 }, { "id": 17, "unitsProduced": 38, "downtimeHours": 1.7 }, { "id": 27, "unitsProduced": 42, "downtimeHours": 1.0 } ] }
+        {
+          "date": 1745991017000,
+          "scrap": 33,
+          "scrapPercentageChange": 0.07,
+          "machines": [
+            {
+              "id": 7,
+              "unitsProduced": 44,
+              "downtimeHours": 1.64
+            },
+            {
+              "id": 17,
+              "unitsProduced": 40,
+              "downtimeHours": 3.41
+            },
+            {
+              "id": 27,
+              "unitsProduced": 26,
+              "downtimeHours": 2.3
+            }
+          ]
+        },
+        {
+          "date": 1746077417000,
+          "scrap": 22,
+          "scrapPercentageChange": 0.12,
+          "machines": [
+            {
+              "id": 7,
+              "unitsProduced": 42,
+              "downtimeHours": 2.38
+            },
+            {
+              "id": 17,
+              "unitsProduced": 35,
+              "downtimeHours": 1.57
+            },
+            {
+              "id": 27,
+              "unitsProduced": 45,
+              "downtimeHours": 3.14
+            }
+          ]
+        },
+        {
+          "date": 1746163817000,
+          "scrap": 32,
+          "scrapPercentageChange": 0.11,
+          "machines": [
+            {
+              "id": 7,
+              "unitsProduced": 45,
+              "downtimeHours": 2.73
+            },
+            {
+              "id": 17,
+              "unitsProduced": 29,
+              "downtimeHours": 3.01
+            },
+            {
+              "id": 27,
+              "unitsProduced": 45,
+              "downtimeHours": 3.03
+            }
+          ]
+        },
+        {
+          "date": 1746250217000,
+          "scrap": 39,
+          "scrapPercentageChange": 0.11,
+          "machines": [
+            {
+              "id": 7,
+              "unitsProduced": 38,
+              "downtimeHours": 3.48
+            },
+            {
+              "id": 17,
+              "unitsProduced": 43,
+              "downtimeHours": 2.47
+            },
+            {
+              "id": 27,
+              "unitsProduced": 25,
+              "downtimeHours": 3.07
+            }
+          ]
+        },
+        {
+          "date": 1746336617000,
+          "scrap": 31,
+          "scrapPercentageChange": 0.17,
+          "machines": [
+            {
+              "id": 7,
+              "unitsProduced": 25,
+              "downtimeHours": 3.11
+            },
+            {
+              "id": 17,
+              "unitsProduced": 41,
+              "downtimeHours": 3.05
+            },
+            {
+              "id": 27,
+              "unitsProduced": 33,
+              "downtimeHours": 2.33
+            }
+          ]
+        },
+        {
+          "date": 1746423017000,
+          "scrap": 34,
+          "scrapPercentageChange": 0.09,
+          "machines": [
+            {
+              "id": 7,
+              "unitsProduced": 35,
+              "downtimeHours": 2.69
+            },
+            {
+              "id": 17,
+              "unitsProduced": 32,
+              "downtimeHours": 2.59
+            },
+            {
+              "id": 27,
+              "unitsProduced": 31,
+              "downtimeHours": 1.81
+            }
+          ]
+        },
+        {
+          "date": 1746509417000,
+          "scrap": 27,
+          "scrapPercentageChange": 0.12,
+          "machines": [
+            {
+              "id": 7,
+              "unitsProduced": 32,
+              "downtimeHours": 1.66
+            },
+            {
+              "id": 17,
+              "unitsProduced": 35,
+              "downtimeHours": 2.36
+            },
+            {
+              "id": 27,
+              "unitsProduced": 28,
+              "downtimeHours": 2.72
+            }
+          ]
+        },
+        {
+          "date": 1746595817000,
+          "scrap": 29,
+          "scrapPercentageChange": 0.14,
+          "machines": [
+            {
+              "id": 7,
+              "unitsProduced": 33,
+              "downtimeHours": 2.13
+            },
+            {
+              "id": 17,
+              "unitsProduced": 42,
+              "downtimeHours": 3.17
+            },
+            {
+              "id": 27,
+              "unitsProduced": 40,
+              "downtimeHours": 3.08
+            }
+          ]
+        },
+        {
+          "date": 1746682217000,
+          "scrap": 24,
+          "scrapPercentageChange": 0.1,
+          "machines": [
+            {
+              "id": 7,
+              "unitsProduced": 43,
+              "downtimeHours": 3.37
+            },
+            {
+              "id": 17,
+              "unitsProduced": 37,
+              "downtimeHours": 3.37
+            },
+            {
+              "id": 27,
+              "unitsProduced": 32,
+              "downtimeHours": 2.69
+            }
+          ]
+        },
+        {
+          "date": 1746768617000,
+          "scrap": 26,
+          "scrapPercentageChange": 0.16,
+          "machines": [
+            {
+              "id": 7,
+              "unitsProduced": 34,
+              "downtimeHours": 2.82
+            },
+            {
+              "id": 17,
+              "unitsProduced": 37,
+              "downtimeHours": 2.94
+            },
+            {
+              "id": 27,
+              "unitsProduced": 31,
+              "downtimeHours": 3.36
+            }
+          ]
+        },
+        {
+          "date": 1746855017000,
+          "scrap": 20,
+          "scrapPercentageChange": 0.08,
+          "machines": [
+            {
+              "id": 7,
+              "unitsProduced": 41,
+              "downtimeHours": 2.01
+            },
+            {
+              "id": 17,
+              "unitsProduced": 37,
+              "downtimeHours": 1.53
+            },
+            {
+              "id": 27,
+              "unitsProduced": 37,
+              "downtimeHours": 2.59
+            }
+          ]
+        },
+        {
+          "date": 1746941417000,
+          "scrap": 20,
+          "scrapPercentageChange": 0.12,
+          "machines": [
+            {
+              "id": 7,
+              "unitsProduced": 34,
+              "downtimeHours": 2.94
+            },
+            {
+              "id": 17,
+              "unitsProduced": 26,
+              "downtimeHours": 2.3
+            },
+            {
+              "id": 27,
+              "unitsProduced": 44,
+              "downtimeHours": 3.33
+            }
+          ]
+        },
+        {
+          "date": 1747027817000,
+          "scrap": 25,
+          "scrapPercentageChange": 0.17,
+          "machines": [
+            {
+              "id": 7,
+              "unitsProduced": 30,
+              "downtimeHours": 2.0
+            },
+            {
+              "id": 17,
+              "unitsProduced": 42,
+              "downtimeHours": 1.56
+            },
+            {
+              "id": 27,
+              "unitsProduced": 38,
+              "downtimeHours": 1.69
+            }
+          ]
+        },
+        {
+          "date": 1747114217000,
+          "scrap": 36,
+          "scrapPercentageChange": 0.1,
+          "machines": [
+            {
+              "id": 7,
+              "unitsProduced": 29,
+              "downtimeHours": 1.97
+            },
+            {
+              "id": 17,
+              "unitsProduced": 30,
+              "downtimeHours": 3.23
+            },
+            {
+              "id": 27,
+              "unitsProduced": 39,
+              "downtimeHours": 2.74
+            }
+          ]
+        },
+        {
+          "date": 1747200617000,
+          "scrap": 29,
+          "scrapPercentageChange": 0.1,
+          "machines": [
+            {
+              "id": 7,
+              "unitsProduced": 25,
+              "downtimeHours": 1.59
+            },
+            {
+              "id": 17,
+              "unitsProduced": 33,
+              "downtimeHours": 1.7
+            },
+            {
+              "id": 27,
+              "unitsProduced": 44,
+              "downtimeHours": 2.58
+            }
+          ]
+        },
+        {
+          "date": 1747287017000,
+          "scrap": 18,
+          "scrapPercentageChange": 0.07,
+          "machines": [
+            {
+              "id": 7,
+              "unitsProduced": 29,
+              "downtimeHours": 3.29
+            },
+            {
+              "id": 17,
+              "unitsProduced": 37,
+              "downtimeHours": 2.48
+            },
+            {
+              "id": 27,
+              "unitsProduced": 30,
+              "downtimeHours": 2.1
+            }
+          ]
+        },
+        {
+          "date": 1747373417000,
+          "scrap": 36,
+          "scrapPercentageChange": 0.09,
+          "machines": [
+            {
+              "id": 7,
+              "unitsProduced": 44,
+              "downtimeHours": 3.12
+            },
+            {
+              "id": 17,
+              "unitsProduced": 45,
+              "downtimeHours": 2.22
+            },
+            {
+              "id": 27,
+              "unitsProduced": 32,
+              "downtimeHours": 2.17
+            }
+          ]
+        },
+        {
+          "date": 1747459817000,
+          "scrap": 27,
+          "scrapPercentageChange": 0.16,
+          "machines": [
+            {
+              "id": 7,
+              "unitsProduced": 28,
+              "downtimeHours": 2.87
+            },
+            {
+              "id": 17,
+              "unitsProduced": 32,
+              "downtimeHours": 1.65
+            },
+            {
+              "id": 27,
+              "unitsProduced": 31,
+              "downtimeHours": 2.14
+            }
+          ]
+        },
+        {
+          "date": 1747546217000,
+          "scrap": 29,
+          "scrapPercentageChange": 0.07,
+          "machines": [
+            {
+              "id": 7,
+              "unitsProduced": 33,
+              "downtimeHours": 2.3
+            },
+            {
+              "id": 17,
+              "unitsProduced": 30,
+              "downtimeHours": 1.75
+            },
+            {
+              "id": 27,
+              "unitsProduced": 41,
+              "downtimeHours": 2.02
+            }
+          ]
+        },
+        {
+          "date": 1747632617000,
+          "scrap": 23,
+          "scrapPercentageChange": 0.05,
+          "machines": [
+            {
+              "id": 7,
+              "unitsProduced": 27,
+              "downtimeHours": 2.8
+            },
+            {
+              "id": 17,
+              "unitsProduced": 34,
+              "downtimeHours": 2.45
+            },
+            {
+              "id": 27,
+              "unitsProduced": 35,
+              "downtimeHours": 2.88
+            }
+          ]
+        },
+        {
+          "date": 1747719017000,
+          "scrap": 34,
+          "scrapPercentageChange": 0.08,
+          "machines": [
+            {
+              "id": 7,
+              "unitsProduced": 31,
+              "downtimeHours": 1.88
+            },
+            {
+              "id": 17,
+              "unitsProduced": 26,
+              "downtimeHours": 1.54
+            },
+            {
+              "id": 27,
+              "unitsProduced": 37,
+              "downtimeHours": 3.2
+            }
+          ]
+        },
+        {
+          "date": 1747805417000,
+          "scrap": 35,
+          "scrapPercentageChange": 0.12,
+          "machines": [
+            {
+              "id": 7,
+              "unitsProduced": 27,
+              "downtimeHours": 3.49
+            },
+            {
+              "id": 17,
+              "unitsProduced": 42,
+              "downtimeHours": 2.84
+            },
+            {
+              "id": 27,
+              "unitsProduced": 43,
+              "downtimeHours": 2.38
+            }
+          ]
+        },
+        {
+          "date": 1747891817000,
+          "scrap": 27,
+          "scrapPercentageChange": 0.05,
+          "machines": [
+            {
+              "id": 7,
+              "unitsProduced": 43,
+              "downtimeHours": 2.32
+            },
+            {
+              "id": 17,
+              "unitsProduced": 39,
+              "downtimeHours": 2.02
+            },
+            {
+              "id": 27,
+              "unitsProduced": 36,
+              "downtimeHours": 2.41
+            }
+          ]
+        },
+        {
+          "date": 1747978217000,
+          "scrap": 25,
+          "scrapPercentageChange": 0.05,
+          "machines": [
+            {
+              "id": 7,
+              "unitsProduced": 44,
+              "downtimeHours": 2.66
+            },
+            {
+              "id": 17,
+              "unitsProduced": 44,
+              "downtimeHours": 2.43
+            },
+            {
+              "id": 27,
+              "unitsProduced": 31,
+              "downtimeHours": 2.74
+            }
+          ]
+        },
+        {
+          "date": 1748064617000,
+          "scrap": 40,
+          "scrapPercentageChange": 0.16,
+          "machines": [
+            {
+              "id": 7,
+              "unitsProduced": 35,
+              "downtimeHours": 2.79
+            },
+            {
+              "id": 17,
+              "unitsProduced": 32,
+              "downtimeHours": 3.23
+            },
+            {
+              "id": 27,
+              "unitsProduced": 35,
+              "downtimeHours": 1.94
+            }
+          ]
+        },
+        {
+          "date": 1748151017000,
+          "scrap": 27,
+          "scrapPercentageChange": 0.08,
+          "machines": [
+            {
+              "id": 7,
+              "unitsProduced": 32,
+              "downtimeHours": 1.74
+            },
+            {
+              "id": 17,
+              "unitsProduced": 34,
+              "downtimeHours": 1.66
+            },
+            {
+              "id": 27,
+              "unitsProduced": 42,
+              "downtimeHours": 2.82
+            }
+          ]
+        },
+        {
+          "date": 1748237417000,
+          "scrap": 34,
+          "scrapPercentageChange": 0.08,
+          "machines": [
+            {
+              "id": 7,
+              "unitsProduced": 38,
+              "downtimeHours": 2.05
+            },
+            {
+              "id": 17,
+              "unitsProduced": 38,
+              "downtimeHours": 1.59
+            },
+            {
+              "id": 27,
+              "unitsProduced": 44,
+              "downtimeHours": 2.83
+            }
+          ]
+        },
+        {
+          "date": 1748323817000,
+          "scrap": 28,
+          "scrapPercentageChange": 0.15,
+          "machines": [
+            {
+              "id": 7,
+              "unitsProduced": 29,
+              "downtimeHours": 1.95
+            },
+            {
+              "id": 17,
+              "unitsProduced": 44,
+              "downtimeHours": 2.1
+            },
+            {
+              "id": 27,
+              "unitsProduced": 36,
+              "downtimeHours": 2.96
+            }
+          ]
+        },
+        {
+          "date": 1748410217000,
+          "scrap": 28,
+          "scrapPercentageChange": 0.16,
+          "machines": [
+            {
+              "id": 7,
+              "unitsProduced": 34,
+              "downtimeHours": 2.49
+            },
+            {
+              "id": 17,
+              "unitsProduced": 41,
+              "downtimeHours": 1.96
+            },
+            {
+              "id": 27,
+              "unitsProduced": 44,
+              "downtimeHours": 2.83
+            }
+          ]
+        },
+        {
+          "date": 1748496617000,
+          "scrap": 19,
+          "scrapPercentageChange": 0.15,
+          "machines": [
+            {
+              "id": 7,
+              "unitsProduced": 35,
+              "downtimeHours": 1.92
+            },
+            {
+              "id": 17,
+              "unitsProduced": 43,
+              "downtimeHours": 2.96
+            },
+            {
+              "id": 27,
+              "unitsProduced": 29,
+              "downtimeHours": 3.33
+            }
+          ]
+        }
       ]
     },
     {
       "id": 8,
       "name": "Site 8",
       "metrics": [
-        { "date": 1745991017000, "scrap": 22, "scrapPercentageChange": 0.05, "machines": [ { "id": 8, "unitsProduced": 33, "downtimeHours": 2.2 }, { "id": 18, "unitsProduced": 31, "downtimeHours": 2.7 }, { "id": 28, "unitsProduced": 35, "downtimeHours": 2.0 } ] },
-        { "date": 1746077417000, "scrap": 26, "scrapPercentageChange": 0.09, "machines": [ { "id": 8, "unitsProduced": 37, "downtimeHours": 2.1 }, { "id": 18, "unitsProduced": 35, "downtimeHours": 2.4 }, { "id": 28, "unitsProduced": 39, "downtimeHours": 1.8 } ] },
-        { "date": 1746163817000, "scrap": 29, "scrapPercentageChange": 0.07, "machines": [ { "id": 8, "unitsProduced": 36, "downtimeHours": 2.3 }, { "id": 18, "unitsProduced": 34, "downtimeHours": 2.6 }, { "id": 28, "unitsProduced": 38, "downtimeHours": 2.1 } ] },
-        { "date": 1746250217000, "scrap": 27, "scrapPercentageChange": 0.10, "machines": [ { "id": 8, "unitsProduced": 35, "downtimeHours": 2.2 }, { "id": 18, "unitsProduced": 33, "downtimeHours": 2.5 }, { "id": 28, "unitsProduced": 37, "downtimeHours": 2.0 } ] },
-        { "date": 1746336617000, "scrap": 28, "scrapPercentageChange": 0.11, "machines": [ { "id": 8, "unitsProduced": 36, "downtimeHours": 2.1 }, { "id": 18, "unitsProduced": 34, "downtimeHours": 2.4 }, { "id": 28, "unitsProduced": 38, "downtimeHours": 1.9 } ] },
-        { "date": 1746423017000, "scrap": 30, "scrapPercentageChange": 0.12, "machines": [ { "id": 8, "unitsProduced": 38, "downtimeHours": 2.0 }, { "id": 18, "unitsProduced": 36, "downtimeHours": 2.3 }, { "id": 28, "unitsProduced": 40, "downtimeHours": 1.7 } ] },
-        { "date": 1746509417000, "scrap": 31, "scrapPercentageChange": 0.14, "machines": [ { "id": 8, "unitsProduced": 39, "downtimeHours": 1.9 }, { "id": 18, "unitsProduced": 37, "downtimeHours": 2.2 }, { "id": 28, "unitsProduced": 41, "downtimeHours": 1.6 } ] }
+        {
+          "date": 1745991017000,
+          "scrap": 25,
+          "scrapPercentageChange": 0.13,
+          "machines": [
+            {
+              "id": 8,
+              "unitsProduced": 36,
+              "downtimeHours": 2.38
+            },
+            {
+              "id": 18,
+              "unitsProduced": 41,
+              "downtimeHours": 1.91
+            },
+            {
+              "id": 28,
+              "unitsProduced": 41,
+              "downtimeHours": 2.04
+            }
+          ]
+        },
+        {
+          "date": 1746077417000,
+          "scrap": 35,
+          "scrapPercentageChange": 0.12,
+          "machines": [
+            {
+              "id": 8,
+              "unitsProduced": 37,
+              "downtimeHours": 1.91
+            },
+            {
+              "id": 18,
+              "unitsProduced": 45,
+              "downtimeHours": 3.29
+            },
+            {
+              "id": 28,
+              "unitsProduced": 25,
+              "downtimeHours": 3.39
+            }
+          ]
+        },
+        {
+          "date": 1746163817000,
+          "scrap": 35,
+          "scrapPercentageChange": 0.1,
+          "machines": [
+            {
+              "id": 8,
+              "unitsProduced": 33,
+              "downtimeHours": 1.7
+            },
+            {
+              "id": 18,
+              "unitsProduced": 40,
+              "downtimeHours": 2.18
+            },
+            {
+              "id": 28,
+              "unitsProduced": 44,
+              "downtimeHours": 1.95
+            }
+          ]
+        },
+        {
+          "date": 1746250217000,
+          "scrap": 25,
+          "scrapPercentageChange": 0.15,
+          "machines": [
+            {
+              "id": 8,
+              "unitsProduced": 39,
+              "downtimeHours": 2.25
+            },
+            {
+              "id": 18,
+              "unitsProduced": 43,
+              "downtimeHours": 1.76
+            },
+            {
+              "id": 28,
+              "unitsProduced": 33,
+              "downtimeHours": 1.94
+            }
+          ]
+        },
+        {
+          "date": 1746336617000,
+          "scrap": 31,
+          "scrapPercentageChange": 0.11,
+          "machines": [
+            {
+              "id": 8,
+              "unitsProduced": 32,
+              "downtimeHours": 1.99
+            },
+            {
+              "id": 18,
+              "unitsProduced": 32,
+              "downtimeHours": 3.47
+            },
+            {
+              "id": 28,
+              "unitsProduced": 32,
+              "downtimeHours": 1.6
+            }
+          ]
+        },
+        {
+          "date": 1746423017000,
+          "scrap": 20,
+          "scrapPercentageChange": 0.14,
+          "machines": [
+            {
+              "id": 8,
+              "unitsProduced": 31,
+              "downtimeHours": 2.06
+            },
+            {
+              "id": 18,
+              "unitsProduced": 29,
+              "downtimeHours": 1.77
+            },
+            {
+              "id": 28,
+              "unitsProduced": 33,
+              "downtimeHours": 2.78
+            }
+          ]
+        },
+        {
+          "date": 1746509417000,
+          "scrap": 18,
+          "scrapPercentageChange": 0.06,
+          "machines": [
+            {
+              "id": 8,
+              "unitsProduced": 39,
+              "downtimeHours": 1.6
+            },
+            {
+              "id": 18,
+              "unitsProduced": 45,
+              "downtimeHours": 2.47
+            },
+            {
+              "id": 28,
+              "unitsProduced": 42,
+              "downtimeHours": 2.46
+            }
+          ]
+        },
+        {
+          "date": 1746595817000,
+          "scrap": 31,
+          "scrapPercentageChange": 0.1,
+          "machines": [
+            {
+              "id": 8,
+              "unitsProduced": 40,
+              "downtimeHours": 2.14
+            },
+            {
+              "id": 18,
+              "unitsProduced": 33,
+              "downtimeHours": 1.58
+            },
+            {
+              "id": 28,
+              "unitsProduced": 39,
+              "downtimeHours": 3.19
+            }
+          ]
+        },
+        {
+          "date": 1746682217000,
+          "scrap": 24,
+          "scrapPercentageChange": 0.08,
+          "machines": [
+            {
+              "id": 8,
+              "unitsProduced": 42,
+              "downtimeHours": 2.18
+            },
+            {
+              "id": 18,
+              "unitsProduced": 29,
+              "downtimeHours": 2.95
+            },
+            {
+              "id": 28,
+              "unitsProduced": 37,
+              "downtimeHours": 2.52
+            }
+          ]
+        },
+        {
+          "date": 1746768617000,
+          "scrap": 21,
+          "scrapPercentageChange": 0.13,
+          "machines": [
+            {
+              "id": 8,
+              "unitsProduced": 32,
+              "downtimeHours": 2.15
+            },
+            {
+              "id": 18,
+              "unitsProduced": 28,
+              "downtimeHours": 2.43
+            },
+            {
+              "id": 28,
+              "unitsProduced": 32,
+              "downtimeHours": 3.17
+            }
+          ]
+        },
+        {
+          "date": 1746855017000,
+          "scrap": 30,
+          "scrapPercentageChange": 0.14,
+          "machines": [
+            {
+              "id": 8,
+              "unitsProduced": 29,
+              "downtimeHours": 3.18
+            },
+            {
+              "id": 18,
+              "unitsProduced": 42,
+              "downtimeHours": 2.05
+            },
+            {
+              "id": 28,
+              "unitsProduced": 26,
+              "downtimeHours": 1.51
+            }
+          ]
+        },
+        {
+          "date": 1746941417000,
+          "scrap": 32,
+          "scrapPercentageChange": 0.08,
+          "machines": [
+            {
+              "id": 8,
+              "unitsProduced": 29,
+              "downtimeHours": 1.94
+            },
+            {
+              "id": 18,
+              "unitsProduced": 27,
+              "downtimeHours": 2.1
+            },
+            {
+              "id": 28,
+              "unitsProduced": 38,
+              "downtimeHours": 2.66
+            }
+          ]
+        },
+        {
+          "date": 1747027817000,
+          "scrap": 28,
+          "scrapPercentageChange": 0.16,
+          "machines": [
+            {
+              "id": 8,
+              "unitsProduced": 35,
+              "downtimeHours": 3.26
+            },
+            {
+              "id": 18,
+              "unitsProduced": 30,
+              "downtimeHours": 3.46
+            },
+            {
+              "id": 28,
+              "unitsProduced": 35,
+              "downtimeHours": 1.54
+            }
+          ]
+        },
+        {
+          "date": 1747114217000,
+          "scrap": 26,
+          "scrapPercentageChange": 0.09,
+          "machines": [
+            {
+              "id": 8,
+              "unitsProduced": 35,
+              "downtimeHours": 3.24
+            },
+            {
+              "id": 18,
+              "unitsProduced": 28,
+              "downtimeHours": 1.99
+            },
+            {
+              "id": 28,
+              "unitsProduced": 34,
+              "downtimeHours": 1.66
+            }
+          ]
+        },
+        {
+          "date": 1747200617000,
+          "scrap": 35,
+          "scrapPercentageChange": 0.09,
+          "machines": [
+            {
+              "id": 8,
+              "unitsProduced": 39,
+              "downtimeHours": 3.33
+            },
+            {
+              "id": 18,
+              "unitsProduced": 25,
+              "downtimeHours": 1.81
+            },
+            {
+              "id": 28,
+              "unitsProduced": 39,
+              "downtimeHours": 1.73
+            }
+          ]
+        },
+        {
+          "date": 1747287017000,
+          "scrap": 29,
+          "scrapPercentageChange": 0.11,
+          "machines": [
+            {
+              "id": 8,
+              "unitsProduced": 28,
+              "downtimeHours": 1.63
+            },
+            {
+              "id": 18,
+              "unitsProduced": 31,
+              "downtimeHours": 1.62
+            },
+            {
+              "id": 28,
+              "unitsProduced": 38,
+              "downtimeHours": 1.52
+            }
+          ]
+        },
+        {
+          "date": 1747373417000,
+          "scrap": 18,
+          "scrapPercentageChange": 0.1,
+          "machines": [
+            {
+              "id": 8,
+              "unitsProduced": 25,
+              "downtimeHours": 2.85
+            },
+            {
+              "id": 18,
+              "unitsProduced": 41,
+              "downtimeHours": 1.91
+            },
+            {
+              "id": 28,
+              "unitsProduced": 28,
+              "downtimeHours": 3.0
+            }
+          ]
+        },
+        {
+          "date": 1747459817000,
+          "scrap": 34,
+          "scrapPercentageChange": 0.05,
+          "machines": [
+            {
+              "id": 8,
+              "unitsProduced": 28,
+              "downtimeHours": 2.72
+            },
+            {
+              "id": 18,
+              "unitsProduced": 38,
+              "downtimeHours": 1.57
+            },
+            {
+              "id": 28,
+              "unitsProduced": 41,
+              "downtimeHours": 2.34
+            }
+          ]
+        },
+        {
+          "date": 1747546217000,
+          "scrap": 22,
+          "scrapPercentageChange": 0.12,
+          "machines": [
+            {
+              "id": 8,
+              "unitsProduced": 33,
+              "downtimeHours": 3.41
+            },
+            {
+              "id": 18,
+              "unitsProduced": 31,
+              "downtimeHours": 2.4
+            },
+            {
+              "id": 28,
+              "unitsProduced": 30,
+              "downtimeHours": 2.38
+            }
+          ]
+        },
+        {
+          "date": 1747632617000,
+          "scrap": 33,
+          "scrapPercentageChange": 0.07,
+          "machines": [
+            {
+              "id": 8,
+              "unitsProduced": 42,
+              "downtimeHours": 1.62
+            },
+            {
+              "id": 18,
+              "unitsProduced": 44,
+              "downtimeHours": 1.6
+            },
+            {
+              "id": 28,
+              "unitsProduced": 35,
+              "downtimeHours": 3.09
+            }
+          ]
+        },
+        {
+          "date": 1747719017000,
+          "scrap": 34,
+          "scrapPercentageChange": 0.09,
+          "machines": [
+            {
+              "id": 8,
+              "unitsProduced": 35,
+              "downtimeHours": 3.32
+            },
+            {
+              "id": 18,
+              "unitsProduced": 30,
+              "downtimeHours": 3.5
+            },
+            {
+              "id": 28,
+              "unitsProduced": 30,
+              "downtimeHours": 3.04
+            }
+          ]
+        },
+        {
+          "date": 1747805417000,
+          "scrap": 31,
+          "scrapPercentageChange": 0.06,
+          "machines": [
+            {
+              "id": 8,
+              "unitsProduced": 42,
+              "downtimeHours": 2.97
+            },
+            {
+              "id": 18,
+              "unitsProduced": 39,
+              "downtimeHours": 2.22
+            },
+            {
+              "id": 28,
+              "unitsProduced": 34,
+              "downtimeHours": 1.91
+            }
+          ]
+        },
+        {
+          "date": 1747891817000,
+          "scrap": 24,
+          "scrapPercentageChange": 0.16,
+          "machines": [
+            {
+              "id": 8,
+              "unitsProduced": 34,
+              "downtimeHours": 3.35
+            },
+            {
+              "id": 18,
+              "unitsProduced": 35,
+              "downtimeHours": 1.95
+            },
+            {
+              "id": 28,
+              "unitsProduced": 33,
+              "downtimeHours": 1.91
+            }
+          ]
+        },
+        {
+          "date": 1747978217000,
+          "scrap": 36,
+          "scrapPercentageChange": 0.17,
+          "machines": [
+            {
+              "id": 8,
+              "unitsProduced": 29,
+              "downtimeHours": 2.25
+            },
+            {
+              "id": 18,
+              "unitsProduced": 29,
+              "downtimeHours": 1.89
+            },
+            {
+              "id": 28,
+              "unitsProduced": 27,
+              "downtimeHours": 2.15
+            }
+          ]
+        },
+        {
+          "date": 1748064617000,
+          "scrap": 20,
+          "scrapPercentageChange": 0.15,
+          "machines": [
+            {
+              "id": 8,
+              "unitsProduced": 36,
+              "downtimeHours": 1.88
+            },
+            {
+              "id": 18,
+              "unitsProduced": 38,
+              "downtimeHours": 1.74
+            },
+            {
+              "id": 28,
+              "unitsProduced": 45,
+              "downtimeHours": 1.65
+            }
+          ]
+        },
+        {
+          "date": 1748151017000,
+          "scrap": 24,
+          "scrapPercentageChange": 0.05,
+          "machines": [
+            {
+              "id": 8,
+              "unitsProduced": 42,
+              "downtimeHours": 3.19
+            },
+            {
+              "id": 18,
+              "unitsProduced": 37,
+              "downtimeHours": 2.67
+            },
+            {
+              "id": 28,
+              "unitsProduced": 31,
+              "downtimeHours": 2.06
+            }
+          ]
+        },
+        {
+          "date": 1748237417000,
+          "scrap": 20,
+          "scrapPercentageChange": 0.06,
+          "machines": [
+            {
+              "id": 8,
+              "unitsProduced": 35,
+              "downtimeHours": 1.68
+            },
+            {
+              "id": 18,
+              "unitsProduced": 36,
+              "downtimeHours": 3.08
+            },
+            {
+              "id": 28,
+              "unitsProduced": 42,
+              "downtimeHours": 3.11
+            }
+          ]
+        },
+        {
+          "date": 1748323817000,
+          "scrap": 38,
+          "scrapPercentageChange": 0.16,
+          "machines": [
+            {
+              "id": 8,
+              "unitsProduced": 38,
+              "downtimeHours": 2.63
+            },
+            {
+              "id": 18,
+              "unitsProduced": 29,
+              "downtimeHours": 1.7
+            },
+            {
+              "id": 28,
+              "unitsProduced": 31,
+              "downtimeHours": 2.61
+            }
+          ]
+        },
+        {
+          "date": 1748410217000,
+          "scrap": 22,
+          "scrapPercentageChange": 0.12,
+          "machines": [
+            {
+              "id": 8,
+              "unitsProduced": 40,
+              "downtimeHours": 1.89
+            },
+            {
+              "id": 18,
+              "unitsProduced": 42,
+              "downtimeHours": 2.89
+            },
+            {
+              "id": 28,
+              "unitsProduced": 26,
+              "downtimeHours": 2.75
+            }
+          ]
+        },
+        {
+          "date": 1748496617000,
+          "scrap": 28,
+          "scrapPercentageChange": 0.12,
+          "machines": [
+            {
+              "id": 8,
+              "unitsProduced": 41,
+              "downtimeHours": 3.14
+            },
+            {
+              "id": 18,
+              "unitsProduced": 30,
+              "downtimeHours": 3.41
+            },
+            {
+              "id": 28,
+              "unitsProduced": 32,
+              "downtimeHours": 2.79
+            }
+          ]
+        }
       ]
     },
-    { "id": 9, "name": "Site 9", "metrics": [
-          { "date": 1745991017000, "scrap": 24, "scrapPercentageChange": 0.11, "machines": [ { "id": 9, "unitsProduced": 34, "downtimeHours": 1.8 }, { "id": 19, "unitsProduced": 32, "downtimeHours": 2.4 }, { "id": 29, "unitsProduced": 36, "downtimeHours": 1.6 } ] },
-          { "date": 1746077417000, "scrap": 29, "scrapPercentageChange": 0.13, "machines": [ { "id": 9, "unitsProduced": 38, "downtimeHours": 1.6 }, { "id": 19, "unitsProduced": 36, "downtimeHours": 2.0 }, { "id": 29, "unitsProduced": 40, "downtimeHours": 1.4 } ] },
-          { "date": 1746163817000, "scrap": 31, "scrapPercentageChange": 0.15, "machines": [ { "id": 9, "unitsProduced": 37, "downtimeHours": 1.9 }, { "id": 19, "unitsProduced": 35, "downtimeHours": 2.3 }, { "id": 29, "unitsProduced": 39, "downtimeHours": 1.7 } ] },
-          { "date": 1746250217000, "scrap": 30, "scrapPercentageChange": 0.12, "machines": [ { "id": 9, "unitsProduced": 36, "downtimeHours": 2.0 }, { "id": 19, "unitsProduced": 34, "downtimeHours": 2.2 }, { "id": 29, "unitsProduced": 38, "downtimeHours": 1.8 } ] },
-          { "date": 1746336617000, "scrap": 32, "scrapPercentageChange": 0.14, "machines": [ { "id": 9, "unitsProduced": 38, "downtimeHours": 1.7 }, { "id": 19, "unitsProduced": 36, "downtimeHours": 2.1 }, { "id": 29, "unitsProduced": 40, "downtimeHours": 1.5 } ] },
-          { "date": 1746423017000, "scrap": 33, "scrapPercentageChange": 0.13, "machines": [ { "id": 9, "unitsProduced": 39, "downtimeHours": 1.6 }, { "id": 19, "unitsProduced": 37, "downtimeHours": 2.0 }, { "id": 29, "unitsProduced": 41, "downtimeHours": 1.4 } ] },
-          { "date": 1746509417000, "scrap": 34, "scrapPercentageChange": 0.16, "machines": [ { "id": 9, "unitsProduced": 40, "downtimeHours": 1.5 }, { "id": 19, "unitsProduced": 38, "downtimeHours": 1.9 }, { "id": 29, "unitsProduced": 42, "downtimeHours": 1.3 } ] }
+    {
+      "id": 9,
+      "name": "Site 9",
+      "metrics": [
+        {
+          "date": 1745991017000,
+          "scrap": 22,
+          "scrapPercentageChange": 0.09,
+          "machines": [
+            {
+              "id": 9,
+              "unitsProduced": 26,
+              "downtimeHours": 3.14
+            },
+            {
+              "id": 19,
+              "unitsProduced": 36,
+              "downtimeHours": 1.66
+            },
+            {
+              "id": 29,
+              "unitsProduced": 26,
+              "downtimeHours": 1.79
+            }
+          ]
+        },
+        {
+          "date": 1746077417000,
+          "scrap": 26,
+          "scrapPercentageChange": 0.07,
+          "machines": [
+            {
+              "id": 9,
+              "unitsProduced": 33,
+              "downtimeHours": 1.9
+            },
+            {
+              "id": 19,
+              "unitsProduced": 33,
+              "downtimeHours": 3.11
+            },
+            {
+              "id": 29,
+              "unitsProduced": 42,
+              "downtimeHours": 2.14
+            }
+          ]
+        },
+        {
+          "date": 1746163817000,
+          "scrap": 19,
+          "scrapPercentageChange": 0.08,
+          "machines": [
+            {
+              "id": 9,
+              "unitsProduced": 45,
+              "downtimeHours": 2.25
+            },
+            {
+              "id": 19,
+              "unitsProduced": 39,
+              "downtimeHours": 1.85
+            },
+            {
+              "id": 29,
+              "unitsProduced": 27,
+              "downtimeHours": 3.1
+            }
+          ]
+        },
+        {
+          "date": 1746250217000,
+          "scrap": 30,
+          "scrapPercentageChange": 0.09,
+          "machines": [
+            {
+              "id": 9,
+              "unitsProduced": 26,
+              "downtimeHours": 2.24
+            },
+            {
+              "id": 19,
+              "unitsProduced": 42,
+              "downtimeHours": 2.76
+            },
+            {
+              "id": 29,
+              "unitsProduced": 28,
+              "downtimeHours": 2.84
+            }
+          ]
+        },
+        {
+          "date": 1746336617000,
+          "scrap": 19,
+          "scrapPercentageChange": 0.14,
+          "machines": [
+            {
+              "id": 9,
+              "unitsProduced": 39,
+              "downtimeHours": 2.46
+            },
+            {
+              "id": 19,
+              "unitsProduced": 25,
+              "downtimeHours": 2.69
+            },
+            {
+              "id": 29,
+              "unitsProduced": 41,
+              "downtimeHours": 1.76
+            }
+          ]
+        },
+        {
+          "date": 1746423017000,
+          "scrap": 35,
+          "scrapPercentageChange": 0.1,
+          "machines": [
+            {
+              "id": 9,
+              "unitsProduced": 41,
+              "downtimeHours": 2.01
+            },
+            {
+              "id": 19,
+              "unitsProduced": 38,
+              "downtimeHours": 1.93
+            },
+            {
+              "id": 29,
+              "unitsProduced": 34,
+              "downtimeHours": 3.14
+            }
+          ]
+        },
+        {
+          "date": 1746509417000,
+          "scrap": 22,
+          "scrapPercentageChange": 0.13,
+          "machines": [
+            {
+              "id": 9,
+              "unitsProduced": 35,
+              "downtimeHours": 2.13
+            },
+            {
+              "id": 19,
+              "unitsProduced": 38,
+              "downtimeHours": 1.54
+            },
+            {
+              "id": 29,
+              "unitsProduced": 31,
+              "downtimeHours": 2.92
+            }
+          ]
+        },
+        {
+          "date": 1746595817000,
+          "scrap": 33,
+          "scrapPercentageChange": 0.06,
+          "machines": [
+            {
+              "id": 9,
+              "unitsProduced": 40,
+              "downtimeHours": 2.91
+            },
+            {
+              "id": 19,
+              "unitsProduced": 25,
+              "downtimeHours": 2.67
+            },
+            {
+              "id": 29,
+              "unitsProduced": 37,
+              "downtimeHours": 3.23
+            }
+          ]
+        },
+        {
+          "date": 1746682217000,
+          "scrap": 20,
+          "scrapPercentageChange": 0.07,
+          "machines": [
+            {
+              "id": 9,
+              "unitsProduced": 37,
+              "downtimeHours": 2.18
+            },
+            {
+              "id": 19,
+              "unitsProduced": 25,
+              "downtimeHours": 2.47
+            },
+            {
+              "id": 29,
+              "unitsProduced": 31,
+              "downtimeHours": 2.4
+            }
+          ]
+        },
+        {
+          "date": 1746768617000,
+          "scrap": 32,
+          "scrapPercentageChange": 0.08,
+          "machines": [
+            {
+              "id": 9,
+              "unitsProduced": 34,
+              "downtimeHours": 3.47
+            },
+            {
+              "id": 19,
+              "unitsProduced": 33,
+              "downtimeHours": 1.76
+            },
+            {
+              "id": 29,
+              "unitsProduced": 43,
+              "downtimeHours": 1.65
+            }
+          ]
+        },
+        {
+          "date": 1746855017000,
+          "scrap": 28,
+          "scrapPercentageChange": 0.08,
+          "machines": [
+            {
+              "id": 9,
+              "unitsProduced": 43,
+              "downtimeHours": 2.79
+            },
+            {
+              "id": 19,
+              "unitsProduced": 31,
+              "downtimeHours": 3.41
+            },
+            {
+              "id": 29,
+              "unitsProduced": 35,
+              "downtimeHours": 1.54
+            }
+          ]
+        },
+        {
+          "date": 1746941417000,
+          "scrap": 27,
+          "scrapPercentageChange": 0.06,
+          "machines": [
+            {
+              "id": 9,
+              "unitsProduced": 39,
+              "downtimeHours": 1.75
+            },
+            {
+              "id": 19,
+              "unitsProduced": 40,
+              "downtimeHours": 2.72
+            },
+            {
+              "id": 29,
+              "unitsProduced": 41,
+              "downtimeHours": 3.04
+            }
+          ]
+        },
+        {
+          "date": 1747027817000,
+          "scrap": 39,
+          "scrapPercentageChange": 0.09,
+          "machines": [
+            {
+              "id": 9,
+              "unitsProduced": 27,
+              "downtimeHours": 2.2
+            },
+            {
+              "id": 19,
+              "unitsProduced": 42,
+              "downtimeHours": 3.28
+            },
+            {
+              "id": 29,
+              "unitsProduced": 39,
+              "downtimeHours": 3.2
+            }
+          ]
+        },
+        {
+          "date": 1747114217000,
+          "scrap": 29,
+          "scrapPercentageChange": 0.12,
+          "machines": [
+            {
+              "id": 9,
+              "unitsProduced": 35,
+              "downtimeHours": 2.15
+            },
+            {
+              "id": 19,
+              "unitsProduced": 44,
+              "downtimeHours": 2.39
+            },
+            {
+              "id": 29,
+              "unitsProduced": 42,
+              "downtimeHours": 2.06
+            }
+          ]
+        },
+        {
+          "date": 1747200617000,
+          "scrap": 26,
+          "scrapPercentageChange": 0.09,
+          "machines": [
+            {
+              "id": 9,
+              "unitsProduced": 36,
+              "downtimeHours": 3.31
+            },
+            {
+              "id": 19,
+              "unitsProduced": 38,
+              "downtimeHours": 2.04
+            },
+            {
+              "id": 29,
+              "unitsProduced": 45,
+              "downtimeHours": 1.78
+            }
+          ]
+        },
+        {
+          "date": 1747287017000,
+          "scrap": 22,
+          "scrapPercentageChange": 0.15,
+          "machines": [
+            {
+              "id": 9,
+              "unitsProduced": 36,
+              "downtimeHours": 1.9
+            },
+            {
+              "id": 19,
+              "unitsProduced": 32,
+              "downtimeHours": 3.02
+            },
+            {
+              "id": 29,
+              "unitsProduced": 34,
+              "downtimeHours": 2.64
+            }
+          ]
+        },
+        {
+          "date": 1747373417000,
+          "scrap": 23,
+          "scrapPercentageChange": 0.14,
+          "machines": [
+            {
+              "id": 9,
+              "unitsProduced": 33,
+              "downtimeHours": 1.88
+            },
+            {
+              "id": 19,
+              "unitsProduced": 25,
+              "downtimeHours": 3.35
+            },
+            {
+              "id": 29,
+              "unitsProduced": 27,
+              "downtimeHours": 1.97
+            }
+          ]
+        },
+        {
+          "date": 1747459817000,
+          "scrap": 37,
+          "scrapPercentageChange": 0.12,
+          "machines": [
+            {
+              "id": 9,
+              "unitsProduced": 35,
+              "downtimeHours": 3.45
+            },
+            {
+              "id": 19,
+              "unitsProduced": 30,
+              "downtimeHours": 2.26
+            },
+            {
+              "id": 29,
+              "unitsProduced": 44,
+              "downtimeHours": 3.19
+            }
+          ]
+        },
+        {
+          "date": 1747546217000,
+          "scrap": 32,
+          "scrapPercentageChange": 0.14,
+          "machines": [
+            {
+              "id": 9,
+              "unitsProduced": 38,
+              "downtimeHours": 2.19
+            },
+            {
+              "id": 19,
+              "unitsProduced": 27,
+              "downtimeHours": 1.64
+            },
+            {
+              "id": 29,
+              "unitsProduced": 32,
+              "downtimeHours": 3.27
+            }
+          ]
+        },
+        {
+          "date": 1747632617000,
+          "scrap": 19,
+          "scrapPercentageChange": 0.07,
+          "machines": [
+            {
+              "id": 9,
+              "unitsProduced": 27,
+              "downtimeHours": 1.95
+            },
+            {
+              "id": 19,
+              "unitsProduced": 36,
+              "downtimeHours": 1.58
+            },
+            {
+              "id": 29,
+              "unitsProduced": 29,
+              "downtimeHours": 1.97
+            }
+          ]
+        },
+        {
+          "date": 1747719017000,
+          "scrap": 36,
+          "scrapPercentageChange": 0.14,
+          "machines": [
+            {
+              "id": 9,
+              "unitsProduced": 34,
+              "downtimeHours": 3.28
+            },
+            {
+              "id": 19,
+              "unitsProduced": 37,
+              "downtimeHours": 3.43
+            },
+            {
+              "id": 29,
+              "unitsProduced": 35,
+              "downtimeHours": 2.59
+            }
+          ]
+        },
+        {
+          "date": 1747805417000,
+          "scrap": 34,
+          "scrapPercentageChange": 0.14,
+          "machines": [
+            {
+              "id": 9,
+              "unitsProduced": 35,
+              "downtimeHours": 1.81
+            },
+            {
+              "id": 19,
+              "unitsProduced": 32,
+              "downtimeHours": 1.9
+            },
+            {
+              "id": 29,
+              "unitsProduced": 28,
+              "downtimeHours": 2.64
+            }
+          ]
+        },
+        {
+          "date": 1747891817000,
+          "scrap": 30,
+          "scrapPercentageChange": 0.13,
+          "machines": [
+            {
+              "id": 9,
+              "unitsProduced": 40,
+              "downtimeHours": 1.6
+            },
+            {
+              "id": 19,
+              "unitsProduced": 44,
+              "downtimeHours": 2.64
+            },
+            {
+              "id": 29,
+              "unitsProduced": 32,
+              "downtimeHours": 1.68
+            }
+          ]
+        },
+        {
+          "date": 1747978217000,
+          "scrap": 23,
+          "scrapPercentageChange": 0.06,
+          "machines": [
+            {
+              "id": 9,
+              "unitsProduced": 30,
+              "downtimeHours": 2.4
+            },
+            {
+              "id": 19,
+              "unitsProduced": 34,
+              "downtimeHours": 2.59
+            },
+            {
+              "id": 29,
+              "unitsProduced": 36,
+              "downtimeHours": 2.6
+            }
+          ]
+        },
+        {
+          "date": 1748064617000,
+          "scrap": 18,
+          "scrapPercentageChange": 0.11,
+          "machines": [
+            {
+              "id": 9,
+              "unitsProduced": 26,
+              "downtimeHours": 3.24
+            },
+            {
+              "id": 19,
+              "unitsProduced": 38,
+              "downtimeHours": 1.71
+            },
+            {
+              "id": 29,
+              "unitsProduced": 36,
+              "downtimeHours": 3.14
+            }
+          ]
+        },
+        {
+          "date": 1748151017000,
+          "scrap": 27,
+          "scrapPercentageChange": 0.08,
+          "machines": [
+            {
+              "id": 9,
+              "unitsProduced": 31,
+              "downtimeHours": 3.35
+            },
+            {
+              "id": 19,
+              "unitsProduced": 35,
+              "downtimeHours": 1.51
+            },
+            {
+              "id": 29,
+              "unitsProduced": 41,
+              "downtimeHours": 1.99
+            }
+          ]
+        },
+        {
+          "date": 1748237417000,
+          "scrap": 30,
+          "scrapPercentageChange": 0.12,
+          "machines": [
+            {
+              "id": 9,
+              "unitsProduced": 42,
+              "downtimeHours": 2.18
+            },
+            {
+              "id": 19,
+              "unitsProduced": 29,
+              "downtimeHours": 1.88
+            },
+            {
+              "id": 29,
+              "unitsProduced": 39,
+              "downtimeHours": 2.5
+            }
+          ]
+        },
+        {
+          "date": 1748323817000,
+          "scrap": 29,
+          "scrapPercentageChange": 0.11,
+          "machines": [
+            {
+              "id": 9,
+              "unitsProduced": 43,
+              "downtimeHours": 2.28
+            },
+            {
+              "id": 19,
+              "unitsProduced": 31,
+              "downtimeHours": 3.04
+            },
+            {
+              "id": 29,
+              "unitsProduced": 29,
+              "downtimeHours": 2.16
+            }
+          ]
+        },
+        {
+          "date": 1748410217000,
+          "scrap": 37,
+          "scrapPercentageChange": 0.14,
+          "machines": [
+            {
+              "id": 9,
+              "unitsProduced": 37,
+              "downtimeHours": 2.38
+            },
+            {
+              "id": 19,
+              "unitsProduced": 40,
+              "downtimeHours": 1.69
+            },
+            {
+              "id": 29,
+              "unitsProduced": 26,
+              "downtimeHours": 2.26
+            }
+          ]
+        },
+        {
+          "date": 1748496617000,
+          "scrap": 19,
+          "scrapPercentageChange": 0.1,
+          "machines": [
+            {
+              "id": 9,
+              "unitsProduced": 27,
+              "downtimeHours": 2.16
+            },
+            {
+              "id": 19,
+              "unitsProduced": 26,
+              "downtimeHours": 3.25
+            },
+            {
+              "id": 29,
+              "unitsProduced": 37,
+              "downtimeHours": 3.11
+            }
+          ]
+        }
       ]
     }
   ]

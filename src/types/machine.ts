@@ -50,6 +50,22 @@ export interface MachineLimited {
   name: string;
 }
 
+export interface MachineMetricData {
+  machines: MachineWithMetric[];
+}
+
+export interface MachineWithMetric {
+  id: number;
+  name: string;
+  metrics: MachineMetricWithDate[];
+}
+
+export interface MachineMetricWithDate {
+  date: number;
+  unitsProduced: number;
+  downtimeHours: number;
+}
+
 export interface MachineCoordinates {
   name: string;
   x: number | null;
@@ -70,3 +86,5 @@ export interface GetMachineByIdResponse extends Machine {}
 export interface GetAllMachinesBySiteResponse extends ListWithCountResponse<MachineAll> {}
 export interface CreateMachineResponse extends GetMachineByIdResponse {}
 export interface UpdateMachineResponse extends GetMachineByIdResponse {}
+
+export interface GetMachineMetricResponse extends MachineMetricWithDate {}

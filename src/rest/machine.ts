@@ -4,6 +4,7 @@ import type {
   GetAllMachinesBySiteCoordinatesResponse,
   GetAllMachinesBySiteResponse,
   GetMachineByIdResponse,
+  GetMachineMetricResponse,
   UpdateMachineRequest,
   UpdateMachineResponse,
 } from '../types/machine';
@@ -130,6 +131,21 @@ getLastMaintenanceByMachineId.validationScheme = {
   },
 };
 
+const getMachineMetrics = (ctx: KoaContext<GetMachineMetricResponse[], IdParams>) => {
+  const metric = machineService.getMachineMetrics(ctx.params.id);
+
+  if (metric === undefined) {
+    ctx.throw(404, `Machine metrics not found for site ID ${ctx.params.id}.`);
+  }
+
+  ctx.body = metric;
+};
+getMachineMetrics.validationScheme = {
+  params: {
+    id: Joi.number().integer().positive().required(),
+  },
+};
+
 export default (parent: KoaRouter) => {
   const router = new Router<ShopfloorAppState, ShopfloorAppContext>({ prefix: '/machines' });
 
@@ -169,6 +185,12 @@ export default (parent: KoaRouter) => {
     '/:id/maintenances/lastMaintenance',
     validate(getLastMaintenanceByMachineId.validationScheme),
     getLastMaintenanceByMachineId,
+  );
+
+  router.get(
+    '/:id/metrics',
+    validate(getMachineMetrics.validationScheme),
+    getMachineMetrics,
   );
 
   parent.use(router.routes()).use(router.allowedMethods());
