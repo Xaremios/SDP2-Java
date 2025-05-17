@@ -93,6 +93,14 @@ const getUnreadNotificationCountByUserAndRole = async (ctx: KoaContext<{ count: 
 getUnreadNotificationCountByUserAndRole.validationScheme = {
 };
 
+const getRecentFiveNotifs = async (ctx: KoaContext<GetAllNotificationsResponse>) => {
+  ctx.body = {
+    items: await notifsService.getRecentFiveNotifications(),
+    totalCount: 5,
+  };
+};
+getRecentFiveNotifs.validationScheme = {};
+
 export default (parent: KoaRouter) => {
   const router = new Router<ShopfloorAppState, ShopfloorAppContext>({ prefix: '/notifications' });
 
@@ -112,6 +120,11 @@ export default (parent: KoaRouter) => {
     '/unread-count',
     validate(getUnreadNotificationCountByUserAndRole.validationScheme),
     getUnreadNotificationCountByUserAndRole,
+  );
+  router.get(
+    '/recent-five',
+    validate(getRecentFiveNotifs.validationScheme),
+    getRecentFiveNotifs,
   );
   router.get(
     '/:id',

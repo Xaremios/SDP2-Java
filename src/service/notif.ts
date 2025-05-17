@@ -78,6 +78,15 @@ export const getUnreadNotificationCount = async (
   });
 };
 
+export const getRecentFiveNotifications = async () => {
+  return prisma.notification.findMany({
+    orderBy: {
+      timestamp: 'desc',
+    },
+    take: 5,
+  });
+};
+
 export const getById = async (id: number, userId: number, role: string): Promise<GetNotificationByIdResponse> => {
   const extraFilter = role.includes(Role.RESPONSIBLE)
     ? { Site: { responsible_id: userId } }
