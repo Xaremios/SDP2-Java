@@ -253,6 +253,35 @@ export function getSiteMetrics(id: number): SiteMetric[]|undefined {
   return site?.metrics;
 }
 
+export function getSiteMetricsByDateRange(id: number, startDate: number, endDate: number): SiteMetric[] {
+  const metrics = getSiteMetrics(id);
+  
+  if (!metrics) {
+    return [];
+  }
+  
+  const startDateObj = new Date(startDate);
+  const endDateObj = new Date(endDate);
+  
+  return metrics.filter((metric) => {
+    return isDateInRange(new Date(metric.date), startDateObj, endDateObj);
+  });
+}
+
+function isDateInRange(date: Date, startDate: Date, endDate: Date): boolean {
+  const d = new Date(date);
+  d.setHours(0, 0, 0, 0);
+  
+  const s = new Date(startDate);
+  s.setHours(0, 0, 0, 0);
+  
+  const e = new Date(endDate);
+  e.setHours(0, 0, 0, 0);
+  
+  // Compare only the dates themselves i.e. ignoring the time
+  return d >= s && d <= e;
+}
+
 export function getSiteMetric(id: number, dateString: string): SiteMetric|undefined {
   const metrics = getSiteMetrics(id);
   const queryDate = new Date(Number.parseInt(dateString));
