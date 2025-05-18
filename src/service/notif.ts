@@ -36,17 +36,24 @@ export const getAllNotifications = async (
   filterString: string,
   page: number,
   amount: number,
+  isRead?: boolean,
 ): Promise<Notif[]> => {
-  return  prisma.notification.findMany({
-    where: {
-      ...(role.includes(Role.RESPONSIBLE)
-        ? { Site: { responsible_id: userId } }
-        : {}),
-      OR: [
-        { title: { contains: filterString } },
-        { description: { contains: filterString } },
-      ],
-    },
+  const where: any = {
+    ...(role.includes(Role.RESPONSIBLE)
+      ? { Site: { responsible_id: userId } }
+      : {}),
+    OR: [
+      { title: { contains: filterString } },
+      { description: { contains: filterString } },
+    ],
+  };
+
+  if (typeof isRead === 'boolean') {
+    where.isRead = isRead;
+  }
+
+  return prisma.notification.findMany({
+    where,
     include: {
       Site: NOTIFICATION_SELECT.Site,
     },
@@ -58,10 +65,27 @@ export const getAllNotifications = async (
   });
 };
 
-export const getCount = async (userId: number, role: string): Promise<number> => {
-  return prisma.notification.count({
-    where: role.includes(Role.RESPONSIBLE) ? { Site: {responsible_id: userId}} : {},
-  });
+export const getCount = async (
+  userId: number,
+  role: string,
+  isRead?: boolean,
+  filterString?: string,
+): Promise<number> => {
+  const where: any = role.includes(Role.RESPONSIBLE)
+    ? { Site: { responsible_id: userId } }
+    : {};
+
+  if (typeof isRead === 'boolean') {
+    where.isRead = isRead;
+  }
+  if (filterString) {
+    where.OR = [
+      { title: { contains: filterString } },
+      { description: { contains: filterString } },
+    ];
+  }
+
+  return prisma.notification.count({ where });
 };
 
 export const getUnreadNotificationCount = async (

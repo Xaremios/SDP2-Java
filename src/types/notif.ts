@@ -1,4 +1,4 @@
-import type {Entity, ListWithCountResponse} from './common';
+import type {Entity, ListResponse, ListWithCountResponse} from './common';
 import type {Site} from './site';
 
 export interface Notif extends Entity {
@@ -29,3 +29,4 @@ export interface GetAllNotificationsResponse extends ListWithCountResponse<Notif
 export interface GetNotificationByIdResponse extends Notif {}
 export interface CreateNotificationResponse extends GetNotificationByIdResponse {}
 export interface UpdateNotificationResponse extends GetNotificationByIdResponse {}
+export interface GetRecentFivesNotificationsResponse extends ListResponse<Notif> {}

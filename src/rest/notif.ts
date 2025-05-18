@@ -3,6 +3,7 @@ import type {
   CreateNotificationResponse,
   GetAllNotificationsResponse,
   GetNotificationByIdResponse,
+  GetRecentFivesNotificationsResponse,
   UpdateNotificationRequest,
   UpdateNotificationResponse,
 } from '../types/notif';
@@ -15,7 +16,7 @@ import Router from '@koa/router';
 import validate from '../core/validation';
 
 const getAllNotifs = async (ctx: KoaContext<GetAllNotificationsResponse>) => {
-  const { filterString, page, amount } = ctx.query;
+  const { filterString, page, amount, isRead } = ctx.query;
   ctx.body = {
     items: await notifsService.getAllNotifications(
       ctx.state.session.userId,
@@ -23,18 +24,23 @@ const getAllNotifs = async (ctx: KoaContext<GetAllNotificationsResponse>) => {
       filterString as string,
       parseInt(page as string),
       parseInt(amount as string),
+      typeof isRead === 'string' ? (isRead === 'true' ? true : isRead === 'false' ? false : undefined) : undefined,
     ),
     totalCount: await notifsService.getCount(
       ctx.state.session.userId,
       ctx.state.session.role,
+      typeof isRead === 'string' ? (isRead === 'true' ? true : isRead === 'false' ? false : undefined) : undefined,
+      filterString as string | undefined,
     ),
   };
 };
+
 getAllNotifs.validationScheme = {
   query: {
     filterString: Joi.string().allow('').max(255).required(),
     page: Joi.number().integer().positive().required(),
     amount: Joi.number().integer().positive().required(),
+    isRead: Joi.boolean().optional(),
   },
 };
 
@@ -93,10 +99,9 @@ const getUnreadNotificationCountByUserAndRole = async (ctx: KoaContext<{ count: 
 getUnreadNotificationCountByUserAndRole.validationScheme = {
 };
 
-const getRecentFiveNotifs = async (ctx: KoaContext<GetAllNotificationsResponse>) => {
+const getRecentFiveNotifs = async (ctx: KoaContext<GetRecentFivesNotificationsResponse>) => {
   ctx.body = {
     items: await notifsService.getRecentFiveNotifications(),
-    totalCount: 5,
   };
 };
 getRecentFiveNotifs.validationScheme = {};
