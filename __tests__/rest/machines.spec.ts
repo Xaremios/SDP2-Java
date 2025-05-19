@@ -34,14 +34,14 @@ describe('Machines (/api/machines)', () => {
 
   describe('GET /api/machines', () => {
     it('should return 401 Unauthorized when no token is provided', async () => {
-      const response = await request.get(`/api/machines/sites/${site1Id}
+      const response = await request.get(`/api/sites/${site1Id}/machines
 ?page=1&amount=999&filterActive=true&filterStatus=&filterProductionStatus=&filterString=`);
       expect(response.statusCode).toBe(401);
       expect(response.body.code).toBe('UNAUTHORIZED');
     });
 
     it('should return 200 OK and return machines for a RESPONSIBLE user', async () => {
-      const response = await request.get(`/api/machines/sites/${site1Id}
+      const response = await request.get(`/api/sites/${site1Id}/machines
 ?page=1&amount=999&filterActive=true&filterStatus=&filterProductionStatus=&filterString=`)
         .set('Authorization', responsibleToken);
       expect(response.statusCode).toBe(200);
