@@ -85,7 +85,6 @@ updateNotif.validationScheme = {
   },
   body: {
     isRead: Joi.boolean(),
-    isNew: Joi.boolean(),
   },
 };
 
