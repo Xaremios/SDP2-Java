@@ -101,7 +101,10 @@ getUnreadNotificationCountByUserAndRole.validationScheme = {
 
 const getRecentFiveNotifs = async (ctx: KoaContext<GetRecentFivesNotificationsResponse>) => {
   ctx.body = {
-    items: await notifsService.getRecentFiveNotifications(),
+    items: await notifsService.getRecentFiveNotifications(
+      ctx.state.session.userId,
+      ctx.state.session.role,
+    ),
   };
 };
 getRecentFiveNotifs.validationScheme = {};
