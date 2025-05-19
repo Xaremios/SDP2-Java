@@ -133,7 +133,6 @@ export default (parent: KoaRouter) => {
     '/:id/maintenances',
     requireAuthentication,
     requireTechnicianOrAdmin,
-
     checkUserId,
     validate(getMaintenancesByResponsibleId.validationScheme),
     getMaintenancesByResponsibleId,
