@@ -14,6 +14,7 @@ import type {
   GetAllSitesResponse,
   GetSiteByIdResponse,
   GetSiteMetricResponse,
+  GetSiteMetricsResponse,
   UpdateSiteRequest,
   UpdateSiteResponse,
 } from '../types/site';
@@ -150,18 +151,33 @@ getSiteMetricDates.validationScheme = {
   },
 };
 
-const getSiteMetrics = (ctx: KoaContext<GetSiteMetricResponse[], IdParams>) => {
-  const metric = siteService.getSiteMetrics(ctx.params.id);
+const getSiteMetrics = (ctx: KoaContext<GetSiteMetricsResponse, IdParams>) => {
+  const { startDate, endDate } = ctx.query;
+  let metrics;
+  
+  if (startDate && endDate) {
+    metrics = siteService.getSiteMetricsByDateRange(
+      ctx.params.id,
+      parseInt(startDate as string),
+      parseInt(endDate as string),
+    );
+  } else {
+    metrics = siteService.getSiteMetrics(ctx.params.id);
+  }
 
-  if (metric === undefined) {
+  if (!metrics || metrics.length === 0) {
     ctx.throw(404, `%%Site metrics not found for site ID ${ctx.params.id}.`);
   }
 
-  ctx.body = metric;
+  ctx.body = metrics;
 };
 getSiteMetrics.validationScheme = {
   params: {
     id: Joi.number().integer().positive().required(),
+  },
+  query: {
+    startDate: Joi.number().integer().positive(),
+    endDate: Joi.number().integer().positive(),
   },
 };
 
