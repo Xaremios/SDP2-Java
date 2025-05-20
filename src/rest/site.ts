@@ -533,7 +533,6 @@ getMachinesAllRunning.validationScheme = {
   },
 };
 
-
 /**
  * @swagger
  * /api/sites/{id}/machines/overview:
@@ -566,7 +565,6 @@ getAllBySiteIdLimited.validationScheme = {
     id: Joi.number().positive().required(),
   },
 };
-
 
 /**
  * @swagger
