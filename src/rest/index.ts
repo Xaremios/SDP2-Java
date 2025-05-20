@@ -63,10 +63,10 @@ import type {KoaApplication, ShopfloorAppContext, ShopfloorAppState} from '../ty
  *               type: string
  *             productionstatus:
  *               type: string
- *               enum: [ACTIVE, STANDBY, TESTING, SHUTDOWN]
+ *               enum: [HEALTHY, NEEDS_MAINTENANCE, FAILING]
  *             status:
  *               type: string
- *               enum: [RUNNING, STOPPED, MAINTENANCE, ERROR]
+ *               enum: [RUNNING, STOPPED_AUTO, STOPPED_MANUAL, IN_MAINTENANCE, STARTABLE]
  *             site_id:
  *               type: integer
  *             technician_id:
@@ -133,10 +133,10 @@ import type {KoaApplication, ShopfloorAppContext, ShopfloorAppState} from '../ty
  *           nullable: true
  *         productionstatus:
  *           type: string
- *           enum: [ACTIVE, STANDBY, TESTING, SHUTDOWN]
+ *           enum: [HEALTHY, NEEDS_MAINTENANCE, FAILING]
  *         status:
  *           type: string
- *           enum: [RUNNING, STOPPED, MAINTENANCE, ERROR]
+ *           enum: [RUNNING, STOPPED_AUTO, STOPPED_MANUAL, IN_MAINTENANCE, STARTABLE]
  *
  *     # ======================= MAINTENANCE SCHEMAS =======================
  *     Maintenance:
