@@ -7,6 +7,7 @@ import {makeRequireRole, requireAuthentication} from '../core/auth';
 import Joi from 'joi';
 import validate from '../core/validation';
 import type {IdParams} from '../types/common';
+import * as notifsService from '../service/notif';
 import type {
   CreateSiteRequest,
   CreateSiteResponse,
@@ -18,9 +19,7 @@ import type {
   UpdateSiteRequest,
   UpdateSiteResponse,
 } from '../types/site';
-import type {
-  GetAllMaintenancesBySiteResponse,
-} from '../types/maintenance';
+import type {GetAllMaintenancesBySiteResponse} from '../types/maintenance';
 import Role from '../core/roles';
 
 const getAllSitesLimited = async (ctx: KoaContext<GetAllSitesLimitedResponse>) => {
@@ -59,7 +58,7 @@ getAllSites.validationScheme = {
 
 const getSiteById = async (ctx: KoaContext<GetSiteByIdResponse, IdParams>) => {
   ctx.body = await siteService.getById(
-    ctx.params.id, 
+    ctx.params.id,
     ctx.state.session.userId,
     ctx.state.session.role,
   );
@@ -73,6 +72,14 @@ getSiteById.validationScheme = {
 const createSite = async (ctx: KoaContext<CreateSiteResponse, void, CreateSiteRequest>) => {
   const newSite = await siteService.create({
     ...ctx.request.body,
+  });
+  await notifsService.create({
+    title: 'New site added',
+    description: `The site "${newSite.name}" is succesfully added.`,
+    site_id: newSite.id,
+    timestamp: new Date(),
+    isRead: false,
+    isNew: true,
   });
 
   ctx.status = 201;
@@ -92,9 +99,20 @@ createSite.validationScheme = {
 };
 
 const updateSite = async (ctx: KoaContext<UpdateSiteResponse, IdParams, UpdateSiteRequest>) => {
-  ctx.body = await siteService.updateById(ctx.params.id, {
+  const updatedSite = await siteService.updateById(ctx.params.id, {
     ...ctx.request.body,
   });
+
+  await notifsService.create({
+    title: 'Site edited',
+    description: `The site "${updatedSite.name}" is succesfully edited.`,
+    site_id: updatedSite.id,
+    timestamp: new Date(),
+    isRead: false,
+    isNew: true,
+  });
+
+  ctx.body = updatedSite;
 };
 updateSite.validationScheme = {
   params: { id: Joi.number().integer().positive() },
