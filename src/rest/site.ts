@@ -622,12 +622,12 @@ getAllBySiteIdFloorPlan.validationScheme = {
  *         name: filterStatus
  *         schema:
  *           type: string
- *           enum: [RUNNING, STOPPED, MAINTENANCE, ERROR]
+ *           enum: [HEALTHY, NEEDS_MAINTENANCE, FAILING]
  *       - in: query
  *         name: filterProductionStatus
  *         schema:
  *           type: string
- *           enum: [ACTIVE, STANDBY, TESTING, SHUTDOWN]
+ *           enum: [RUNNING, STOPPED_AUTO, STOPPED_MANUAL, IN_MAINTENANCE, STARTABLE]
  *       - in: query
  *         name: page
  *         schema:
