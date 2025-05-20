@@ -1,6 +1,7 @@
 import {prisma} from '../data';
 import type { Maintenance } from '@prisma/client';
 import ServiceError from '../core/serviceError';
+import roles from '../core/roles';
 
 const MAINTENANCE_SELECT = {
   id: true,
@@ -193,6 +194,42 @@ export const getAllByResponsibleId = async (
   const idFilter = parseInt(filterString, 10);
   const isIdValid = !isNaN(idFilter);
   const threeMonthsAgo = new Date(new Date().setMonth(new Date().getMonth() - 3));
+
+  if (user.role === roles.ADMINISTRATOR) {
+    const maintenances = await prisma.maintenance.findMany({
+      where: {
+        OR: [
+          ...(isIdValid ? [{ id: idFilter }] : []),
+          {
+            Machine: {
+              name: {
+                contains: filterString,
+              },
+            },
+          },
+        ],
+      },
+      select: MAINTENANCE_SELECT,
+      orderBy: { maintenancedate: 'desc' },
+      skip: (page - 1) * amount,
+      take: amount,
+    });
+
+    if (filterLatest) {
+      const uniqueMachines = new Set();
+      const latestMaintenances = maintenances.filter((maintenance) => {
+        if (!uniqueMachines.has(maintenance.machine_id)) {
+          uniqueMachines.add(maintenance.machine_id);
+          return true;
+        }
+        return false;
+      });
+
+      return latestMaintenances;
+    }
+
+    return maintenances;
+  }
 
   const maintenances = await prisma.maintenance.findMany({
     where: {
