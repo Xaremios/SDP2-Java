@@ -15,6 +15,13 @@ import * as maintenanceService from '../service/maintenance';
 
 const VALID_ROLES = Object.values(Role);
 
+/**
+ * @swagger
+ * tags:
+ *   name: Users
+ *   description: User management and operations
+ */
+
 const checkUserId = (ctx: KoaContext<unknown, GetUserRequest>, next: Next) => {
   const { userId, role } = ctx.state.session;
   const { id } = ctx.params;
@@ -30,6 +37,32 @@ const checkUserId = (ctx: KoaContext<unknown, GetUserRequest>, next: Next) => {
   return next();
 };
 
+/**
+ * @swagger
+ * /api/users:
+ *   get:
+ *     summary: Get all users with optional role filter
+ *     tags: [Users]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: query
+ *         name: role
+ *         schema:
+ *           type: string
+ *           enum: [ADMINISTRATOR, MANAGER, TECHNICIAN, RESPONSIBLE]
+ *     responses:
+ *       200:
+ *         description: List of users
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/GetAllUsersResponse'
+ *       400:
+ *         $ref: '#/components/responses/400BadRequest'
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ */
 const getAllUsers = async (ctx: KoaContext<GetAllUsersResponse>) => {
   // getAllUsers can be called with param role=RESPONSIBLE or role=responsible
   // to get alle users with that role
@@ -43,6 +76,39 @@ getAllUsers.validationScheme = {
   },
 };
 
+/**
+ * @swagger
+ * /api/users/{id}:
+ *   get:
+ *     summary: Get user details
+ *     description: Use 'me' as ID to get current user's details
+ *     tags: [Users]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - name: id
+ *         in: path
+ *         required: true
+ *         schema:
+ *           oneOf:
+ *             - type: integer
+ *               format: int32
+ *             - type: string
+ *               enum: [me]
+ *     responses:
+ *       200:
+ *         description: User details
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/GetUserByIdResponse'
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ *       403:
+ *         $ref: '#/components/responses/403Forbidden'
+ *       404:
+ *         $ref: '#/components/responses/404NotFound'
+ */
 const getUserById = async (ctx: KoaContext<GetUserByIdResponse, GetUserRequest>) => {
   getLogger().warn(ctx.params.id);
   const user = await userService.getById(
@@ -60,7 +126,59 @@ getUserById.validationScheme = {
   },
 };
 
-// GET /users/:user_id/maintenances
+/**
+ * @swagger
+ * /api/users/{id}/maintenances:
+ *   get:
+ *     summary: Get maintenance records for responsible user
+ *     tags: [Users]
+ *     security:
+ *       - bearerAuth: []
+ *       - roles: [TECHNICIAN, ADMINISTRATOR]
+ *     parameters:
+ *       - name: id
+ *         in: path
+ *         required: true
+ *         schema:
+ *           oneOf:
+ *             - type: integer
+ *               format: int32
+ *             - type: string
+ *               enum: [me]
+ *       - in: query
+ *         name: page
+ *         schema:
+ *           type: integer
+ *           minimum: 1
+ *       - in: query
+ *         name: amount
+ *         schema:
+ *           type: integer
+ *           minimum: 1
+ *       - in: query
+ *         name: status
+ *         schema:
+ *           type: string
+ *       - in: query
+ *         name: filterLatest
+ *         schema:
+ *           type: boolean
+ *       - in: query
+ *         name: filterString
+ *         schema:
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: Maintenance records overview
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/GetAllMaintenancesByResponsibleResponse'
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ *       403:
+ *         $ref: '#/components/responses/403Forbidden'
+ */
 const getMaintenancesByResponsibleId = async (
   ctx: KoaContext<GetAllMaintenancesByResponsibleResponse, 
     { id: number | 'me' }>) => {

@@ -1,6 +1,5 @@
 import type {KoaContext, KoaRouter, ShopfloorAppContext, ShopfloorAppState} from '../types/koa';
 import type {
-  /*GetAllMaintenancesBySiteResponse,*/
   GetMaintenanceByIdResponse,
 } from '../types/maintenance';
 import * as maintenanceService from '../service/maintenance';
@@ -10,7 +9,35 @@ import Router from '@koa/router';
 import {requireAuthentication} from '../core/auth';
 import validate from '../core/validation';
 
-// GET /maintenances/:id
+/**
+ * @swagger
+ * tags:
+ *   name: Maintenances
+ *   description: Maintenance record management
+ */
+
+/**
+ * @swagger
+ * /api/maintenances/{id}:
+ *   get:
+ *     summary: Get maintenance record by ID
+ *     tags: [Maintenances]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - $ref: '#/components/parameters/idParam'
+ *     responses:
+ *       200:
+ *         description: Maintenance record details
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/GetMaintenanceByIdResponse'
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ *       404:
+ *         $ref: '#/components/responses/404NotFound'
+ */
 const getMaintenanceById = async (ctx: KoaContext<GetMaintenanceByIdResponse, IdParams>) => {
   ctx.body = await maintenanceService.getById(
     ctx.params.id);
