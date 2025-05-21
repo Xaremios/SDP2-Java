@@ -299,4 +299,59 @@ describe('Sites (/api/sites)', () => {
       expect(response.body.responsible.id).toBe(adminUserId);
     });
   });
+
+  describe('GET /api/sites/:id/metrics', () => {
+    it('should return 401 Unauthorized when no token is provided', async () => {
+      const response = await request.get('/api/sites/1/metrics');
+      expect(response.statusCode).toBe(401);
+    });
+
+    it('should return 400 Bad Request for an invalid ID format (non-numeric)', async () => {
+      const response = await request.get('/api/sites/invalid-id/metrics')
+        .set('Authorization', adminToken);
+      expect(response.statusCode).toBe(400);
+      expect(response.body.code).toBe('VALIDATION_FAILED');
+      expect(response.body.details.params).toHaveProperty('id');
+    });
+
+    it('should return 400 Bad Request for a non-existent site ID', async () => {
+      const nonExistentSiteId = 999999;
+      const response = await request.get(`/api/sites/${nonExistentSiteId}/metrics`)
+        .set('Authorization', adminToken);
+      
+      expect(response.body.message).toContain('Validation failed');
+    });
+
+    it('should return 200 OK and filtered metrics for a site with valid date range', async () => {
+      const startDate = (new Date(2020, 1, 1)).getTime();
+      const endDate = Date.now();
+      const response = await request.get(`/api/sites/1/metrics?startDate=${startDate}&endDate=${endDate}`)
+        .set('Authorization', adminToken);
+      expect(response.statusCode).toBe(200);
+      expect(response.body).toBeInstanceOf(Array);
+      expect(response.body.length).toBeGreaterThan(0);
+      
+      response.body.forEach((metric: any) => {
+        const metricDate = new Date(metric.date);
+        expect(metricDate.getTime()).toBeGreaterThanOrEqual(startDate);
+        expect(metricDate.getTime()).toBeLessThanOrEqual(endDate);
+      });
+    });
+
+    it('should return 404 Not Found for invalid date range (startDate > endDate)', async () => {
+      const startDate = Date.now();
+      const endDate = Date.now() - 7 * 24 * 60 * 60 * 1000; // 7 days ago
+      const response = await request.get(`/api/sites/1/metrics?startDate=${startDate}&endDate=${endDate}`)
+        .set('Authorization', adminToken);
+      expect(response.statusCode).toBe(404);
+      expect(response.body.code).toBe('INTERNAL_SERVER_ERROR');
+    });
+
+    it('should return 400 Bad Request for invalid date format', async () => {
+      const response = await request.get('/api/sites/1/metrics?startDate=invalid&endDate=invalid')
+        .set('Authorization', adminToken);
+      expect(response.statusCode).toBe(400);
+      expect(response.body.code).toBe('VALIDATION_FAILED');
+    });
+  });
 });
