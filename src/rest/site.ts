@@ -29,6 +29,51 @@ import Role from '../core/roles';
 import machineStatus from '../core/machineStatus';
 import productionStatus from '../core/productionStatus';
 
+/**
+ * @swagger
+ * tags:
+ *   name: Sites
+ *   description: Site management and operations
+ */
+
+/**
+ * @swagger
+ * components:
+ *   schemas:
+ *     SiteMetric:
+ *       type: object
+ *       properties:
+ *         date:
+ *           type: number
+ *           description: Unix timestamp in milliseconds
+ *         scrap:
+ *           type: number
+ *         scrapPercentageChange:
+ *           type: number
+ *         machines:
+ *           type: array
+ *           items:
+ *             $ref: '#/components/schemas/MachineMetric'
+ */
+
+/**
+ * @swagger
+ * /api/sites/overview:
+ *   get:
+ *     summary: Get simplified site list
+ *     tags: [Sites]
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: List of sites with limited details
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/GetAllSitesLimitedResponse'
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ */
 const getAllSitesLimited = async (ctx: KoaContext<GetAllSitesLimitedResponse>) => {
   const sites = await siteService.getAllSitesLimited(ctx.state.session.userId, ctx.state.session.role);
   ctx.body = {
@@ -37,6 +82,43 @@ const getAllSitesLimited = async (ctx: KoaContext<GetAllSitesLimitedResponse>) =
 };
 getAllSitesLimited.validationScheme = null;
 
+/**
+ * @swagger
+ * /api/sites:
+ *   get:
+ *     summary: Get paginated site list with filters
+ *     tags: [Sites]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: query
+ *         name: filterActive
+ *         schema:
+ *           type: boolean
+ *       - in: query
+ *         name: filterString
+ *         schema:
+ *           type: string
+ *       - in: query
+ *         name: page
+ *         schema:
+ *           type: integer
+ *           minimum: 1
+ *       - in: query
+ *         name: amount
+ *         schema:
+ *           type: integer
+ *           minimum: 1
+ *     responses:
+ *       200:
+ *         description: Paginated list of sites
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/GetAllSitesResponse'
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ */
 const getAllSites = async (ctx: KoaContext<GetAllSitesResponse>) => {
   const { filterActive, filterString, page, amount } = ctx.query;
   ctx.body = {
@@ -63,6 +145,28 @@ getAllSites.validationScheme = {
   },
 };
 
+/**
+ * @swagger
+ * /api/sites/{id}:
+ *   get:
+ *     summary: Get site details by ID
+ *     tags: [Sites]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - $ref: '#/components/parameters/idParam'
+ *     responses:
+ *       200:
+ *         description: Site details
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/GetSiteByIdResponse'
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ *       404:
+ *         $ref: '#/components/responses/404NotFound'
+ */
 const getSiteById = async (ctx: KoaContext<GetSiteByIdResponse, IdParams>) => {
   ctx.body = await siteService.getById(
     ctx.params.id,
@@ -76,6 +180,35 @@ getSiteById.validationScheme = {
   },
 };
 
+/**
+ * @swagger
+ * /api/sites:
+ *   post:
+ *     summary: Create new site
+ *     tags: [Sites]
+ *     security:
+ *       - bearerAuth: []
+ *       - roles: [MANAGER, ADMINISTRATOR]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/CreateSiteRequest'
+ *     responses:
+ *       201:
+ *         description: Created site details
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/CreateSiteResponse'
+ *       400:
+ *         $ref: '#/components/responses/400BadRequest'
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ *       403:
+ *         $ref: '#/components/responses/403Forbidden'
+ */
 const createSite = async (ctx: KoaContext<CreateSiteResponse, void, CreateSiteRequest>) => {
   const newSite = await siteService.create({
     ...ctx.request.body,
@@ -105,6 +238,37 @@ createSite.validationScheme = {
   },
 };
 
+/**
+ * @swagger
+ * /api/sites/{id}:
+ *   put:
+ *     summary: Update site details
+ *     tags: [Sites]
+ *     security:
+ *       - bearerAuth: []
+ *       - roles: [MANAGER, ADMINISTRATOR]
+ *     parameters:
+ *       - $ref: '#/components/parameters/idParam'
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/UpdateSiteRequest'
+ *     responses:
+ *       200:
+ *         description: Updated site details
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/UpdateSiteResponse'
+ *       400:
+ *         $ref: '#/components/responses/400BadRequest'
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ *       403:
+ *         $ref: '#/components/responses/403Forbidden'
+ */
 const updateSite = async (ctx: KoaContext<UpdateSiteResponse, IdParams, UpdateSiteRequest>) => {
   const updatedSite = await siteService.updateById(ctx.params.id, {
     ...ctx.request.body,
@@ -135,7 +299,48 @@ updateSite.validationScheme = {
   },
 };
 
-// GET /sites/:id/maintenances
+/**
+ * @swagger
+ * /api/sites/{id}/maintenances:
+ *   get:
+ *     summary: Get maintenance records for a site
+ *     tags: [Sites]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - $ref: '#/components/parameters/idParam'
+ *       - in: query
+ *         name: page
+ *         schema:
+ *           type: integer
+ *           minimum: 1
+ *       - in: query
+ *         name: amount
+ *         schema:
+ *           type: integer
+ *           minimum: 1
+ *       - in: query
+ *         name: status
+ *         schema:
+ *           type: string
+ *       - in: query
+ *         name: filterLatest
+ *         schema:
+ *           type: boolean
+ *       - in: query
+ *         name: filterString
+ *         schema:
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: Paginated maintenance records
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/GetAllMaintenancesBySiteResponse'
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ */
 const getMaintenancesBySiteId = async (ctx: KoaContext<GetAllMaintenancesBySiteResponse, { id: number }>) => {
   const { page, amount, filterString, status, filterLatest } = ctx.query;
   const { id } = ctx.params;
@@ -167,6 +372,32 @@ getMaintenancesBySiteId.validationScheme = {
   },
 };
 
+/**
+ * @swagger
+ * /api/sites/{id}/metric/dates:
+ *   get:
+ *     summary: Get available metric dates for a site
+ *     tags: [Sites]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - $ref: '#/components/parameters/idParam'
+ *     responses:
+ *       200:
+ *         description: List of available metric dates
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 type: number
+ *                 format: int64
+ *                 example: 1672531200000
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ *       404:
+ *         description: No metric dates found for site
+ */
 const getSiteMetricDates = (ctx: KoaContext<number[], IdParams>) => {
   ctx.body = siteService.getSiteMetricDates(ctx.params.id);
 };
@@ -176,6 +407,40 @@ getSiteMetricDates.validationScheme = {
   },
 };
 
+/**
+ * @swagger
+ * /api/sites/{id}/metrics:
+ *   get:
+ *     summary: Get site metrics with optional date range
+ *     tags: [Sites]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - $ref: '#/components/parameters/idParam'
+ *       - in: query
+ *         name: startDate
+ *         schema:
+ *           type: number
+ *           format: int64
+ *           example: 1672531200000
+ *       - in: query
+ *         name: endDate
+ *         schema:
+ *           type: number
+ *           format: int64
+ *           example: 1675123200000
+ *     responses:
+ *       200:
+ *         description: Site metrics data
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/GetSiteMetricsResponse'
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ *       404:
+ *         description: No metrics found for site
+ */
 const getSiteMetrics = (ctx: KoaContext<GetSiteMetricsResponse, IdParams>) => {
   const { startDate, endDate } = ctx.query;
   let metrics;
@@ -206,6 +471,35 @@ getSiteMetrics.validationScheme = {
   },
 };
 
+/**
+ * @swagger
+ * /api/sites/{id}/metric:
+ *   get:
+ *     summary: Get specific metric data for a site
+ *     tags: [Sites]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - $ref: '#/components/parameters/idParam'
+ *       - in: query
+ *         name: date
+ *         required: true
+ *         schema:
+ *           type: number
+ *           format: int64
+ *           example: 1672531200000
+ *     responses:
+ *       200:
+ *         description: Metric details
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/GetSiteMetricResponse'
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ *       404:
+ *         description: Metric not found for specified date
+ */
 const getSiteMetric = (ctx: KoaContext<GetSiteMetricResponse, IdParams>) => {
   const metric = siteService.getSiteMetric(ctx.params.id, ctx.query.date as string);
 
@@ -224,6 +518,29 @@ getSiteMetric.validationScheme = {
   },
 };
 
+/**
+ * @swagger
+ * /api/sites/{id}/machine/allRunning:
+ *   get:
+ *     summary: Check if all machines are running
+ *     tags: [Sites]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - $ref: '#/components/parameters/idParam'
+ *     responses:
+ *       200:
+ *         description: Running status check result
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 allRunning:
+ *                   type: boolean
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ */
 const getMachinesAllRunning = async (ctx: KoaContext<{ allRunning: boolean }, IdParams>) => {
   const allRunning = await machineService.getMachinesAllRunning(ctx.params.id);
   ctx.body = { allRunning };
@@ -234,7 +551,26 @@ getMachinesAllRunning.validationScheme = {
   },
 };
 
-// GET /sites/:id/machines/overview (no pagination)
+/**
+ * @swagger
+ * /api/sites/{id}/machines/overview:
+ *   get:
+ *     summary: Get simplified machine list for a site
+ *     tags: [Sites]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - $ref: '#/components/parameters/idParam'
+ *     responses:
+ *       200:
+ *         description: Basic machine information
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/GetAllMachinesBySiteLimitedResponse'
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ */
 const getAllBySiteIdLimited = async (ctx: KoaContext<GetAllMachinesBySiteLimitedResponse, { id: number }>) => {
   const { id } = ctx.params;
   const machines = await machineService.getAllBySiteIdLimited(id);
@@ -248,8 +584,27 @@ getAllBySiteIdLimited.validationScheme = {
   },
 };
 
-// GET /sites/:id/machines/coordinates
-const getAllBySiteIdFloorPlan = async (ctx: KoaContext<GetAllMachinesBySiteCoordinatesResponse, 
+/**
+ * @swagger
+ * /api/sites/{id}/machines/coordinates:
+ *   get:
+ *     summary: Get machine coordinates for floor plan
+ *     tags: [Sites]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - $ref: '#/components/parameters/idParam'
+ *     responses:
+ *       200:
+ *         description: Machine coordinate data
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/GetAllMachinesBySiteCoordinatesResponse'
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ */
+const getAllBySiteIdFloorPlan = async (ctx: KoaContext<GetAllMachinesBySiteCoordinatesResponse,
   { id: number }>) => {
   const { id } = ctx.params;
   const machines = await machineService.getAllBySiteIdFloorPlan(id);
@@ -263,7 +618,56 @@ getAllBySiteIdFloorPlan.validationScheme = {
   },
 };
 
-// GET /sites/:id/machines
+/**
+ * @swagger
+ * /api/sites/{id}/machines:
+ *   get:
+ *     summary: Get filtered machines for a site
+ *     tags: [Sites]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - $ref: '#/components/parameters/idParam'
+ *       - in: query
+ *         name: filterActive
+ *         schema:
+ *           type: boolean
+ *       - in: query
+ *         name: filterString
+ *         schema:
+ *           type: string
+ *       - in: query
+ *         name: filterStatus
+ *         schema:
+ *           type: string
+ *           enum: [HEALTHY, NEEDS_MAINTENANCE, FAILING]
+ *       - in: query
+ *         name: filterProductionStatus
+ *         schema:
+ *           type: string
+ *           enum: [RUNNING, STOPPED_AUTO, STOPPED_MANUAL, IN_MAINTENANCE, STARTABLE]
+ *       - in: query
+ *         name: page
+ *         schema:
+ *           type: integer
+ *           minimum: 1
+ *       - in: query
+ *         name: amount
+ *         schema:
+ *           type: integer
+ *           minimum: 1
+ *     responses:
+ *       200:
+ *         description: Filtered machine list
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/GetAllMachinesBySiteResponse'
+ *       400:
+ *         $ref: '#/components/responses/400BadRequest'
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ */
 const getAllBySiteId = async (ctx: KoaContext<GetAllMachinesBySiteResponse, { id: number }>) => {
   const { filterActive, filterString, filterStatus, filterProductionStatus, page, amount } = ctx.query;
   const { id } = ctx.params;
