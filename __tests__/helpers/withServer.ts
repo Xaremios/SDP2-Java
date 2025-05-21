@@ -205,6 +205,7 @@ export default function withServer(setter: (s: supertest.Agent) => void): void {
     if (process.env.NODE_ENV === 'testing') {
       await prisma.maintenance.deleteMany();
       await prisma.machine.deleteMany();
+      await prisma.notification.deleteMany();
       await prisma.site.deleteMany();
       await prisma.user.deleteMany();
     }

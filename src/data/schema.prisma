@@ -61,8 +61,10 @@ model Maintenance {
 model Notification {
   id                        Int                      @id @default(autoincrement())
   description               String                      @db.VarChar(255)
-  timestamp                 DateTime                    @db.DateTime(6)
+  timestamp                 DateTime                    @db.DateTime(6) @default(now())
   title                     String                      @db.VarChar(255)
+  isRead                    Boolean                     @default(false)
+  isNew                     Boolean                     @default(true)
   site_id                   Int
   Site                      Site                        @relation(fields: [site_id], references: [id], onUpdate: Restrict, map: "FK_Notification_site_id")
   NotificationEntity_LABELS NotificationEntity_LABELS[] @ignore

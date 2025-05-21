@@ -53,8 +53,10 @@ CREATE TABLE `Maintenance` (
 CREATE TABLE `Notification` (
     `id` INTEGER NOT NULL AUTO_INCREMENT,
     `description` VARCHAR(255) NOT NULL,
-    `timestamp` DATETIME(6) NOT NULL,
+    `timestamp` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
     `title` VARCHAR(255) NOT NULL,
+    `isRead` BOOLEAN NOT NULL DEFAULT false,
+    `isNew` BOOLEAN NOT NULL DEFAULT true,
     `site_id` INTEGER NOT NULL,
 
     INDEX `FK_Notification_site_id`(`site_id`),

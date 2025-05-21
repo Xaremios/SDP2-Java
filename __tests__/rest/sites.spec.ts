@@ -3,6 +3,10 @@ import withServer, {adminUserId, managerUserId, responsibleUserId, site1Id, site
 import {loginAdmin, loginManager, loginResponsible} from '../helpers/login';
 import {prisma} from '../../src/data';
 
+jest.mock('../../src/service/notif', () => ({
+  create: jest.fn().mockResolvedValue({}),
+}));
+
 describe('Sites (/api/sites)', () => {
   // Tests fail if we don't set this timeout as it might take too long to finish authenticating
   jest.setTimeout(30000);
