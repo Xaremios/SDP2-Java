@@ -466,8 +466,8 @@ getSiteMetrics.validationScheme = {
     id: Joi.number().integer().positive().required(),
   },
   query: {
-    startDate: Joi.number().integer().positive(),
-    endDate: Joi.number().integer().positive(),
+    startDate: Joi.number().integer().positive().optional(),
+    endDate: Joi.number().integer().positive().optional(),
   },
 };
 
