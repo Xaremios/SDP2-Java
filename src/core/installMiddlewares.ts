@@ -2,8 +2,8 @@ import config from 'config';
 import bodyParser from 'koa-bodyparser';
 import koaCors from '@koa/cors';
 import koaHelmet from 'koa-helmet';
-import type { KoaApplication } from '../types/koa';
-import { getLogger } from './logging';
+import type {KoaApplication} from '../types/koa';
+import {getLogger} from './logging';
 import ServiceError from './serviceError';
 
 const NODE_ENV = config.get<string>('env');
@@ -89,6 +89,10 @@ export default function installMiddlewares(app: KoaApplication) {
 
         if (error.isConflict) {
           statusCode = 409;
+        }
+
+        if(error.isInternalServerError) {
+          statusCode = 500;
         }
       }
 

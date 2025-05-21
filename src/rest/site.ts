@@ -19,12 +19,10 @@ import type {
   UpdateSiteRequest,
   UpdateSiteResponse,
 } from '../types/site';
+import type {GetAllMaintenancesBySiteResponse} from '../types/maintenance';
 import type {
-  GetAllMaintenancesBySiteResponse,
-} from '../types/maintenance';
-import type {
-  GetAllMachinesBySiteLimitedResponse,
   GetAllMachinesBySiteCoordinatesResponse,
+  GetAllMachinesBySiteLimitedResponse,
   GetAllMachinesBySiteResponse,
 } from '../types/machine';
 import Role from '../core/roles';
