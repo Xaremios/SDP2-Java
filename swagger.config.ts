@@ -1,6 +1,6 @@
 export default {
   failOnErrors: true,
-  apis: ['./build/rest/*.js'],
+  apis: ['./src/rest/*.js'],
   definition: {
     openapi: '3.0.0',
     info: {
