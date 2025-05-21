@@ -2,6 +2,11 @@ import config from 'config';
 import bodyParser from 'koa-bodyparser';
 import koaCors from '@koa/cors';
 import koaHelmet from 'koa-helmet';
+import type {
+  ContentSecurityPolicyOptions} from 'koa-helmet';
+import type {
+  HelmetOptions,
+} from 'koa-helmet';
 import type {KoaApplication} from '../types/koa';
 import {getLogger} from './logging';
 import ServiceError from './serviceError';
@@ -51,9 +56,36 @@ export default function installMiddlewares(app: KoaApplication) {
 
   app.use(bodyParser());
 
-  app.use(koaHelmet({
-    contentSecurityPolicy: !isDevelopment,
-  }));
+  const cspDirectives: ContentSecurityPolicyOptions = {
+    directives: {
+      defaultSrc: ['\'self\''],
+      scriptSrc: [
+        '\'self\'',
+        '\'unsafe-inline\'',            // allow swagger-ui’s inline bootstrap
+        'https://cdnjs.cloudflare.com', // allow fetching swagger-ui bundle
+      ],
+      styleSrc: [
+        '\'self\'',
+        '\'unsafe-inline\'',
+        'https://cdnjs.cloudflare.com',
+      ],
+      imgSrc: ['\'self\'', 'data:'],
+      connectSrc: ['\'self\''],
+      fontSrc: ['\'self\'', 'https://cdnjs.cloudflare.com'],
+      objectSrc: ['\'none\''],
+      frameAncestors: ['\'none\''],
+    },
+  };
+
+  const helmetOpts: HelmetOptions = {
+  // In development keep the default (helmet will turn CSP off for us),
+  // in production use our custom directives
+    contentSecurityPolicy: isDevelopment
+      ? undefined
+      : cspDirectives,
+  };
+
+  app.use(koaHelmet(helmetOpts));
 
   app.use(async (ctx, next) => {
     try {
