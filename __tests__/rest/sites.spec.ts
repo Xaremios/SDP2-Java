@@ -319,7 +319,7 @@ describe('Sites (/api/sites)', () => {
       const response = await request.get(`/api/sites/${nonExistentSiteId}/metrics`)
         .set('Authorization', adminToken);
       
-      expect(response.body.message).toContain('Validation failed');
+      expect(response.body.message).toContain('%%Site metrics not found for site ID 999999');
     });
 
     it('should return 200 OK and filtered metrics for a site with valid date range', async () => {

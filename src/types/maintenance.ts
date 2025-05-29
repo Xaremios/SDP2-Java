@@ -16,6 +16,7 @@ export interface Maintenance extends Entity {
   User?: Pick<User, 'firstname' | 'lastname'>;
 }
 
-export interface GetMaintenanceByIdResponse extends Maintenance {}
+//export interface GetMaintenanceByIdResponse extends Maintenance {}
+export type GetMaintenanceByIdResponse = Maintenance | null;
 export interface GetAllMaintenancesBySiteResponse extends ListWithCountResponse<Maintenance> {}
 export interface GetAllMaintenancesByResponsibleResponse extends ListWithCountResponse<Maintenance> {}
