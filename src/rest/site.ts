@@ -270,6 +270,12 @@ createSite.validationScheme = {
  *         $ref: '#/components/responses/403Forbidden'
  */
 const updateSite = async (ctx: KoaContext<UpdateSiteResponse, IdParams, UpdateSiteRequest>) => {
+  const siteId = ctx.params.id;
+  const userId = ctx.state.session.userId;
+  const role = ctx.state.session.role;
+
+  await siteService.getById(siteId, userId, role);
+
   const updatedSite = await siteService.updateById(ctx.params.id, {
     ...ctx.request.body,
   });
@@ -705,6 +711,8 @@ export default (parent: KoaRouter) => {
 
   const requireManagerOrAdmin = makeRequireRole(Role.MANAGER, Role.ADMINISTRATOR) ;
 
+  const requireManagerOrAdminOrResponsible = makeRequireRole(Role.MANAGER, Role.ADMINISTRATOR, Role.RESPONSIBLE) ;
+
   router.use(requireAuthentication);
 
   router.get(
@@ -730,7 +738,7 @@ export default (parent: KoaRouter) => {
   );
   router.put(
     '/:id', 
-    requireManagerOrAdmin,
+    requireManagerOrAdminOrResponsible,
     validate(updateSite.validationScheme), 
     updateSite,
   );
