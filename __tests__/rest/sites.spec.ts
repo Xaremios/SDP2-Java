@@ -232,12 +232,14 @@ describe('Sites (/api/sites)', () => {
       expect(response.statusCode).toBe(401);
     });
 
-    it('should return 403 Forbidden for a RESPONSIBLE user (insufficient permissions)', async () => {
-      const response = await request.put(`/api/sites/${site1Id}`)
+    it('should return 400 Bad Request for a RESPONSIBLE user that tries editing a not owned site', async () => {
+      const randomSiteName = crypto.randomUUID();
+      const responsibleUpdateData = {...updateData, name: randomSiteName, responsible_id: adminUserId};
+      const response = await request.put(`/api/sites/${site2Id}`)
         .set('Authorization', responsibleToken)
-        .send(updateData);
-      expect(response.statusCode).toBe(403);
-      expect(response.body.code).toBe('FORBIDDEN');
+        .send(responsibleUpdateData);
+      expect(response.statusCode).toBe(404);
+      expect(response.body.code).toBe('NOT_FOUND');
     });
 
     it('should return 400 Bad Request for an invalid ID format (non-numeric)', async () => {
@@ -295,6 +297,18 @@ describe('Sites (/api/sites)', () => {
         .send(managerUpdateData);
       expect(response.statusCode).toBe(200);
       expect(response.body.id).toBe(site2Id);
+      expect(response.body.name).toBe(randomSiteName);
+      expect(response.body.responsible.id).toBe(adminUserId);
+    });
+
+    it('should return 200 OK and updated site details for a RESPONSIBLE user', async () => {
+      const randomSiteName = crypto.randomUUID();
+      const responsibleUpdateData = {...updateData, name: randomSiteName, responsible_id: adminUserId};
+      const response = await request.put(`/api/sites/${site1Id}`)
+        .set('Authorization', responsibleToken)
+        .send(responsibleUpdateData);
+      expect(response.statusCode).toBe(200);
+      expect(response.body.id).toBe(site1Id);
       expect(response.body.name).toBe(randomSiteName);
       expect(response.body.responsible.id).toBe(adminUserId);
     });
